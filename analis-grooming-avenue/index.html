@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grooming Avenue: анализ филиалов, выдача, спрос и точки роста</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#F5F3EE;--panel:#FFFFFF;--sunk:#ECE8DF;--ink:#14213A;--ink-2:#46536A;--ink-3:#77839A;
+  --line:rgba(20,33,58,.12);--gold-line:rgba(160,120,50,.35);--gold:#9A7330;
+  --s-strong:#2E8B62;--s-mid:#B7801F;--s-risk:#C8473B;--s-off:#9AA3B2;
+  --c1:#2F5DA8;--c2:#B7801F;--c3:#2E8B62;--neg:#C8473B;--pos:#2E8B62;--grid:rgba(20,33,58,.08);
+  --f-mark:'EB Garamond',Georgia,serif;--f-d:'Montserrat',system-ui,sans-serif;--f-b:'Manrope',system-ui,sans-serif;--f-m:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0F1B2D;--panel:#16263E;--sunk:#0C1626;--ink:#EEF1F5;--ink-2:#B8C2CF;--ink-3:#8794A6;
+  --line:rgba(152,161,172,.18);--gold-line:rgba(227,192,138,.30);--gold:#E3C08A;
+  --s-strong:#6FC79B;--s-mid:#E2B45E;--s-risk:#EE8577;--s-off:#5F6B7D;
+  --c1:#7FA8E8;--c2:#E2B45E;--c3:#6FC79B;--neg:#EE8577;--pos:#6FC79B;--grid:rgba(238,241,245,.07);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{margin:0;text-wrap:balance}
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold-line)}
+.bar-in,.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.bar-in{display:flex;align-items:center;gap:14px;padding-block:10px;overflow-x:auto;scrollbar-width:none}
+.bar-in::-webkit-scrollbar{display:none}
+.mark{font-family:var(--f-mark);font-weight:600;color:var(--gold);font-size:16px;letter-spacing:.3em;white-space:nowrap}
+.bar-in b{font:600 14px var(--f-d);white-space:nowrap}
+.bar-in nav{display:flex;gap:6px;margin-left:auto}
+.bar-in nav a{font:500 12px var(--f-m);color:var(--ink-3);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.bar-in nav a:hover{color:var(--gold);border-color:var(--gold-line)}
+header.hero{padding:56px 0 36px;border-bottom:1px solid var(--gold-line)}
+.kicker{font:500 12px var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font:800 clamp(28px,4.6vw,48px)/1.08 var(--f-d);margin-top:12px;max-width:22ch;letter-spacing:-.01em}
+.hero p{color:var(--ink-2);margin:14px 0 0;max-width:64ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:30px}
+.kpi{background:var(--panel);padding:18px}
+.kpi .k{font-size:13px;color:var(--ink-3)}
+.kpi .n{font:700 30px/1.15 var(--f-d);font-variant-numeric:tabular-nums;margin-top:4px}
+.kpi .s{font-size:13px;color:var(--ink-2);margin-top:2px}
+section{padding:48px 0;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.sh{display:flex;gap:12px;align-items:baseline;margin-bottom:22px;flex-wrap:wrap}
+.sh .n{font:600 12px var(--f-m);color:var(--gold)}
+.sh h2{font:700 clamp(21px,2.8vw,27px)/1.2 var(--f-d)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:6px;align-content:start}
+.fact .big{font:800 36px/1 var(--f-d);font-variant-numeric:tabular-nums}
+.fact .big.r{color:var(--s-risk)}.fact .big.g{color:var(--s-strong)}.fact .big.y{color:var(--gold)}
+.fact b{font-weight:600}
+.fact span{font-size:14px;color:var(--ink-2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.panel h3{font:700 16px/1.3 var(--f-d)}
+.cap{font:500 12px var(--f-m);color:var(--ink-3);margin:4px 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink-2);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--f-b);fill:var(--ink-2);font-size:12px}
+.chart .ax{fill:var(--ink-3);font-size:11px;font-family:var(--f-m)}
+.chart .hit{fill:transparent;cursor:default}
+.tip{position:fixed;z-index:100;pointer-events:none;background:var(--ink);color:var(--bg);font:500 13px/1.4 var(--f-b);padding:8px 11px;border-radius:8px;max-width:300px;opacity:0;transition:opacity .1s;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font:600 11.5px var(--f-m);color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em;position:sticky;top:0;background:var(--panel)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1}
+td{font-family:var(--f-m);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--f-b);font-weight:600}
+td.t{font-family:var(--f-b);text-align:left;white-space:normal;min-width:220px}
+td.w{color:var(--s-risk);font-weight:600}
+td.ok{color:var(--s-strong);font-weight:600}
+tr:last-child td{border-bottom:0}
+tr.us td{background:color-mix(in srgb,var(--gold) 9%,var(--panel))}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.sc .k{font:600 11px var(--f-m);text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+.sc .t{font:700 19px var(--f-d);margin-top:6px}
+.sc p{margin:4px 0 0;font-size:14px;color:var(--ink-2)}
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step .when{font:600 11px var(--f-m);text-transform:uppercase;color:var(--gold);letter-spacing:.06em}
+.step h3{font:700 17px/1.3 var(--f-d);margin:8px 0 8px}
+.step ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2);display:grid;gap:4px}
+.alert{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.duo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.duo .k{font:600 11px var(--f-m);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.duo .v{font:800 34px/1.1 var(--f-d);margin-top:6px}
+.duo .v.r{color:var(--s-risk)}.duo .v.g{color:var(--s-strong)}.duo .v.y{color:var(--gold)}
+.duo p{margin:6px 0 0;font-size:14px;color:var(--ink-2)}
+.heat td.p{font-weight:700;text-align:center;min-width:52px}
+.heat td.p1{color:var(--s-strong);background:color-mix(in srgb,var(--s-strong) 13%,transparent)}
+.heat td.p2{color:var(--s-mid);background:color-mix(in srgb,var(--s-mid) 14%,transparent)}
+.heat td.p4{color:var(--s-risk);background:color-mix(in srgb,var(--s-risk) 13%,transparent)}
+.heat th{text-align:center;min-width:48px}
+.issues{display:grid;gap:10px}
+.iss{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--s-risk);border-radius:12px;padding:14px 18px}
+.iss.m{border-left-color:var(--s-mid)}
+.iss .tag{font:600 10.5px var(--f-m);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);grid-row:span 2;padding-top:3px;min-width:92px}
+.iss b{font-weight:700}
+.iss span{font-size:14px;color:var(--ink-2)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kw span{font:500 12.5px var(--f-m);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink-2)}
+.kw span em{font-style:normal;color:var(--gold);margin-left:6px}
+footer{padding:40px 0 60px;font-size:13px;color:var(--ink-3)}
+footer ul{padding-left:18px;display:grid;gap:4px}
+@media(max-width:640px){.chart text{font-size:10.5px}.chart .ax{font-size:10px}header.hero{padding:36px 0 26px}.kpi .n{font-size:24px}.fact .big{font-size:30px}section{padding:36px 0}.panel{padding:16px}.iss{grid-template-columns:1fr}.iss .tag{grid-row:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <span class="mark">HDR</span><b>Grooming Avenue · Москва-Сити и Новая Рига</b>
+  <nav><a href="#table">Филиалы</a><a href="#health">Карточки</a><a href="#errors">Ошибки</a><a href="#comp">Конкуренты</a><a href="#serp">Выдача</a><a href="#seo">SEO</a><a href="#voice">Отзывы</a><a href="#brand">Бренд</a><a href="#market">Спрос</a><a href="#season">Сезонность</a><a href="#route">Маршрут роста</a></nav>
+</div></div>
+<main class="wrap">
+<header class="hero">
+  <span class="kicker">HDR Group · Яндекс Карты · данные на 02.12.2026</span>
+  <h1>Grooming Avenue: анализ филиалов, выдача и точки роста</h1>
+  <p>Обе карточки сети на Яндекс Картах — Москва-Сити (Пресненская наб., 12, башня «Федерация») и Новая Рига (д. Захарово, ТЦ Estate Mall). Наполнение и правильность заполнения, конкуренты рядом, позиции в выдаче Карт по запросам сферы из 8 точек вокруг каждого салона, SEO-ключи в текстах, ссылки, сайт, поисковый спрос и сезонность.</p>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<section id="main"><div class="sh"><span class="n">00</span><h2>Главное за 30 секунд</h2></div><div class="facts" id="facts"></div></section>
+
+<section id="table"><div class="sh"><span class="n">01</span><h2>Сравнение филиалов</h2></div>
+  <div class="tbl"><table id="tb"><thead></thead><tbody></tbody></table></div>
+</section>
+
+<section id="health"><div class="sh"><span class="n">02</span><h2>Наполненность карточек</h2></div>
+  <div class="tbl"><table id="fill"><thead></thead><tbody></tbody></table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="panel"><h3>Что лежит в блоке «Товары и услуги»</h3><div class="cap">позиций по разделам, одинаково в обеих карточках, 02.12.2026</div><div class="chart" id="c-goods"></div></div>
+    <div class="panel"><h3>Новости: о чём пишут</h3><div class="cap">упоминаний слова в превью всех новостей карточки</div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>Москва-Сити · 47 новостей</span><span><i style="background:var(--c2)"></i>Новая Рига · 25 новостей</span></div>
+      <div class="chart" id="c-newskw"></div></div>
+  </div>
+</section>
+
+<section id="errors"><div class="sh"><span class="n">03</span><h2>Слабые места и ошибки заполнения</h2></div>
+  <div class="issues" id="issues"></div>
+</section>
+
+<section id="comp"><div class="sh"><span class="n">04</span><h2>Конкуренты</h2></div>
+  <div class="grid2">
+    <div class="panel"><h3>Москва-Сити: салоны рядом</h3><div class="cap">груминг-салоны в радиусе 1 км и самые заметные в выдаче в 1–3 км, число оценок</div><div class="chart" id="c-cc"></div></div>
+    <div class="panel"><h3>Новая Рига: салоны рядом</h3><div class="cap">груминг-салоны в радиусе 3,5 км, число оценок</div><div class="chart" id="c-cz"></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>Карточки конкурентов</h3><div class="cap">Яндекс Карты, 02.12.2026</div>
+    <div class="tbl" style="border:0"><table id="ct"><thead></thead><tbody></tbody></table></div></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="panel"><h3>Отзывы: Grooming Avenue против конкурентов</h3><div class="cap">число отзывов, конкуренты своей зоны</div><div class="chart" id="c-rv"></div></div>
+    <div class="panel"><h3>Фото в карточке</h3><div class="cap">число фото, конкуренты своей зоны</div><div class="chart" id="c-ph"></div></div>
+  </div>
+</section>
+
+<section id="serp"><div class="sh"><span class="n">05</span><h2>Позиции в выдаче Яндекс Карт</h2></div>
+  <div class="alert" style="margin-top:0;margin-bottom:16px">
+    <div class="duo"><div class="k">Москва-Сити · в первой десятке</div><div class="v r" id="sp-c"></div><p id="sp-cp"></p></div>
+    <div class="duo"><div class="k">Новая Рига · в первой пятёрке</div><div class="v g" id="sp-z"></div><p id="sp-zp"></p></div>
+    <div class="duo"><div class="k">Реклама в выдаче у Сити</div><div class="v y" id="sp-ad"></div><p id="sp-adp"></p></div>
+  </div>
+  <div class="panel"><h3>Место филиала в выдаче по запросам сферы</h3><div class="cap">Яндекс Карты, поиск из 8 точек в 2 км от филиала, 02.12.2026</div>
+    <div class="tbl heat" style="border:0"><table id="serp-t"><thead></thead><tbody></tbody></table></div></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="panel"><h3>Кто стоит выше Grooming Avenue в Москва-Сити</h3><div class="cap">сколько раз из 24 проверок «груминг», «зоосалон», «стрижка собак»</div><div class="chart" id="c-above-c"></div></div>
+    <div class="panel"><h3>Кто стоит выше Grooming Avenue на Новой Риге</h3><div class="cap">сколько раз из 24 проверок «груминг», «зоосалон», «стрижка собак»</div><div class="chart" id="c-above-z"></div></div>
+  </div>
+</section>
+
+<section id="seo"><div class="sh"><span class="n">06</span><h2>SEO: тексты, ключи и ссылки</h2></div>
+  <div class="grid2">
+    <div class="panel"><h3>Ключи, которых не хватает в текстах карточек</h3><div class="cap">Вордстат, Москва, запросов в месяц, октябрь — ноябрь 2026</div>
+      <div class="kw" id="kw"></div>
+      <p style="font-size:14px;color:var(--ink-2);margin:14px 0 0">Новости обеих карточек — одни и те же тексты, в основном о товарах. В карточке Новой Риги ни разу не названы Новая Рига, Захарово, Истра или Estate Mall; в карточке Сити башня «Федерация» упомянута один раз. Цен в рублях в превью новостей нет.</p></div>
+    <div class="panel"><h3>Сайт groomingavenue.ru</h3><div class="cap">главная страница, 02.12.2026</div>
+      <div class="tbl" style="border:0"><table id="site"><tbody></tbody></table></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>Целевые ссылки</h3><div class="cap">карточки Яндекс Карт и сайт, 02.12.2026</div>
+    <div class="tbl" style="border:0"><table id="links"><thead></thead><tbody></tbody></table></div></div>
+</section>
+
+<section id="voice"><div class="sh"><span class="n">07</span><h2>Отзывы</h2></div>
+  <div class="grid2">
+    <div class="panel"><h3>Новые отзывы по годам</h3><div class="cap">Яндекс Карты, последние до 50 отзывов каждой карточки</div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>Москва-Сити</span><span><i style="background:var(--c2)"></i>Новая Рига</span></div>
+      <div class="chart" id="c-yr"></div></div>
+    <div class="panel"><h3>Ответы владельца</h3><div class="cap">доля отзывов с ответом</div><div class="chart" id="c-ans"></div>
+      <div class="alert" style="margin-top:14px;grid-template-columns:1fr 1fr">
+        <div class="duo"><div class="k">Москва-Сити, 2026</div><div class="v r">6</div><p>новых отзывов за 11 месяцев, последний — 29.08</p></div>
+        <div class="duo"><div class="k">Новая Рига</div><div class="v y">2★</div><p>отзыв от 10.06.2026 остался без ответа</p></div>
+      </div></div>
+  </div>
+</section>
+
+<section id="brand"><div class="sh"><span class="n">08</span><h2>Брендовый спрос</h2></div>
+  <div class="panel"><h3>Grooming Avenue и груминг-салоны Москвы</h3><div class="cap">Вордстат, Москва, декабрь 2025 — октябрь 2026, запросов за 11 месяцев и изменение к тем же месяцам год назад</div><div class="chart" id="c-brand"></div></div>
+  <div class="panel" style="margin-top:16px"><h3>Запросы бренда по месяцам</h3><div class="cap">Вордстат, Москва, «груминг авеню» + «grooming avenue»</div>
+    <div class="legend"><span><i style="background:var(--s-off)"></i>декабрь 2024 — октябрь 2025</span><span><i style="background:var(--gold)"></i>декабрь 2025 — октябрь 2026</span></div>
+    <div class="chart" id="c-bvl"></div></div>
+</section>
+
+<section id="market"><div class="sh"><span class="n">09</span><h2>Спрос на рынке</h2></div>
+  <div class="grid2">
+    <div class="panel"><h3>«груминг» по месяцам</h3><div class="cap">Вордстат, декабрь 2024 — октябрь 2026</div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>Москва</span><span><i style="background:var(--c2)"></i>Москва и область</span></div>
+      <div class="chart" id="c-gr"></div></div>
+    <div class="panel"><h3>Запад области: рядом с Новой Ригой</h3><div class="cap">Вордстат, Москва и область, декабрь 2024 — октябрь 2026</div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>груминг истра</span><span><i style="background:var(--c2)"></i>груминг красногорск</span><span><i style="background:var(--c3)"></i>груминг дедовск</span></div>
+      <div class="chart" id="c-west"></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>Что растёт и что падает</h3><div class="cap">Вордстат, декабрь 2025 — октябрь 2026 к тем же месяцам год назад</div><div class="chart" id="c-div"></div></div>
+</section>
+
+<section id="season"><div class="sh"><span class="n">10</span><h2>Сезонность</h2></div>
+  <div class="panel"><h3>Услуги по месяцам</h3><div class="cap">Вордстат, Москва, ноябрь 2025 — октябрь 2026</div><div class="chart" id="c-heat"></div></div>
+  <div class="cards3" id="seasc"></div>
+</section>
+
+<section id="route"><div class="sh"><span class="n">11</span><h2>Маршрут роста</h2></div>
+  <div class="route">
+    <div class="step"><div class="when">Шаг 1 · декабрь</div><h3>Исправить заполнение двух карточек</h3><ul><li>Услуги груминга с ценами в «Товары и услуги»: комплекс, стрижка, экспресс-линька, УЗ-чистка зубов, озонотерапия, кошки</li><li>Свои Telegram и VK для карточки Сити вместо ссылок Estate</li><li>Одна ссылка онлайн-записи на карточку и сайт</li><li>Убрать 11 дублей «Шлейка Клик», разбить товары на понятные разделы</li></ul></div>
+    <div class="step"><div class="when">Шаг 2 · каждый месяц</div><h3>Свой контент для каждого салона</h3><ul><li>Отдельные новости и сторис для Сити и Новой Риги, без копий</li><li>В текстах — «груминг», «стрижка собак», «зоосалон», «груминг кошек», цены от 5 800 ₽</li><li>Локальные ключи: Москва-Сити, «Деловой центр», Пресненская наб.; Новая Рига, Захарово, Истра, Estate Mall</li></ul></div>
+    <div class="step"><div class="when">Шаг 3 · с января</div><h3>Вернуть Сити в выдачу</h3><ul><li>Поток отзывов в Сити: просьба после визита, QR-код на стойке</li><li>Фото работ грумеров «до/после», видео процедур</li><li>Ответ на отзыв 2★ на Новой Риге</li><li>Цель — первая десятка по «стрижке собак» и «грумингу» из точек вокруг башни</li></ul></div>
+    <div class="step"><div class="when">Шаг 4 · февраль — май</div><h3>Главный сезон груминга</h3><ul><li>Пик «груминга» и «стрижки собак» — март, второй подъём — май</li><li>Экспресс-линька: спрос с марта по май в 2–3 раза выше января</li><li>Новая Рига: «груминг истра» за год +39% — тема выезда из Истры и Дедовска</li></ul></div>
+  </div>
+</section>
+</main>
+<div class="wrap"><footer>
+  <b>Источники и ограничения</b>
+  <ul>
+    <li>Публичные карточки Яндекс Карт сети Grooming Avenue (2 карточки) — рейтинг, оценки, отзывы, фото, видео, сторис, новости, товары, особенности, ссылки; ответы и отзывы по годам — по последним до 50 отзывам каждой карточки; на 02.12.2026.</li>
+    <li>Конкуренты: поиск «груминг», «зоосалон», «стрижка собак», «груминг кошек» на Яндекс Картах вокруг каждого салона; Москва-Сити — салоны в радиусе 1 км и самые заметные в выдаче в 1–3 км, Новая Рига — салоны в радиусе 3,5 км.</li>
+    <li>Позиции в выдаче: запросы «груминг», «зоосалон», «стрижка собак», «зоомагазин» в интерфейсе Яндекс Карт, для каждого салона — 8 точек в 2 км от него (С, СВ, В, ЮВ, Ю, ЮЗ, З, СЗ), масштаб 200 м, место по порядку карточек в левом списке, учтены первые 10; 64 проверки, 02.12.2026. Отметка о рекламе — по данным карточек в выдаче.</li>
+    <li>Доступа к кабинету Яндекс Бизнеса по этой сети нет, поэтому переходы, звонки и маршруты на странице не показаны. Сообщество VK открывается только после входа, поэтому его статистика в анализ не вошла.</li>
+    <li>Яндекс Вордстат, регионы «Москва» и «Москва и область», декабрь 2024 — октябрь 2026. Бренд — сумма запросов «груминг авеню» и «grooming avenue».</li>
+    <li>Сайт groomingavenue.ru — главная страница, 02.12.2026.</li>
+  </ul>
+</footer></div>
+<div class="tip" id="tip"></div>
+<script>
+const B=[
+ {id:'119052090987',name:'Москва-Сити',addr:'Пресненская наб., 12, этаж −2',ll:[37.537434,55.749633],r:5.0,n:54,rv:41,ph:165,vid:26,news:47,st:10,feats:15,goods:276,svc:0,good:false,ans:100,ansn:'41 из 41',y26:6,last:'29.08.2026',phone:'+7 499 911-00-17',access:'недоступно',soc:'Telegram и VK филиала Estate',book:'n1272698.yclients.ru'},
+ {id:'200778408242',name:'Новая Рига',addr:'д. Захарово, Заречная ул., 45А стр. 1, ТЦ Estate Mall',ll:[37.011946,55.790393],r:5.0,n:143,rv:75,ph:169,vid:3,news:25,st:10,feats:18,goods:276,svc:0,good:true,ans:96,ansn:'48 из 50',y26:13,last:'19.09.2026',phone:'+7 499 444-70-75, WhatsApp',access:'доступно',soc:'Telegram, WhatsApp',book:'n833545.yclients.ru'}
+];
+const COMP=[
+ {z:'city',name:'Моника',r:5.0,n:333,rv:205,ph:141,news:1,st:3,good:true,ll:[37.545144,55.743308]},
+ {z:'city',name:'ГавГрумЛав',r:5.0,n:94,rv:69,ph:129,news:8,st:0,good:true,ll:[37.545491,55.742565]},
+ {z:'city',name:'Businka',r:5.0,n:160,rv:109,ph:174,news:3,st:0,good:true,ll:[37.526896,55.751331]},
+ {z:'city',name:'М-груминг',r:5.0,n:65,rv:63,ph:115,news:0,st:0,good:true,ll:[37.524147,55.751802]},
+ {z:'city',name:'Искра жизни',r:5.0,n:965,rv:842,ph:258,news:155,st:10,good:true,ll:[37.528855,55.73811]},
+ {z:'city',name:'Барбердог',r:5.0,n:299,rv:235,ph:306,news:1,st:4,good:true,ll:[37.499875,55.736184]},
+ {z:'city',name:'Liq Petbar',r:5.0,n:190,rv:105,ph:153,news:0,st:6,good:false,ll:[37.550744,55.761837]},
+ {z:'city',name:'Кусь-Кусь',r:5.0,n:73,rv:52,ph:144,news:1,st:10,good:false,ll:[37.516701,55.75975]},
+ {z:'zah',name:'Puffy-Shop',r:5.0,n:145,rv:100,ph:81,news:2,st:3,good:true,ll:[37.012997,55.809945]},
+ {z:'zah',name:'AnimalSpa',r:5.0,n:62,rv:50,ph:167,news:21,st:9,good:true,ll:[36.988527,55.78561]},
+ {z:'zah',name:'Doggo',r:5.0,n:61,rv:50,ph:33,news:1,st:5,good:false,ll:[37.0439,55.786166]},
+ {z:'zah',name:'Keris Club',r:4.8,n:27,rv:21,ph:23,news:3,st:7,good:false,ll:[37.024289,55.808457]},
+ {z:'zah',name:'ВетВилль',r:4.9,n:267,rv:90,ph:24,news:0,st:0,good:false,ll:[37.038321,55.774705]}
+];
+const SERP={"city|груминг|0":[["Pets Boutique",1,116],["Пёс & Bath",1,125],["Pets Boutique",1,199],["Businka",0,160],["Grooming Hall",1,403],["Груминг Авеню",0,54],["Oh! My Pet",1,312],["Ефремова Пет Студия",1,233],["Pet Star",0,563],["Блэкгрумер",1,185]],"city|груминг|1":[["ГавГрумЛав",0,94],["Pets Boutique",1,199],["Liq Petbar",0,190],["Businka",0,160],["Shampets",1,276],["Oh! My Pet",1,312],["Pet Star",0,563],["Dog Corleone",1,325],["ГрумПерсона",0,83],["Чарлик",0,250]],"city|груминг|2":[["ГавГрумЛав",0,94],["Искра жизни",0,965],["Шарики",0,219],["Dog Corleone",1,325],["Booba Pet Club",1,117],["Груминг Авеню",0,54],["DogsFrogs",1,539],["Зоосалон на Пресне",0,320],["Четыре Лапы Груминг",0,16],["Поводок",0,67]],"city|груминг|3":[["ГавГрумЛав",0,94],["Businka",0,160],["Искра жизни",0,965],["Businka",0,301],["Моника",0,333],["DogsFrogs",1,450],["Четыре Лапы Груминг",0,16],["Монти",0,79],["Раф Груминг",1,53],["Фигаро",1,138]],"city|груминг|4":[["ГавГрумЛав",0,94],["Искра жизни",0,965],["Businka",0,160],["Барбердог",1,299],["Businka",0,301],["Луи Батон",0,284],["Ефремова Пет Студия",1,233],["Paw&Co",1,83],["Зоостиль",0,18],["Монти",0,79]],"city|груминг|5":[["ГавГрумЛав",0,94],["Искра жизни",0,965],["Businka",0,160],["АС. Грум",0,67],["PuffyAngel",0,57],["Пушистик",0,144],["Ефремова Пет Студия",1,233],["Сити Гав",1,55],["Раф Груминг",1,53],["Шерстиссимо",0,91]],"city|груминг|6":[["Businka",0,160],["Искра жизни",0,965],["Барбердог",1,299],["Груминг у Мишки",1,543],["Шерсть",0,166],["ГавГрумЛав",0,94],["КошкинДог",0,70],["Grooming House",0,164],["GroomWild",1,129],["Groom",0,30]],"city|груминг|7":[["Businka",0,160],["ГавГрумЛав",0,94],["Pets Boutique",1,199],["Sherlock",1,161],["НьюВетТех",0,782],["Grooming House",0,164],["Блэкгрумер",1,185],["КошкинДог",0,70],["Четыре Лапы Груминг",0,21],["Пушистик",0,144]],"city|зоосалон|0":[["Businka",0,160],["Pets Boutique",1,116],["Пёс & Bath",1,125],["Pets Boutique",1,199],["Grooming Hall",1,403],["Sherlock",1,161],["Поводок",0,67],["Oh! My Pet",1,312],["Собака Улыбака",0,135],["Блэкгрумер",1,185]],"city|зоосалон|1":[["Businka",0,160],["ГавГрумЛав",0,94],["Pets Boutique",1,199],["Liq Petbar",0,190],["Жук",1,35],["ГрумПерсона",0,83],["М-груминг",0,65],["Oh! My Pet",1,312],["Чарлик",0,250],["Боги Доги",0,12]],"city|зоосалон|2":[["ГавГрумЛав",0,94],["Шарики",0,219],["Dog Corleone",1,325],["Pet Corner",0,240],["Friendly Style",0,76],["Booba Pet Club",1,117],["Груминг Авеню",0,54],["Барбоскины",0,35],["Моника",0,233],["Pet Star",0,563]],"city|зоосалон|3":[["ГавГрумЛав",0,94],["Businka",0,160],["ЭкоКлуб",1,134],["Businka",0,301],["Моника",0,333],["Booba Pet Club",1,117],["Груминг Авеню",0,54],["М-груминг",0,65],["Фигаро",1,138],["Моника",0,233]],"city|зоосалон|4":[["ГавГрумЛав",0,94],["Businka",0,160],["Барбердог",1,299],["Businka",0,301],["Moscow Grooming Masters",1,30],["Груминг Авеню",0,54],["Зоостиль",0,18],["Монти",0,79],["Луи Батон",0,284],["Ефремова Пет Студия",1,233]],"city|зоосалон|5":[["Businka",0,160],["ГавГрумЛав",0,94],["Барбердог",1,299],["Моника",0,40],["Груминг у Мишки",1,543],["Раф Груминг",1,53],["PuffyAngel",0,57],["Сити Гав",1,55],["Груминг Авеню",0,54],["Шерстиссимо",0,91]],"city|зоосалон|6":[["Businka",0,160],["Барбердог",1,299],["Груминг у Мишки",1,543],["Кусь-Кусь",1,73],["Шерсть",0,166],["Груминг Авеню",0,54],["Grooming House",0,164],["GroomWild",1,129],["Шерстиссимо",0,91],["Groom",0,30]],"city|зоосалон|7":[["Businka",0,160],["ГавГрумЛав",0,94],["Пёс & Bath",1,125],["НьюВетТех",0,782],["Pets Boutique",1,199],["Grooming House",0,164],["Моника",0,333],["Блэкгрумер",1,185],["Pet Star",0,563],["ГрумПерсона",0,83]],"city|стрижка собак|0":[["Pets Boutique",1,116],["Пёс & Bath",1,125],["Businka",0,160],["Grooming Hall",1,403],["Pets Boutique",1,199],["Собака Улыбака",0,135],["Sherlock",1,161],["DogsFrogs",1,450],["Shampets",1,276],["Businka",0,442]],"city|стрижка собак|1":[["ГавГрумЛав",0,94],["Pets Boutique",1,199],["Efir",1,425],["Businka",0,160],["Liq Petbar",0,190],["Businka",0,442],["DogsFrogs",1,539],["Моника",0,333],["Pet Corner",0,240],["Dog Corleone",1,325]],"city|стрижка собак|2":[["ГавГрумЛав",0,94],["Gossip Pro",1,368],["Алекс",1,171],["Friendly Style",0,76],["Liq Petbar",0,190],["Dog Corleone",1,325],["Зоосалон на Пресне",0,320],["Моника",0,333],["Четыре Лапы Груминг",0,16],["Моника",0,233]],"city|стрижка собак|3":[["ГавГрумЛав",0,94],["Искра жизни",0,965],["Businka",0,301],["Шарики",0,219],["Businka",0,160],["Моника",0,233],["Раф Груминг",1,53],["Монти",0,79],["Кусь-Кусь",1,73],["Фигаро",1,138]],"city|стрижка собак|4":[["Искра жизни",0,965],["Kutuzova Club",1,94],["ГавГрумЛав",0,94],["Рум Грум",1,182],["АС. Грум",0,67],["Ефремова Пет Студия",1,233],["Луи Батон",0,284],["Сити Гав",1,55],["Четыре Лапы Груминг",0,16],["Барбердог",1,299]],"city|стрижка собак|5":[["Искра жизни",0,965],["Kutuzova Club",1,94],["ГавГрумЛав",0,94],["Элит-Мастер",0,99],["АС. Грум",0,67],["Луи Батон",0,284],["Раф Груминг",1,53],["Моника",0,333],["Сити Гав",1,55],["Lola Groom",0,10]],"city|стрижка собак|6":[["Искра жизни",0,965],["Kutuzova Club",1,94],["Businka",0,160],["Груминг у Мишки",1,543],["Элит-Мастер",0,99],["Моника",0,333],["Четыре Лапы Груминг",0,21],["Мишка грум",1,328],["Lola Groom",0,10],["Моника",0,40]],"city|стрижка собак|7":[["НьюВетТех",0,782],["ГавГрумЛав",0,94],["Businka",0,160],["Кусь-Кусь",1,73],["Pets Boutique",1,199],["Grooming House",0,164],["Пушистик",0,144],["Четыре Лапы Груминг",0,21],["Собака Улыбака",0,135],["Мишка грум",1,328]],"city|зоомагазин|0":[["Бетховен",0,269],["Бетховен",0,893],["Марквет",1,960],["Калот",0,333],["Бетховен",0,316],["Динозаврик",0,183],["Сами с усами",0,223],["Четыре Лапы",1,75],["КошкинДог",0,70],["Petshop.ru",1,223]],"city|зоомагазин|1":[["Бетховен",0,893],["Бетховен",0,269],["Бетховен",0,316],["Бетховен",0,577],["Марквет",1,960],["Лавруша",0,68],["Четыре Лапы",1,62],["DogsFrogs",1,450],["Четыре Лапы",1,40],["Ветна",0,44]],"city|зоомагазин|2":[["Бетховен",0,269],["Бетховен",0,577],["Бетховен",0,376],["Бетховен",0,893],["Четыре Лапы",1,62],["Зоотовары",0,74],["Четыре Лапы",1,489],["DogsFrogs",1,450],["Petshop.ru",1,181],["Pet Corner",0,240]],"city|зоомагазин|3":[["Бетховен",0,568],["Бетховен",0,577],["Четыре Лапы",1,40],["Businka",0,160],["Четыре Лапы",1,62],["Толстый Токи",0,256],["Четыре Лапы",1,73],["Зоотовары",0,74],["Petshop.ru",1,181],["Высокий пик",0,31]],"city|зоомагазин|4":[["Бетховен",0,16],["Businka",0,160],["Четыре Лапы",1,40],["Зооном",0,211],["Бетховен",0,568],["Petshop.ru",1,223],["Moscow Grooming Masters",1,30],["Четыре Лапы",1,73],["Моника",0,40],["Пет Диет",1,21]],"city|зоомагазин|5":[["Бетховен",0,16],["Businka",0,160],["Бетховен",0,303],["Четыре Лапы",1,null],["Зоозавр",1,156],["Pet Food",0,573],["Моника",0,40],["Сами с усами",0,223],["Зоотовары",0,74],["КошкинДог",0,70]],"city|зоомагазин|6":[["Бетховен",0,16],["Businka",0,160],["Бетховен",0,303],["Сами с усами",0,223],["Четыре Лапы",1,19],["Бетховен",0,245],["Четыре Лапы",1,null],["КошкинДог",0,70],["Зоотовары",0,74],["ЗооОптТорг.рф",0,null]],"city|зоомагазин|7":[["Бетховен",0,16],["Businka",0,160],["Марквет",1,960],["Зоовет",0,3047],["Четыре Лапы",1,19],["Зоозавр",1,156],["Зооном",0,211],["Зоозавр",1,74],["Зоомагазин",0,109],["Ветна",0,44]],"zah|груминг|0":[["Puffy-Shop",0,145],["Pets Lab",1,67],["Keris Club",1,27],["AnimalSpa",1,301],["Груминг Авеню",0,143],["AnimalSpa",1,62],["Doggo",1,61]],"zah|груминг|1":[["Keris Club",1,27],["Puffy-Shop",0,145],["AnimalSpa",1,301],["Груминг Авеню",0,143],["Doggo",1,61]],"zah|груминг|2":[["Груминг Авеню",0,143],["Puffy-Shop",0,145],["Keris Club",1,27],["Doggo",1,61],["ВетВилль",0,267]],"zah|груминг|3":[["Груминг Авеню",0,143],["ВетВилль",0,267],["Doggo",1,61]],"zah|груминг|4":[["AnimalSpa",1,62],["Груминг Авеню",0,143],["Doggo",1,61],["ВетВилль",0,267],["Bubble dog",1,32]],"zah|груминг|5":[["AnimalSpa",1,62],["Груминг Авеню",0,143],["МаксиГрум",0,283],["Велес",0,22]],"zah|груминг|6":[["AnimalSpa",1,62],["Груминг Авеню",0,143],["Puffy-Shop",0,145]],"zah|груминг|7":[["Keris Club",1,27],["Pets Lab",1,67],["Puffy-Shop",0,145],["Груминг Авеню",0,143],["AnimalSpa",1,62],["МаксиГрум",0,283]],"zah|зоосалон|0":[["Puffy-Shop",0,145],["Keris Club",1,27],["Pets Lab",1,67],["AnimalSpa",1,301],["Груминг Авеню",0,143],["AnimalSpa",1,62],["Doggo",1,61],["Джентли Борн",0,71]],"zah|зоосалон|1":[["Keris Club",1,27],["AnimalSpa",1,301],["Puffy-Shop",0,145],["Груминг Авеню",0,143],["Doggo",1,61]],"zah|зоосалон|2":[["Keris Club",1,27],["Doggo",1,61],["Puffy-Shop",0,145],["Груминг Авеню",0,143],["ВетВилль",0,267]],"zah|зоосалон|3":[["Груминг Авеню",0,143],["Doggo",1,61],["ВетВилль",0,267]],"zah|зоосалон|4":[["AnimalSpa",1,62],["Груминг Авеню",0,143],["Doggo",1,61],["ВетВилль",0,267],["Bubble dog",1,32]],"zah|зоосалон|5":[["AnimalSpa",1,62],["Груминг Авеню",0,143],["МаксиГрум",0,283]],"zah|зоосалон|6":[["AnimalSpa",1,62],["Puffy-Shop",0,145],["Груминг Авеню",0,143]],"zah|зоосалон|7":[["Keris Club",1,27],["Pets Lab",1,67],["AnimalSpa",1,62],["Puffy-Shop",0,145],["Груминг Авеню",0,143],["МаксиГрум",0,283]],"zah|стрижка собак|0":[["Keris Club",1,27],["Бетховен",0,49],["Puffy-Shop",0,145],["Груминг Авеню",0,143],["AnimalSpa",1,62],["ВетВилль",0,267],["AnimalSpa",1,301]],"zah|стрижка собак|1":[["Keris Club",1,27],["Бетховен",0,49],["Puffy-Shop",0,145],["Груминг Авеню",0,143],["AnimalSpa",1,301]],"zah|стрижка собак|2":[["Keris Club",1,27],["Груминг Авеню",0,143],["Puffy-Shop",0,145],["ВетВилль",0,267]],"zah|стрижка собак|3":[["Груминг Авеню",0,143],["ВетВилль",0,267]],"zah|стрижка собак|4":[["AnimalSpa",1,62],["Груминг Авеню",0,143],["ВетВилль",0,267]],"zah|стрижка собак|5":[["AnimalSpa",1,62],["Груминг Авеню",0,143]],"zah|стрижка собак|6":[["AnimalSpa",1,62],["Груминг Авеню",0,143],["Puffy-Shop",0,145]],"zah|стрижка собак|7":[["Keris Club",1,27],["AnimalSpa",1,62],["Груминг Авеню",0,143],["Puffy-Shop",0,145],["AnimalSpa",1,301],["Doggo",1,61],["ВетВилль",0,267]],"zah|зоомагазин|0":[["Keris Club",1,27],["Бигги Дог",0,63],["Puffy-Shop",0,145],["Бетховен",0,49],["Zverovski",0,22],["Зоомаркет",0,25],["Груминг Авеню",0,143],["Усишкин",0,null],["Бетховен",0,21]],"zah|зоомагазин|1":[["Keris Club",1,27],["Бетховен",0,49],["Бигги Дог",0,63],["Бетховен",0,245],["Zverovski",0,22],["Puffy-Shop",0,145],["Зоомаркет",0,25],["Груминг Авеню",0,143],["Усишкин",0,null]],"zah|зоомагазин|2":[["Keris Club",1,27],["Бигги Дог",0,63],["Бетховен",0,49],["Zverovski",0,22],["Puffy-Shop",0,145],["Груминг Авеню",0,143],["Зоомаркет",0,25],["Усишкин",0,null]],"zah|зоомагазин|3":[["Груминг Авеню",0,null]],"zah|зоомагазин|4":[["Груминг Авеню",0,null]],"zah|зоомагазин|5":[["Груминг Авеню",0,null]],"zah|зоомагазин|6":[["Бигги Дог",0,63],["Puffy-Shop",0,145],["Груминг Авеню",0,143],["Зоомаркет",0,25],["Зоополис",0,62]],"zah|зоомагазин|7":[["Keris Club",1,27],["Бигги Дог",0,63],["Бетховен",0,49],["Puffy-Shop",0,145],["Груминг Авеню",0,143]]};
+const WSL=['дек 24','янв 25','фев 25','мар 25','апр 25','май 25','июн 25','июл 25','авг 25','сен 25','окт 25','ноя 25','дек 25','янв 26','фев 26','мар 26','апр 26','май 26','июн 26','июл 26','авг 26','сен 26','окт 26'];
+const WS={"груминг|213":[30569,32126,34728,52232,44082,39496,41139,41928,38421,35861,36028,36430,33649,28684,30793,46098,40587,44431,39375,41169,42927,39352,40589],"груминг|1":[48858,51804,54877,81038,71043,67424,71984,75274,69361,63070,63398,61956,58694,51890,55628,82641,72671,78850,73747,76962,79048,69836,69433],"груминг кошек":[1346,1646,1751,2544,2564,2053,2553,2404,2068,1663,1469,1391,1238,1098,1106,1820,1859,2106,1553,2195,2089,1528,1505],"зоосалон":[5547,5117,5233,6399,6391,6056,5819,5764,5227,4879,4816,4678,5311,4302,4501,6777,5750,6000,5391,5478,4883,5337,5074],"груминг рядом":[554,647,596,884,931,653,787,805,610,615,578,591,558,424,532,916,852,786,724,813,828,602,716],"экспресс линька":[817,916,1013,1718,1896,1331,1536,1417,1254,957,931,935,584,613,749,1385,1557,1675,1187,1485,1589,1173,881],"тримминг":[2170,1907,2068,2645,2442,2125,1966,2260,1901,2034,2092,2029,1662,1451,1534,2460,2370,1874,1789,1844,1857,2037,1828],"ультразвуковая чистка зубов собаке":[248,305,345,326,301,252,229,295,252,258,311,305,212,211,210,322,283,290,264,263,325,268,379],"зоомагазин":[63818,65581,60060,65707,60218,56752,58595,62123,62989,56912,57283,57194,56196,53815,47422,62859,63386,58322,59249,67585,76939,69322,70164],"груминг истра":[155,169,190,258,304,242,408,438,320,263,247,259,248,200,235,425,509,397,445,521,477,347,354],"груминг красногорск":[257,260,314,449,486,469,386,475,414,334,298,314,331,250,271,404,376,443,411,412,394,458,408],"груминг дедовск":[43,38,58,58,68,103,80,95,85,64,80,86,63,36,50,149,79,99,119,94,70,79,107],"груминг авеню":[118,133,138,149,164,220,175,245,181,152,171,165,130,127,128,110,91,95,83,77,93,116,77],"grooming avenue":[23,34,19,14,24,12,14,17,8,10,32,15,7,9,4,20,9,11,6,20,4,11,14],"Барбердог":[450,321,358,470,585,455,370,432,489,455,441,444,480,332,357,554,454,529,459,598,473,535,514],"Businka":[330,334,432,300,522,383,396,387,468,272,312,251,327,257,168,312,280,281,169,259,306,213,202],"DogsFrogs":[63,55,71,54,57,33,36,39,38,35,59,39,81,61,27,36,50,29,22,22,18,60,57],"Grooming Hall":[101,65,63,50,64,31,54,70,51,39,59,66,103,65,59,58,49,78,48,30,31,55,104],"Pets Boutique":[44,24,17,40,40,34,16,38,19,17,41,22,43,37,27,54,51,85,22,14,22,48,44],"стрижка собак":[6270,5964,6304,8309,8283,6684,6426,7107,5699,4806,5311,5011,4689,4273,4356,7914,6012,6881,5556,5478,5167,4809,4927],"груминг салон":[4670,3998,4492,5332,5606,4547,5053,5505,5098,4843,4865,4835,4675,3714,4371,6855,6134,6702,6189,5885,5322,5311,5764],"стрижка кошек":[2685,1901,1783,2135,2263,2062,2107,2248,1774,1287,1477,1382,1163,1170,1041,1623,1483,1860,1358,1663,1511,1122,1320],"груминг собак":[3459,3678,3645,5038,5325,4080,4300,3902,3232,2927,3035,2895,2413,1861,2149,3457,3032,2986,2709,2872,2939,2657,2888],"мытье собак":[670,820,925,1006,943,755,805,776,841,713,891,840,747,616,456,965,826,856,679,831,1231,992,850]};
+const fmt=n=>n==null?'—':(typeof n==='number'?n.toLocaleString('ru-RU',{maximumFractionDigits:1}):n);
+const dec=v=>v==null?'—':v.toFixed(1).replace('.',',');
+const tip=document.getElementById('tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.style.opacity=0}
+const NS='http://www.w3.org/2000/svg';
+const CW=id=>Math.max(300,Math.min(1100,document.getElementById(id).clientWidth||640));
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function svg(id,w,h){const c=document.getElementById(id);c.innerHTML='';return el('svg',{viewBox:`0 0 ${w} ${h}`,role:'img'},c)}
+function hover(node,html){node.addEventListener('mousemove',e=>showTip(e,html));node.addEventListener('mouseleave',hideTip);node.addEventListener('touchstart',e=>showTip(e.touches[0],html),{passive:true})}
+function hbar(id,items,o={}){
+  const w=CW(id),lw=Math.min(o.lw||170,Math.round(w*0.47)),pad=o.pad||60,rh=o.rh||26,h=items.length*rh+6,max=o.max||Math.max(...items.map(i=>i.value)),W=w-lw-pad;
+  const s=svg(id,w,h);
+  items.forEach((it,i)=>{const y=i*rh+3,bw=Math.max(2,it.value/max*W);
+    const t=el('text',{x:lw-8,y:y+rh/2+4,'text-anchor':'end'},s);t.textContent=it.label;
+    el('rect',{x:lw,y:y+4,width:bw,height:rh-10,rx:4,fill:it.color||'var(--c1)'},s);
+    const v=el('text',{x:lw+bw+6,y:y+rh/2+4,class:'ax'},s);v.textContent=it.vlabel||fmt(it.value);
+    const hit=el('rect',{x:0,y,width:w,height:rh,class:'hit'},s);hover(hit,it.tip||`<b>${it.label}</b><br>${fmt(it.value)}`)});
+}
+function pair(id,items,o={}){
+  const w=CW(id),rh=34,lw=Math.min(o.lw||160,Math.round(w*0.45)),W=w-lw-(o.pad||70),h=items.length*rh+6,max=o.max||Math.max(...items.flatMap(i=>[i.a,i.b])),s=svg(id,w,h);
+  items.forEach((it,i)=>{const y=i*rh+3;const t=el('text',{x:lw-8,y:y+rh/2+4,'text-anchor':'end'},s);t.textContent=it.label;
+    const sc=v=>Math.max(2,v/max*W);
+    [[it.a,it.ca||'var(--c1)',4,it.la],[it.b,it.cb||'var(--c2)',18,it.lb]].forEach(([v,c,dy,lab])=>{const bw=sc(v);el('rect',{x:lw,y:y+dy,width:bw,height:11,rx:4,fill:c},s);const tx=el('text',{x:lw+bw+6,y:y+dy+10,class:'ax'},s);tx.textContent=lab!=null?lab:fmt(v)});
+    const hit=el('rect',{x:0,y,width:w,height:rh,class:'hit'},s);hover(hit,it.tip)});
+}
+function line(id,labels,series,o={}){
+  const w=CW(id),h=o.h||240,l=52,r=12,t=12,b=28,W=w-l-r,H=h-t-b;
+  const all=series.flatMap(s=>s.data.filter(v=>v!=null));const raw=Math.max(...all)*1.05,mag=Math.pow(10,Math.floor(Math.log10(raw/4))),max=Math.ceil(raw/4/mag)*mag*4,min=0;
+  const s=svg(id,w,h);const X=i=>l+i*(W/(labels.length-1)),Y=v=>t+H-(v-min)/(max-min)*H;
+  for(let k=0;k<=4;k++){const v=min+(max-min)*k/4,y=Y(v);el('line',{x1:l,x2:w-r,y1:y,y2:y,stroke:'var(--grid)'},s);const tx=el('text',{x:l-6,y:y+4,'text-anchor':'end',class:'ax'},s);tx.textContent=v>=10000?Math.round(v/1000)+'k':fmt(Math.round(v))}
+  const step=Math.ceil(labels.length/Math.max(3,Math.min(8,Math.floor(W/62))));labels.forEach((lb,i)=>{const last=labels.length-1;if(i!==last&&i%step)return;if(i===last&&last%step&&last%step<step*0.7)return;const tx=el('text',{x:X(i),y:h-8,'text-anchor':'middle',class:'ax'},s);tx.textContent=lb});
+  series.forEach(se=>{let d='';se.data.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+X(i)+','+Y(v)});el('path',{d,fill:'none',stroke:se.color,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},s)});
+  const cross=el('line',{y1:t,y2:t+H,stroke:'var(--ink-3)','stroke-dasharray':'3 3',opacity:0},s);
+  const dots=series.map(se=>el('circle',{r:4,fill:se.color,stroke:'var(--panel)','stroke-width':2,opacity:0},s));
+  const hit=el('rect',{x:l,y:t,width:W,height:H,class:'hit'},s);
+  const mv=e=>{const p=s.createSVGPoint();const pt=e.touches?e.touches[0]:e;p.x=pt.clientX;p.y=pt.clientY;const q=p.matrixTransform(s.getScreenCTM().inverse());const i=Math.max(0,Math.min(labels.length-1,Math.round((q.x-l)/(W/(labels.length-1)))));cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',1);
+    series.forEach((se,k)=>{const v=se.data[i];if(v==null){dots[k].setAttribute('opacity',0);return}dots[k].setAttribute('cx',X(i));dots[k].setAttribute('cy',Y(v));dots[k].setAttribute('opacity',1)});
+    showTip(pt,`<b>${(o.tl||labels)[i]}</b>`+series.map(se=>`<br>${se.name}: ${fmt(se.data[i])}`).join(''))};
+  hit.addEventListener('mousemove',mv);hit.addEventListener('touchmove',mv,{passive:true});hit.addEventListener('mouseleave',()=>{hideTip();cross.setAttribute('opacity',0);dots.forEach(d=>d.setAttribute('opacity',0))});
+}
+const km=(a,b)=>{const R=6371,r=x=>x*Math.PI/180;const dLa=r(b[1]-a[1]),dLo=r(b[0]-a[0]);const h=Math.sin(dLa/2)**2+Math.cos(r(a[1]))*Math.cos(r(b[1]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+COMP.forEach(c=>{c.d=km(c.z==='city'?B[0].ll:B[1].ll,c.ll)});
+const isUs=t=>/Груминг Авеню/.test(t);
+const DIRS=['С','СВ','В','ЮВ','Ю','ЮЗ','З','СЗ'],QS=['груминг','зоосалон','стрижка собак','зоомагазин'];
+const POS={};['city','zah'].forEach(b=>QS.forEach(q=>{POS[b+'|'+q]=DIRS.map((_,i)=>{const L=SERP[`${b}|${q}|${i}`];const k=L.findIndex(x=>isUs(x[0]));return k<0?0:k+1})}));
+const flat=b=>QS.flatMap(q=>POS[b+'|'+q]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const yoy=a=>(sum(a.slice(12,23))/sum(a.slice(0,11))-1)*100;
+const brandNow=sum(WS['груминг авеню'].slice(12))+sum(WS['grooming avenue'].slice(12)),brandPrev=sum(WS['груминг авеню'].slice(0,11))+sum(WS['grooming avenue'].slice(0,11)),brandY=(brandNow/brandPrev-1)*100;
+// KPIs
+const cTop10=flat('city').filter(x=>x>0).length,zTop5=flat('zah').filter(x=>x>0&&x<=5).length;
+document.getElementById('kpis').innerHTML=[
+ ['Филиалов',B.length,'Москва-Сити и Новая Рига'],
+ ['Оценок на Яндексе',fmt(B[0].n+B[1].n),'рейтинг 5,0 в обеих карточках'],
+ ['Новостей в карточках',fmt(B[0].news+B[1].news),'25 из них — копии'],
+ ['Услуг груминга с ценами',0,'из 276 позиций в карточке'],
+ ['«груминг» в Москве',fmt(Math.round(sum(WS['груминг|213'].slice(12))/11)),'запросов в месяц, Вордстат']
+].map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="n">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+const cityAds=Object.entries(SERP).filter(([k])=>k.startsWith('city')&&!k.includes('зоомагазин')).flatMap(([,L])=>L),cityAdN=cityAds.filter(x=>x[1]).length;
+document.getElementById('facts').innerHTML=[
+ ['r',`${cTop10} из 32`,'проверок, где салон в Москва-Сити попадает в первую десятку выдачи','По «стрижке собак» и «зоомагазину» — ни из одной из 8 точек вокруг башни'],
+ ['g',`${zTop5} из 32`,'проверок, где салон на Новой Риге в первой пятёрке','Первое место — в 7 проверках; выше чаще всего AnimalSpa и Keris Club с рекламой'],
+ ['r','0','услуг груминга с ценами в блоке «Товары и услуги»','276 позиций — только зоотовары, 212 из них шлейки; у конкурентов в выдаче видны цены на комплекс'],
+ ['r','25 из 25','новостей Новой Риги — копии новостей Москва-Сити','В текстах нет ни Новой Риги, ни Захарово, ни Estate Mall'],
+ ['y',`${brandY>0?'+':'−'}${fmt(Math.abs(Math.round(brandY)))}%`,'брендовый спрос Grooming Avenue за год',`${fmt(brandNow)} запросов за 11 месяцев 2026; рынок «груминга» в Москве и области +7%`],
+ ['r','6','новых отзывов в Москва-Сити за 2026 год','В 2025 году было 35; у соседей по башне — от 63 до 205 отзывов']
+].map(f=>`<div class="fact"><div class="big ${f[0]}">${f[1]}</div><b>${f[2]}</b><span>${f[3]}</span></div>`).join('');
+// table 01
+(function(){const rows=[['Адрес',b=>b.addr,'t'],['Рейтинг',b=>dec(b.r)],['Оценки',b=>fmt(b.n),b=>b.n<100?'w':''],['Отзывы',b=>fmt(b.rv),b=>b.rv<50?'w':''],['Новых отзывов в 2026',b=>b.y26,b=>b.y26<10?'w':''],['Ответы на отзывы',b=>b.ansn,b=>b.ans<100?'w':'ok'],['Фото',b=>fmt(b.ph)],['Видео',b=>b.vid,b=>b.vid<5?'w':''],['Новости',b=>b.news],['Сторис',b=>'есть','ok'],['Особенности',b=>b.feats],['Товары с ценами',b=>b.goods],['Услуги груминга с ценами',b=>b.svc,'w'],['«Хорошее место 2026»',b=>b.good?'есть':'нет',b=>b.good?'ok':'w'],['Вход для коляски',b=>b.access,b=>b.access==='недоступно'?'w':''],['Соцсети в карточке',b=>b.soc,b=>/Estate/.test(b.soc)?'w t':'t'],['Онлайн-запись',b=>b.book,'t']];
+ document.querySelector('#tb thead').innerHTML='<tr><th>Показатель</th>'+B.map(b=>`<th>${b.name}</th>`).join('')+'</tr>';
+ document.querySelector('#tb tbody').innerHTML=rows.map(([l,f,c])=>'<tr><td>'+l+'</td>'+B.map(b=>{const cl=typeof c==='function'?c(b):(c||'');return `<td class="${cl}">${f(b)}</td>`}).join('')+'</tr>').join('');})();
+// fill table
+(function(){const it=[['Название, рубрики, адрес, часы','✓','✓'],['Телефон','✓','✓ + WhatsApp'],['Сайт','✓','✓'],['Соцсети своего филиала','✗ ссылки Estate','✓'],['Онлайн-запись','✓','✓'],['Фото (от 100)','✓ 165','✓ 169'],['Видео','✓ 26','✗ 3'],['Новости (ежемесячно)','✓ 47','✗ 25 копий'],['Сторис','✓','✓'],['Товары с ценами','✓ 276','✓ 276'],['Услуги груминга с ценами','✗ 0','✗ 0'],['Особенности','✓ 15','✓ 18'],['Доступность входа','✗ недоступно','✓'],['Награда «Хорошее место 2026»','✗','✓'],['Ответы на все отзывы','✓','✗ 2 без ответа'],['Отзывы в 2026 (от 10)','✗ 6','✓ 13']];
+ document.querySelector('#fill thead').innerHTML='<tr><th>Элемент карточки</th><th>Москва-Сити</th><th>Новая Рига</th></tr>';
+ document.querySelector('#fill tbody').innerHTML=it.map(r=>'<tr><td>'+r[0]+'</td>'+r.slice(1).map(v=>`<td class="${v.startsWith('✗')?'w':'ok'}">${v}</td>`).join('')+'</tr>').join('');})();
+hbar('c-goods',[['Шлейки',212],['Шампуни',31],['Намордники',14],['Парфюм',8],['Пледы',8],['Коляски',1],['Лесенки',1],['Шубы и дубленки',1],['Услуги груминга',0]].map(([l,v])=>({label:l,value:Math.max(v,0.4),vlabel:String(v),color:v===0?'var(--s-risk)':l==='Шлейки'?'var(--s-mid)':'var(--c1)',tip:`<b>${l}</b><br>${v} позиций${l==='Шлейки'?'<br>«Шлейка Клик» повторяется 11 раз':''}`})),{lw:150,pad:40});
+pair('c-newskw',[['груминг',58,33],['собак',61,34],['стрижк',27,8],['зоосалон',25,0],['запись',10,2],['Москва',33,0],['Сити',6,0],['Новая Рига',3,0],['Захарово',1,0],['Estate Mall',1,0]].map(([l,a,b])=>({label:l,a,b,tip:`<b>«${l}»</b><br>Москва-Сити: ${a}<br>Новая Рига: ${b}`})),{lw:110,pad:40});
+// issues
+const ISS=[
+ ['Услуги','r','В «Товарах и услугах» нет ни одной услуги груминга','Обе карточки показывают только 276 зоотоваров. Комплекс, стрижка, экспресс-линька, УЗ-чистка зубов, озонотерапия и цены с сайта (от 5 800 ₽ для кошек, от 6 300 и 7 000 ₽ для собак) в карточку не внесены — по запросам «стрижка собак» и «груминг цена» карточке нечем совпасть.'],
+ ['Товары','m','Каталог перегружен дублями и одной категорией','212 из 276 позиций — шлейки, «Шлейка Клик» повторяется 11 раз одинаковыми карточками; описания товаров копируют тексты маркетплейсов.'],
+ ['Ссылки','r','В карточке Москва-Сити стоят соцсети другого филиала','Кнопки Telegram и VK ведут на @groomingavenue_estate и groomingavenuepremium — каналы Новой Риги. Своих ссылок Сити (t.me/groomingavenue, vk.com/grooming_avenue) в карточке нет.'],
+ ['Ссылки','m','Три разных ссылки онлайн-записи','Карточка Сити — n1272698.yclients, карточка Новой Риги — n833545.yclients, сайт — общий n576246. Клиент видит разные формы, аналитика записи дробится.'],
+ ['Новости','r','Новости Новой Риги — копии новостей Сити','Все 25 публикаций повторяют тексты карточки Сити; 4 залиты в один день 11.02.2026. В текстах нет локальных ключей: Новая Рига, Захарово, Истра, Estate Mall.'],
+ ['Новости','m','Новости в основном товарные, без цен','Пледы, косметика, манежи, корма, амуниция. Цены на груминг и призыв записаться встречаются редко; «стрижка» встречается в 2–4 раза реже, чем «собака», в превью нет ни одной цены в рублях.'],
+ ['Отзывы','r','Поток отзывов в Москва-Сити почти остановился','35 отзывов в 2025 году и 6 за 11 месяцев 2026-го, последний — 29.08. У салонов в радиусе 1 км — от 63 до 205 отзывов.'],
+ ['Отзывы','m','Отзыв 2★ на Новой Риге без ответа','Отзыв от 10.06.2026 висит без ответа владельца — его видят все, кто открывает отзывы.'],
+ ['Карточка','m','Сити без награды «Хорошее место 2026»','У Новой Риги и у всех четырёх салонов в радиусе 1 км от башни награда есть, у карточки Сити — нет.'],
+ ['Карточка','m','Вход на коляске — «недоступно» в Сити','Признак виден в карточке; если в башне есть лифт до этажа −2, его стоит исправить.'],
+ ['Видео','m','На Новой Риге 3 видео против 26 в Сити','Видео процедур и «до/после» — сильный материал для карточки салона.'],
+ ['Сайт','r','На главной нет H1 и почти нет текста про груминг','Слово «груминг» в видимом тексте главной не встречается, у 36 из 37 картинок нет alt, description говорит только про ТЦ Estate Mall — Москва-Сити не упомянута.']
+];
+document.getElementById('issues').innerHTML=ISS.map(i=>`<div class="iss ${i[1]==='m'?'m':''}"><div class="tag">${i[0]}</div><b>${i[2]}</b><span>${i[3]}</span></div>`).join('');
+// competitors
+function compChart(id,z,bi){const it=COMP.filter(c=>c.z===z).map(c=>({label:c.name,value:c.n,color:'var(--s-off)',vlabel:`${fmt(c.n)} · ${dec(c.d)} км`,tip:`<b>${c.name}</b><br>${dec(c.r)} ★, ${fmt(c.n)} оценок, ${fmt(c.rv)} отзывов<br>Фото: ${c.ph}, новостей: ${c.news}<br>${dec(c.d)} км от Grooming Avenue${c.good?'<br>«Хорошее место 2026»':''}`}));
+ it.push({label:'Grooming Avenue',value:B[bi].n,color:'var(--gold)',vlabel:fmt(B[bi].n),tip:`<b>Grooming Avenue · ${B[bi].name}</b><br>${fmt(B[bi].n)} оценок, ${B[bi].rv} отзывов`});
+ it.sort((a,b)=>b.value-a.value);hbar(id,it,{lw:140,pad:110});}
+compChart('c-cc','city',0);compChart('c-cz','zah',1);
+(function(){const rows=[...B.map((b,i)=>({...b,us:1,name:'Grooming Avenue · '+b.name,zone:b.name,d:0})),...COMP.map(c=>({...c,zone:c.z==='city'?'Москва-Сити':'Новая Рига'}))];
+ document.querySelector('#ct thead').innerHTML='<tr><th>Карточка</th><th>Зона</th><th>Км</th><th>Рейтинг</th><th>Оценки</th><th>Отзывы</th><th>Фото</th><th>Новости</th><th>Сторис</th><th>Хорошее место</th></tr>';
+ document.querySelector('#ct tbody').innerHTML=rows.sort((a,b)=>a.zone.localeCompare(b.zone)||(b.us||0)-(a.us||0)||b.n-a.n).map(r=>`<tr class="${r.us?'us':''}"><td>${r.name}</td><td class="t" style="min-width:0">${r.zone}</td><td>${r.us?'—':dec(r.d)}</td><td>${dec(r.r)}</td><td>${fmt(r.n)}</td><td>${fmt(r.rv)}</td><td>${r.ph}</td><td>${r.news}</td><td>${r.st?(r.st>=10?'10+':r.st):'нет'}</td><td>${r.good?'есть':'нет'}</td></tr>`).join('');})();
+function vsChart(id,key,lab){const it=[];[['city',0],['zah',1]].forEach(([z,bi])=>{it.push({label:'GA · '+B[bi].name,value:B[bi][key],color:'var(--gold)'});COMP.filter(c=>c.z===z&&c.d<=(z==='city'?1.05:3.6)).sort((a,b)=>b[key]-a[key]).forEach(c=>it.push({label:c.name,value:c[key],color:'var(--s-off)',tip:`<b>${c.name}</b><br>${lab}: ${fmt(c[key])}<br>${dec(c.d)} км от Grooming Avenue · ${B[bi].name}`}))});hbar(id,it,{lw:150,rh:24});}
+vsChart('c-rv','rv','Отзывов');vsChart('c-ph','ph','Фото');
+// serp
+(function(){const c=flat('city'),z=flat('zah');
+ document.getElementById('sp-c').textContent=`${c.filter(x=>x).length} из 32`;document.getElementById('sp-cp').textContent=`проверок; лучшее место — ${Math.min(...c.filter(x=>x))}-е, по «стрижке собак» и «зоомагазину» — ни разу`;
+ document.getElementById('sp-z').textContent=`${z.filter(x=>x&&x<=5).length} из 32`;document.getElementById('sp-zp').textContent=`проверок; первое место — ${z.filter(x=>x===1).length} раз`;
+ document.getElementById('sp-ad').textContent=`${Math.round(cityAdN/cityAds.length*100)}%`;document.getElementById('sp-adp').textContent=`мест в первой десятке по «грумингу», «зоосалону» и «стрижке собак» вокруг башни заняли карточки с рекламой`;
+ document.querySelector('#serp-t thead').innerHTML='<tr><th>Филиал · запрос</th>'+DIRS.map(d=>`<th>${d}</th>`).join('')+'<th>В топ-10</th></tr>';
+ const rows=[];['city','zah'].forEach((b,bi)=>QS.forEach(q=>rows.push([b,bi,q])));
+ document.querySelector('#serp-t tbody').innerHTML=rows.map(([b,bi,q])=>{const v=POS[b+'|'+q],k=v.filter(x=>x).length;return `<tr><td>${B[bi].name} · ${q}</td>`+v.map((x,i)=>{const cl=x===1?'p1':(x>=2&&x<=3?'p2':(x>=4&&x<=5?'p2':'p4'));return `<td class="p ${x>=1&&x<=3?(x===1?'p1':'p2'):(x>=4&&x<=5?'p2':'p4')}" data-k="${b}|${q}|${i}">${x||'10+'}</td>`}).join('')+`<td class="${k<4?'w':''}">${k} из 8</td></tr>`}).join('');
+ document.querySelectorAll('#serp-t td.p').forEach(td=>{const L=SERP[td.dataset.k],[b,q,i]=td.dataset.k.split('|');const top=L.slice(0,5).map((x,j)=>`${j+1}. ${x[0]}${x[1]?' (реклама)':''}`).join('<br>');hover(td,`<b>${B[b==='city'?0:1].name} · «${q}»</b><br>Точка: 2 км на ${DIRS[+i]}<br>${top}`)});
+ function above(b,id){const cnt={};Object.entries(SERP).filter(([k])=>k.startsWith(b)&&!k.includes('зоомагазин')).forEach(([,L])=>{const p=L.findIndex(x=>isUs(x[0]));const lim=p<0?L.length:p;const seen=new Set();L.slice(0,lim).forEach(x=>{if(seen.has(x[0]))return;seen.add(x[0]);cnt[x[0]]=cnt[x[0]]||{n:0,ad:0};cnt[x[0]].n++;if(x[1])cnt[x[0]].ad++})});
+  const it=Object.entries(cnt).sort((a,b)=>b[1].n-a[1].n).slice(0,10).map(([n,v])=>({label:n,value:v.n,vlabel:v.n+' раз',color:v.ad?'var(--s-risk)':'var(--s-off)',tip:`<b>${n}</b><br>Выше Grooming Avenue в ${v.n} проверках из 24${v.ad?`<br>С рекламой — в ${v.ad}`:''}`}));hbar(id,it,{max:24,lw:150,pad:70});}
+ above('city','c-above-c');above('zah','c-above-z');
+})();
+// seo
+document.getElementById('kw').innerHTML=[['груминг',38700],['груминг москва',2733],['стрижка собак',4927],['зоосалон',5074],['груминг салон',5764],['груминг собак',2888],['тримминг',1828],['груминг кошек',1505],['стрижка кошек',1320],['экспресс линька',881],['мытье собак',850],['груминг рядом',716],['груминг цена',524],['груминг салон москва',432],['УЗ-чистка зубов собаке',379],['груминг истра',354]].map(k=>`<span>${k[0]}<em>${fmt(k[1])}</em></span>`).join('');
+document.querySelector('#site tbody').innerHTML=[['Title','Груминг салон для кошек и собак — Grooming Avenue','ok'],['Description','только «в ТЦ ESTATE MALL», без Москва-Сити','w'],['H1','нет','w'],['«груминг» в тексте главной','0 раз','w'],['Картинки без alt','36 из 37','w'],['Разметка организации','есть','ok'],['Страницы пород','17','ok'],['Ссылки на карточки Яндекс Карт','нет','w'],['Цены на сайте','от 5 800 ₽','ok']].map(r=>`<tr><td>${r[0]}</td><td class="${r[2]}" style="white-space:normal;text-align:left">${r[1]}</td></tr>`).join('');
+document.querySelector('#links thead').innerHTML='<tr><th>Ссылка</th><th>Москва-Сити</th><th>Новая Рига</th><th>Сайт</th></tr>';
+document.querySelector('#links tbody').innerHTML=[['Telegram',['@groomingavenue_estate — канал Estate','w'],['@groomingavenueESTATE','ok'],['t.me/groomingavenue и t.me/groomingavenue_estate','ok']],['VK',['groomingavenuepremium — группа Estate','w'],['нет','w'],['vk.com/grooming_avenue и groomingavenuepremium','ok']],['Онлайн-запись',['n1272698.yclients.ru','w'],['n833545.yclients.ru','w'],['n576246.yclients.com','w']],['WhatsApp',['нет','w'],['есть','ok'],['нет','w']]].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(([v,c])=>`<td class="${c}" style="white-space:normal;text-align:left">${v}</td>`).join('')}</tr>`).join('');
+// voice
+(function(){const yrs=['2023','2024','2025','2026'],c={2025:35,2026:6},z={2023:19,2024:6,2025:12,2026:13};pair('c-yr',yrs.map(y=>({label:y,a:c[y]||0,b:z[y]||0,la:String(c[y]||0),lb:String(z[y]||0),tip:`<b>${y}</b><br>Москва-Сити: ${c[y]||0}<br>Новая Рига: ${z[y]||0}`})),{lw:60,pad:40});
+ hbar('c-ans',B.map(b=>({label:b.name,value:b.ans,vlabel:b.ans+'% · '+b.ansn,color:b.ans<100?'var(--s-mid)':'var(--s-strong)'})),{max:100,lw:120,pad:110});})();
+// brand
+(function(){const ga=WS['груминг авеню'].map((v,i)=>v+WS['grooming avenue'][i]);const br=[['Grooming Avenue',ga],...['Барбердог','Businka','Grooming Hall','DogsFrogs','Pets Boutique'].map(n=>[n,WS[n]])].map(([n,a])=>[n,sum(a.slice(12)),yoy(a)]).sort((a,b)=>b[1]-a[1]);
+ hbar('c-brand',br.map(b=>({label:b[0],value:b[1],color:b[0]==='Grooming Avenue'?'var(--gold)':'var(--s-off)',vlabel:fmt(b[1])+'  '+(b[2]>0?'+':'')+fmt(Math.round(b[2]*10)/10)+'%',tip:`<b>${b[0]}</b><br>${fmt(b[1])} запросов за 11 месяцев<br>Год к году: ${b[2]>0?'+':''}${fmt(Math.round(b[2]*10)/10)}%`})),{lw:150,pad:120});
+ const ML=['дек','янв','фев','мар','апр','май','июн','июл','авг','сен','окт'];line('c-bvl',ML,[{name:'2024–2025',color:'var(--s-off)',data:ga.slice(0,11)},{name:'2025–2026',color:'var(--gold)',data:ga.slice(12,23)}]);})();
+// market
+line('c-gr',WSL,[{name:'Москва',color:'var(--c1)',data:WS['груминг|213']},{name:'Москва и область',color:'var(--c2)',data:WS['груминг|1']}]);
+line('c-west',WSL,[{name:'груминг истра',color:'var(--c1)',data:WS['груминг истра']},{name:'груминг красногорск',color:'var(--c2)',data:WS['груминг красногорск']},{name:'груминг дедовск',color:'var(--c3)',data:WS['груминг дедовск']}]);
+(function(){const keys=[['груминг (Москва и область)','груминг|1'],['груминг истра','груминг истра'],['груминг дедовск','груминг дедовск'],['груминг салон','груминг салон'],['зоомагазин','зоомагазин'],['груминг рядом','груминг рядом'],['груминг (Москва)','груминг|213'],['груминг красногорск','груминг красногорск'],['мытье собак','мытье собак'],['УЗ-чистка зубов собаке','ультразвуковая чистка зубов собаке'],['зоосалон','зоосалон'],['экспресс линька','экспресс линька'],['тримминг','тримминг'],['стрижка собак','стрижка собак'],['груминг кошек','груминг кошек'],['стрижка кошек','стрижка кошек'],['груминг собак','груминг собак']];
+ const it=keys.map(([l,k])=>[l,yoy(WS[k]),sum(WS[k].slice(12))]).sort((a,b)=>b[1]-a[1]);
+ const w=CW('c-div'),rh=24,lw=Math.min(240,Math.round(w*0.42)),h=it.length*rh+6,mid=lw+(w-lw-50)*0.55,sc=(w-lw-60)*0.45/45,s=svg('c-div',w,h);
+ el('line',{x1:mid,x2:mid,y1:0,y2:h,stroke:'var(--ink-3)','stroke-width':1},s);
+ it.forEach((d,i)=>{const y=i*rh+3,v=Math.max(-45,Math.min(45,d[1])),bw=Math.max(2,Math.abs(v)*sc);const t=el('text',{x:lw-8,y:y+rh/2+4,'text-anchor':'end'},s);t.textContent=d[0];
+  el('rect',{x:v>=0?mid:mid-bw,y:y+4,width:bw,height:rh-9,rx:4,fill:v>=0?'var(--pos)':'var(--neg)'},s);
+  const tx=el('text',{x:v>=0?mid+bw+5:mid-bw-5,y:y+rh/2+4,'text-anchor':v>=0?'start':'end',class:'ax'},s);tx.textContent=(d[1]>0?'+':'')+fmt(Math.round(d[1]*10)/10)+'%';
+  const hit=el('rect',{x:0,y,width:w,height:rh,class:'hit'},s);hover(hit,`<b>${d[0]}</b><br>${d[1]>0?'+':''}${fmt(Math.round(d[1]*10)/10)}% год к году<br>${fmt(d[2])} запросов за 11 месяцев`)});})();
+// season
+(function(){const L=WSL.slice(11),S=[['Груминг','груминг|213'],['Стрижка собак','стрижка собак'],['Груминг салон','груминг салон'],['Зоосалон','зоосалон'],['Груминг кошек','груминг кошек'],['Экспресс-линька','экспресс линька'],['Тримминг','тримминг'],['Мытьё собак','мытье собак']].map(([n,k])=>[n,WS[k].slice(11)]);
+ const w=CW('c-heat'),lw=Math.min(150,Math.round(w*0.3)),cw=(w-lw)/12,rh=30,h=S.length*rh+26,s=svg('c-heat',w,h);
+ L.forEach((lb,j)=>{if(cw<34&&j%2)return;const tx=el('text',{x:lw+j*cw+cw/2,y:h-6,'text-anchor':'middle',class:'ax'},s);tx.textContent=lb.split(' ')[0]});
+ S.forEach(([n,v],i)=>{const mx=Math.max(...v),mn=Math.min(...v);const t=el('text',{x:lw-8,y:i*rh+rh/2+4,'text-anchor':'end'},s);t.textContent=n;
+  v.forEach((x,j)=>{const a=0.08+0.92*(x-mn)/(mx-mn||1);const r=el('rect',{x:lw+j*cw+1,y:i*rh+1,width:cw-2,height:rh-2,rx:4,fill:'var(--c1)','fill-opacity':a.toFixed(2)},s);hover(r,`<b>${n}</b> · ${L[j]}<br>${fmt(x)} запросов`)})});})();
+document.getElementById('seasc').innerHTML=[
+ ['Главный пик','Март','«Груминг» в Москве — 46 тыс. запросов в марте 2026 против 29 тыс. в январе; «стрижка собак» +85% к январю'],
+ ['Второй подъём','Май и август','Весенняя и летняя стрижка; экспресс-линька в мае почти втрое выше декабря — 1 675 запросов против 584'],
+ ['Тихий месяц','Январь','Минимум года по «грумингу», «стрижке собак» и «зоосалону» — время для акций, абонементов и сертификатов']].map(c=>`<div class="sc"><div class="k">${c[0]}</div><div class="t">${c[1]}</div><p>${c[2]}</p></div>`).join('');
+</script>
+</body>
+</html>
