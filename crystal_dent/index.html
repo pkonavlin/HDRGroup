@@ -1,507 +1,489 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crystal Dent — ТЗ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Проект «Crystal Dent»</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ocean-deep: #0e3b47;
-    --ocean: #1b6b78;
-    --ocean-soft: #4c97a0;
-    --ice: #eef6f5;
-    --paper: #f7faf9;
-    --surface: #ffffff;
-    --roe: #d96a3b;
-    --roe-soft: #f0a47a;
-    --ink: #0f2429;
-    --ink-soft: #4a6167;
-    --ink-faint: #7c9296;
-    --line: #cfe1de;
-    --line-soft: #e2eeec;
-    --radius: 14px;
-    --shadow: 0 1px 2px rgba(15, 36, 41, 0.06), 0 8px 24px -12px rgba(15, 36, 41, 0.18);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ocean-deep: #bfe3e6;
-      --ocean: #7fc4c9;
-      --ocean-soft: #5aa5ab;
-      --ice: #12292d;
-      --paper: #0b1d22;
-      --surface: #102529;
-      --roe: #f0895a;
-      --roe-soft: #c96636;
-      --ink: #e9f3f1;
-      --ink-soft: #b6cbc8;
-      --ink-faint: #7f9a97;
-      --line: #24444b;
-      --line-soft: #1b3338;
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 28px -12px rgba(0, 0, 0, 0.5);
-    }
-  }
-  :root[data-theme="dark"] {
-    --ocean-deep: #bfe3e6;
-    --ocean: #7fc4c9;
-    --ocean-soft: #5aa5ab;
-    --ice: #12292d;
-    --paper: #0b1d22;
-    --surface: #102529;
-    --roe: #f0895a;
-    --roe-soft: #c96636;
-    --ink: #e9f3f1;
-    --ink-soft: #b6cbc8;
-    --ink-faint: #7f9a97;
-    --line: #24444b;
-    --line-soft: #1b3338;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 28px -12px rgba(0, 0, 0, 0.5);
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 16px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1, h2, h3, h4 { font-family: "Bricolage Grotesque", "Public Sans", sans-serif; text-wrap: balance; margin: 0; }
-  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
-  a { color: var(--ocean); }
-
-  header.topbar { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line-soft); }
-  .topbar-inner { max-width: 1080px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
-  .topbar .brand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 0.98rem; color: var(--ocean-deep); white-space: nowrap; }
-  .topbar nav { display: flex; gap: 4px; flex-wrap: wrap; }
-  .topbar nav a { color: var(--ink-soft); text-decoration: none; font-size: 0.84rem; padding: 7px 11px; border-radius: 8px; transition: background 0.15s ease, color 0.15s ease; white-space: nowrap; }
-  .topbar nav a:hover { background: var(--ice); color: var(--ink); }
-
-  main { max-width: 1080px; margin: 0 auto; padding: 44px 32px 100px; }
-  @media (max-width: 720px) { .topbar-inner { padding: 12px 20px; } main { padding: 32px 20px 80px; } }
-
-  header.hero { margin-bottom: 40px; }
-  .eyebrow { font-family: "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; color: var(--ocean); margin-bottom: 14px; }
-  h1.title { font-size: clamp(2rem, 4vw, 2.7rem); font-weight: 700; color: var(--ocean-deep); }
-  .lede { max-width: 62ch; color: var(--ink-soft); font-size: 1.05rem; margin-top: 14px; }
-  .meta-row { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; font-size: 0.86rem; color: var(--ink-faint); }
-  .meta-row span b { color: var(--ink-soft); font-weight: 600; }
-
-  section { margin-bottom: 64px; scroll-margin-top: 88px; }
-  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
-  .section-head .num { font-family: "IBM Plex Mono", monospace; color: var(--ocean-soft); font-size: 0.9rem; }
-  .section-head h2 { font-size: 1.5rem; color: var(--ocean-deep); }
-  .section-sub { color: var(--ink-faint); font-size: 0.9rem; margin-top: -12px; margin-bottom: 22px; max-width: 68ch; }
-
-  .fact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-  .fact-card { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
-  .fact-card .k { font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ocean); margin-bottom: 8px; }
-  .fact-card .v { font-size: 0.92rem; color: var(--ink); line-height: 1.5; }
-  .fact-card .v small { display: block; color: var(--ink-faint); font-size: 0.8rem; margin-top: 4px; }
-
-  /* brand board — swatches only */
-  .swatch-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  .swatch { border-radius: 10px; height: 88px; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; border: 1px solid rgba(0,0,0,0.06); color: #fff; }
-  .swatch.light { color: #241f1c; }
-  .swatch .role { font-family: "IBM Plex Mono", monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.82; }
-  .swatch .name { font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; font-weight: 500; }
-  @media (max-width: 700px) { .swatch-row { grid-template-columns: repeat(2, 1fr); } }
-
-  .sequence { display: flex; flex-wrap: wrap; border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
-  .sequence .step { flex: 1 1 150px; padding: 16px 16px; border-right: 1px solid var(--line-soft); }
-  .sequence .step:last-child { border-right: none; }
-  .sequence .step.new { background: var(--ice); }
-  .sequence .step .n { font-family: "IBM Plex Mono", monospace; color: var(--roe); font-size: 0.75rem; margin-bottom: 6px; }
-  .sequence .step .t { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
-  .sequence .step .d { font-size: 0.8rem; color: var(--ink-faint); }
-
-  .tone-banner { background: var(--ice); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; font-size: 0.86rem; color: var(--ink-soft); margin-bottom: 22px; }
-  .tone-banner b { color: var(--ocean-deep); }
-
-  .theme-card { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 18px; padding: 26px 28px; margin-bottom: 20px; box-shadow: var(--shadow); }
-  .theme-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
-  .theme-head h3 { font-size: 1.2rem; color: var(--ink); }
-  .theme-tag { font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; background: var(--ice); color: var(--ocean-deep); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
-  .theme-idx { font-family: "IBM Plex Mono", monospace; color: var(--ink-faint); font-size: 0.78rem; margin-bottom: 4px; }
-
-  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; margin-top: 18px; }
-  @media (max-width: 720px) { .field-grid { grid-template-columns: 1fr; } }
-  .field .label { font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ocean); margin-bottom: 6px; }
-  .field .body { font-size: 0.92rem; color: var(--ink-soft); }
-  .field.full { grid-column: 1 / -1; }
-  .field.voice .body { font-style: italic; color: var(--ink); }
-  .field ul { margin: 4px 0 0; padding-left: 18px; }
-  .field li { margin-bottom: 5px; }
-
-  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
-  .chip { font-family: "IBM Plex Mono", monospace; font-size: 0.74rem; background: var(--ice); color: var(--ocean-deep); border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; }
-
-  .cover-brief { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 16px; }
-  .cover-brief .label { color: var(--roe); }
-
-  .story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-  .story-card { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 16px; padding: 22px 24px; box-shadow: var(--shadow); }
-  .story-card .idx { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--ocean-soft); margin-bottom: 8px; }
-  .story-card h3 { font-size: 1.08rem; color: var(--ink); margin-bottom: 14px; }
-  .slide-block { margin-bottom: 14px; }
-  .slide-block .label { font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ocean); margin-bottom: 5px; }
-  .slide-block .body { font-size: 0.88rem; color: var(--ink-soft); }
-  .slide-block ul { margin: 4px 0 0; padding-left: 16px; }
-  .slide-block li { margin-bottom: 3px; }
-  .slide-block.design .label { color: var(--roe); }
-
-  /* Карта тем — вертикальный аккордеон по этапам, снизу — актуальный этап открыт */
-  .map-accordion { border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
-  .stage-acc { border-bottom: 1px solid var(--line-soft); }
-  .stage-acc:last-child { border-bottom: none; }
-  .stage-acc summary { list-style: none; cursor: pointer; padding: 16px 28px; display: flex; align-items: center; gap: 10px; font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--ink-faint); transition: background 0.15s ease, color 0.15s ease; }
-  .stage-acc summary::-webkit-details-marker { display: none; }
-  .stage-acc summary::before { content: "›"; font-size: 1.05rem; line-height: 1; transition: transform 0.15s ease; }
-  .stage-acc[open] summary::before { transform: rotate(90deg); }
-  .stage-acc[open] > summary { background: var(--ice); color: var(--ink); }
-  .stage-acc summary .cur { color: var(--roe); }
-  .stage-acc .roadmap { padding: 24px 28px 26px; }
-
-  .roadmap { display: flex; flex-direction: column; border-left: 2px dashed var(--line); margin-left: 8px; padding-left: 24px; }
-  .roadmap-item { position: relative; padding-bottom: 20px; }
-  .roadmap-item:last-child { padding-bottom: 0; }
-  .roadmap-item::before { content: ""; position: absolute; left: -30px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--roe); }
-  .roadmap-item .kind { font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ocean); margin-bottom: 3px; }
-  .roadmap-item h4 { font-size: 0.96rem; margin-bottom: 4px; color: var(--ink); }
-  .roadmap-item p { font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
-
-  .field-grid > .field { min-width: 0; }
-  .ws-wrap { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 10px; }
-  table.ws { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 520px; }
-  table.ws th, table.ws td { padding: 7px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; color: var(--ink-soft); }
-  table.ws th { font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ocean); background: var(--ice); }
-  table.ws tr:last-child td { border-bottom: none; }
-  table.ws .r { text-align: right; font-family: "IBM Plex Mono", monospace; white-space: nowrap; }
-  table.ws .up { color: #1f8a5b; } table.ws .dn { color: var(--roe); }
+:root{
+  color-scheme:dark;
+  --bg:#0F1B2D; --panel:#16263E; --panel-2:#1B2E4A; --sunk:#0C1626;
+  --ink:#EEF1F5; --ink-2:#B8C2CF; --ink-3:#8794A6;
+  --line:rgba(152,161,172,.20); --gold-line:rgba(227,192,138,.30);
+  --gold:#E3C08A; --gold-2:#D9B870; --bronze:#B89A5A; --gold-soft:rgba(227,192,138,.10);
+  --crit:#F08A7E; --crit-soft:rgba(240,138,126,.13); --warn:#E8B65F; --warn-soft:rgba(232,182,95,.13); --good:#7FCBA4; --good-soft:rgba(127,203,164,.13);
+  --f-mark:'EB Garamond',Georgia,serif; --f-display:'Montserrat',system-ui,sans-serif; --f-body:'Manrope',system-ui,-apple-system,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--sunk)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,22,38,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold-line)}
+.bar-in,.subnav-in,.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding-block:12px}
+.id{display:flex;align-items:center;gap:14px;min-width:0}
+.mark{font-family:var(--f-mark);font-weight:600;color:var(--gold);font-size:17px;letter-spacing:.32em;white-space:nowrap}
+.mark i{font-style:normal;color:var(--bronze);margin:0 .05em}
+.mark small{font-size:12.5px;letter-spacing:.42em;color:var(--ink-2);margin-left:.4em}
+.id .sep{width:1px;height:22px;background:var(--gold-line)}
+.co{font:600 14px var(--f-display);color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:4px;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:4px}
+.tabs button{font:600 13.5px var(--f-body);color:var(--ink-2);background:none;border:0;border-radius:7px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--gold);color:#16263E}
+.subnav{border-top:1px solid var(--line)}
+.subnav-in{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.subnav-in::-webkit-scrollbar{display:none}
+.subnav button{font:500 12.5px var(--f-mono);color:var(--ink-3);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.subnav button:hover,.subnav button.on{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
+@media(max-width:640px){.bar-in{gap:10px}.tabs{width:100%}.tabs button{flex:1;padding:7px 6px}.id .sep{display:none}.id{width:100%;justify-content:space-between}}
+@media(max-width:380px){.mark{font-size:15px;letter-spacing:.24em}.mark small{display:none}}
+main section,main header.top,main .hero{scroll-margin-top:150px}
+main section{padding-block:48px;border-bottom:1px solid var(--line)}
+main section:last-of-type{border-bottom:0}
+.vc .hero{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);display:block;margin-bottom:12px}
+.vc .hero h1{font-size:clamp(26px,4vw,40px);line-height:1.12;max-width:22ch}
+.vc .lead{margin:14px 0 0;max-width:62ch;color:var(--ink-2);font-size:16.5px}
+.vc .factgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:30px}
+.vc .fact{background:var(--panel);padding:16px 18px;min-width:0}
+.vc .fact .k{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.vc .fact .v{margin-top:6px;font:700 15.5px var(--f-display)}
+.vc .fact .v small{display:block;font:500 13px var(--f-body);color:var(--ink-2);margin-top:3px}
+.vc .sec-head{margin-bottom:26px;display:grid;gap:6px;max-width:70ch}
+.vc .sec-num{font-family:var(--f-mono);font-size:12px;color:var(--gold);font-weight:600}
+.vc .sec-head h2{font-size:clamp(22px,3vw,28px)}
+.vc .sec-head p{margin:0;color:var(--ink-2)}
+.vc .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.vc .swatch{border-radius:12px;padding:18px 16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line)}
+.vc .swatch .role{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.vc .swatch .name{font-weight:700;font-size:14.5px;margin-top:5px}
+.vc .swatch .hex{font-family:var(--f-mono);font-size:12.5px;margin-top:3px;opacity:.85}
+.vc .cycle{display:grid;gap:12px}
+.vc .cycle-row{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.vc .cycle-row .tag{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--gold);white-space:nowrap;padding-top:3px;min-width:60px}
+.vc .cycle-row p{margin:0;font-size:15px;min-width:0}
+.vc .cycle-row p b{color:var(--ink)}
+.vc .cycle-row p span{display:block;color:var(--ink-2);font-size:14px;margin-top:4px}
+.vc .tone-banner{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:10px;padding:13px 16px;font-size:14px;color:var(--ink-2)}
+.vc .tone-banner b{color:var(--ink)}
+.vc .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:18px}
+.vc .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.vc .card-top>div{min-width:0}
+.vc .num{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.vc .card h3{font:700 20px/1.3 var(--f-display);max-width:46ch;margin-top:6px}
+.vc .purpose{font-family:var(--f-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.vc .intro{margin-top:16px;font-size:15px;padding:14px 16px;background:var(--sunk);border-radius:10px;border-left:3px solid var(--gold)}
+.vc .intro .lbl,.vc .thesis-lbl,.vc .seo-box .lbl,.vc .cover-box .lbl{display:block;font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:8px}
+.vc .intro .lbl{color:var(--gold)}
+.vc .thesis-lbl{color:var(--ink-3);margin-top:18px}
+.vc .thesis{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.vc .thesis li{position:relative;padding-left:20px;font-size:15px}
+.vc .thesis li::before{content:"";position:absolute;left:2px;top:.65em;width:8px;height:1px;background:var(--gold)}
+.vc .src{display:inline-block;margin-left:8px;font-family:var(--f-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:1px 6px;vertical-align:1px;white-space:nowrap}
+.vc .seo-box{margin-top:18px;padding:14px 16px;background:var(--sunk);border:1px solid var(--line);border-radius:10px}
+.vc .seo-box .lbl{color:var(--ink-3)}
+.vc .seo-box.legal{border-color:var(--gold-line)}
+.vc .seo-box.legal .lbl{color:var(--gold)}
+.vc .seo-box.legal ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14px;color:var(--ink-2)}
+.vc .meta-row{display:grid;margin-bottom:8px;font-size:14px;color:var(--ink-2)}
+.vc .meta-row b{color:var(--gold-2);font-weight:600;font-size:12px}
+.vc .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vc .chip-kw{font-family:var(--f-mono);font-size:11.5px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--ink-2)}
+.vc .cta-line{margin:14px 0 0;font-size:14px;color:var(--ink-2)}
+.vc .cta-line b{color:var(--ink)}
+.vc .cover-box{margin-top:16px;padding:16px 18px;border-radius:10px;border:1px dashed var(--gold-line)}
+.vc .cover-box .lbl{color:var(--gold)}
+.vc .thesis-cover{font:700 17px var(--f-display);margin-bottom:8px}
+.vc .cover-box p{margin:0 0 6px;font-size:14px;color:var(--ink-2)}
+.vc .cover-box p:last-child{margin-bottom:0}
+.vc .story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.vc .story-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.vc .story-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.vc .story-thesis{font:700 18px/1.25 var(--f-display);min-width:0}
+.vc .slide-no{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);white-space:nowrap;padding-top:3px}
+.vc .facts-line{display:flex;flex-wrap:wrap;gap:8px}
+.vc .fact-pill{font-family:var(--f-mono);font-size:12px;background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.vc .design-note{margin-top:auto;padding:12px 14px;background:var(--sunk);border-radius:9px;font-size:14px;color:var(--ink-2)}
+.vc .design-note b{color:var(--gold-2);font-weight:600}
+.vc details.stage{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:14px;overflow:hidden}
+.vc details.stage[open]{border-color:var(--gold-line)}
+.vc details.stage summary{cursor:pointer;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font:700 15.5px var(--f-display)}
+.vc details.stage summary::-webkit-details-marker{display:none}
+.vc .badge{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;font-weight:600;white-space:nowrap;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
+.vc .stage-body{padding:4px 20px 20px;display:grid;border-left:1px solid var(--gold-line);margin-left:28px}
+.vc .stage-item{font-size:14px;color:var(--ink-2);display:flex;gap:12px;padding:8px 0}
+.vc .stage-item .fmt{font-family:var(--f-mono);font-size:10.5px;color:var(--gold);font-weight:600;white-space:nowrap;padding-top:2px;min-width:78px}
+.vc .stage-item .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vc .stage-item .txt b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.vc .card{padding:20px 18px}.vc .story-grid{grid-template-columns:1fr}.vc .cycle-row{flex-direction:column;gap:6px}.vc .stage-body{margin-left:12px}.vc .stage-item{flex-direction:column;gap:2px}}
+.va header.top{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
+.va header.top h1{font-size:clamp(26px,4vw,40px);line-height:1.15;max-width:24ch}
+.va header.top p{max-width:66ch;color:var(--ink-2);margin:14px 0 0}
+.va .sh{display:grid;gap:8px;margin-bottom:24px;max-width:72ch}
+.va .sh h2{font-size:clamp(20px,2.6vw,26px);line-height:1.25}
+.va .sh p{margin:0;color:var(--ink-2)}
+.va h3{font:700 17px var(--f-display);margin:30px 0 12px}
+.va .num{font-variant-numeric:tabular-nums}
+.va .verdicts{display:grid;gap:10px}
+.va .v{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.va .v p{margin:0;min-width:0;color:var(--ink-2)}
+.va .v p b{display:block;margin-bottom:2px;color:var(--ink)}
+@media(max-width:520px){.va .v{grid-template-columns:1fr;gap:8px}.va .v .pill{justify-self:start}}
+.va .pill{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.va .pill.crit{color:var(--crit);background:var(--crit-soft)} .va .pill.warn{color:var(--warn);background:var(--warn-soft)} .va .pill.good{color:var(--good);background:var(--good-soft)} .va .pill.info{color:var(--ink-2);background:var(--line)}
+.va .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.va table{border-collapse:collapse;width:100%;font-size:14.5px}
+.va th,.va td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.va th{font:600 11.5px var(--f-mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;background:var(--sunk);white-space:nowrap}
+.va tr:last-child td{border-bottom:0}
+.va td.r,.va th.r{text-align:right}
+.va td.me{background:var(--gold-soft);color:var(--gold);font-weight:600}
+.va td.no{color:var(--crit);font-weight:600}
+.va td .sub{font-size:13px;color:var(--ink-3)}
+.va .barcell{display:flex;align-items:center;gap:10px;min-width:150px}
+.va .barcell i{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--gold);min-width:2px}
+.va .barcell span{font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.va .chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 10px;min-width:0}
+.va .chart h3{margin:0 0 2px;font-size:15px}
+.va .chart .cs{font-size:13px;color:var(--ink-3);margin-bottom:8px}
+.va .chart svg{display:block;width:100%;height:auto}
+.va .chart svg text{fill:var(--ink-3);font-family:var(--f-mono);font-size:11px}
+.va .chart svg .val{fill:var(--ink);font-size:10px}
+.va .chart .grid{stroke:var(--line);stroke-width:1}
+.va .chart .col{fill:var(--gold)}
+.va .chart .col.pk{fill:var(--gold-2)}
+.va .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+@media(max-width:400px){.va .two{grid-template-columns:1fr}}
+.va .note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.va .note h3{margin:0 0 8px;font-size:15.5px}
+.va .note ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--ink-2)}
+.va .note li b{color:var(--ink)}
+.va .small{font-size:14px;color:var(--ink-2);max-width:78ch}
+.va .srcs{display:grid;gap:6px;font-size:14px}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <span class="brand">Crystal Dent</span>
-    <nav>
-      <a href="#company">Компания</a>
-      <a href="#brandbook">Брендбук</a>
-      <a href="#sequence">Логика цикла</a>
-      <a href="#news">Новости</a>
-      <a href="#stories">Сторис</a>
-      <a href="#map">Карта тем</a>
-    </nav>
+<div class="bar">
+  <div class="bar-in">
+    <div class="id"><span class="mark">LEGACY<small>GROUP</small></span><span class="sep"></span><span class="co">Crystal Dent</span></div>
+    <div class="tabs" role="tablist" aria-label="Разделы проекта">
+      <button type="button" role="tab" data-go="analytics">Аналитика</button>
+      <button type="button" role="tab" data-go="content">Контент-план</button>
+    </div>
   </div>
+  <div class="subnav"><div class="subnav-in" id="subnav"></div></div>
+</div>
+<main>
+<div class="view va" id="v-analytics" data-view="analytics" hidden><div class="wrap">
+<header class="top" id="a-top">
+  <span class="eyebrow">Краснодар · стоматологическая клиника · ул. Агрономическая, 2/5, корп. 1 · замер 03.12.2026</span>
+  <h1>Где «Crystal Dent» не видно на Картах и что с этим делать</h1>
+  <p>Карточка «Crystal Dent» на Яндекс Картах: позиции по 19 целевым запросам у ул. Агрономической, 2/5, и спрос по Вордстату в Краснодаре. Это первый замер позиций для этой карточки — следующий этап сравнивается с этими цифрами.</p>
 </header>
 
-<main>
-  <header class="hero">
-    <div class="eyebrow">Контент-ТЗ · Этап 4 · Стоматологическая клиника</div>
-    <h1 class="title">«Crystal Dent»</h1>
-    <p class="lede">Семейная стоматологическая клиника в Краснодаре. Этапы 1–3 провели от имплантации и комплексного восстановления зубного ряда к сохранению собственных зубов и коронкам. Этап 4 открывается анонсом: в клинике обновили составы и аппараты для профессиональной чистки и запустили премиум-чистку. Затем ортопедическая линия продолжается съёмным протезированием. 2 темы новостей с обложками и 2 темы сторис для карточки компании на Яндекс Картах и 2ГИС.</p>
-    <div class="meta-row">
-      <span><b>Город:</b> Краснодар</span>
-      <span><b>Категория:</b> стоматологическая клиника</span>
-      <span><b>Публикация:</b> карточка на Яндекс Картах и 2ГИС</span>
-      <span><b>Этап:</b> 4 (премиум-чистка и съёмные протезы)</span>
+<section id="a-summary">
+  <div class="sh"><h2>Коротко</h2></div>
+  <div class="verdicts">
+    <div class="v"><span class="pill good">видно</span><p><b>Первое место по «брекеты», «чистка зубов», «снятие брекетов»</b>Второе — по «стоматология», «съемный протез», «кариес». По «чистке зубов» и «съёмному протезу» карточка стоит высоко сразу после публикаций этапа 4.</p></div>
+    <div class="v"><span class="pill crit">нет в выдаче</span><p><b>«Ретейнер» и «ретейнер на зубы» — карточки нет</b>Ретейнеры есть в прайсе на сайте, но ни на карточке, ни в публикациях о них не сказано. «Ретейнер» — 1 239 запросов в месяц в Краснодаре.</p></div>
+    <div class="v"><span class="pill warn">слабо</span><p><b>«Стоматолог терапевт», «ортодонт», «пломба на зуб» — 5-е место</b>«Ортодонт» — 6 362 запроса в месяц, «стоматолог терапевт» — 2 531. Выше стоят «Добрая», «Тридцать Два», «Имплант Дентистри».</p></div>
+    <div class="v"><span class="pill warn">слабо</span><p><b>«Лечение кариеса», «лечение зубов», «восстановление зуба» — 4-е место</b>Отдельной публикации о лечении кариеса на карточке не было.</p></div>
+    <div class="v"><span class="pill info">спрос</span><p><b>Декабрь — сезонный спад, кариес растёт год к году</b>В декабре 2025 почти все стоматологические запросы были ниже ноябрьских. «Лечение кариеса» в октябре 2026 — 1 149, на 17% больше, чем год назад; «ретейнер» — 1 239, +11%.</p></div>
+  </div>
+</section>
+
+<section id="a-maps">
+  <div class="sh"><h2>Позиции на Яндекс Картах</h2><p>Карта у ул. Агрономической, 2/5, масштаб около 2 км, место карточки в списке слева без рекламы. «нет» — карточки нет в выдаче. Замер 03.12.2026.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Запрос</th><th class="r">Crystal Dent</th><th>Кто выше</th><th>Тема</th></tr></thead>
+    <tbody>
+      <tr><td>брекеты</td><td class="r me">1</td><td>—</td><td><span class="sub">—</span></td></tr>
+      <tr><td>чистка зубов</td><td class="r me">1</td><td>—</td><td><span class="sub">этап 4</span></td></tr>
+      <tr><td>снятие брекетов</td><td class="r me">1</td><td>—</td><td><span class="sub">этап 5 · Новость 2</span></td></tr>
+      <tr><td>стоматология</td><td class="r me">2</td><td>Добрая</td><td><span class="sub">—</span></td></tr>
+      <tr><td>съемный протез</td><td class="r me">2</td><td>Добрая</td><td><span class="sub">этап 4</span></td></tr>
+      <tr><td>кариес</td><td class="r me">2</td><td>Добрая</td><td><span class="sub">этап 5 · Новость 1</span></td></tr>
+      <tr><td>стоматолог</td><td class="r me">3</td><td>Добрая, Тридцать Два</td><td><span class="sub">—</span></td></tr>
+      <tr><td>художественная реставрация зубов</td><td class="r me">3</td><td>Имплант Дентистри, Добрая</td><td><span class="sub">этап 5 · Новость 1</span></td></tr>
+      <tr><td>лечение кариеса</td><td class="r me">4</td><td>Добрая, Имплант Дентистри, Тридцать Два</td><td><span class="sub">этап 5 · Новость 1</span></td></tr>
+      <tr><td>лечение зубов</td><td class="r me">4</td><td>Добрая, Тридцать Два, Имплант Дентистри</td><td><span class="sub">этап 5 · Новость 1</span></td></tr>
+      <tr><td>восстановление зуба</td><td class="r me">4</td><td>Добрая, Тридцать Два, Имплант Дентистри</td><td><span class="sub">этап 5 · Новость 1</span></td></tr>
+      <tr><td>имплантация зубов</td><td class="r me">4</td><td>Добрая, Имплант Дентистри, ЗубОк</td><td><span class="sub">—</span></td></tr>
+      <tr><td>исправление прикуса</td><td class="r me">4</td><td>Имплант Дентистри, Добрая, ЗубОк</td><td><span class="sub">этап 5 · Новость 2</span></td></tr>
+      <tr><td>стоматолог терапевт</td><td class="r me">5</td><td>Добрая, Тридцать Два, Имплант Дентистри</td><td><span class="sub">этап 5 · Новость 1</span></td></tr>
+      <tr><td>пломба на зуб</td><td class="r me">5</td><td>Добрая, Имплант Дентистри, Тридцать Два</td><td><span class="sub">этап 5 · Новость 1</span></td></tr>
+      <tr><td>ортодонт</td><td class="r me">5</td><td>Добрая, Имплант Дентистри, Тридцать Два</td><td><span class="sub">этап 5 · Новость 2</span></td></tr>
+      <tr><td>каппа после брекетов</td><td class="r me">5</td><td>Имплант Дентистри, Добрая, Тридцать Два</td><td><span class="sub">этап 5 · Новость 2</span></td></tr>
+      <tr><td>ретейнер</td><td class="r no">нет</td><td>Добрая, Тридцать Два, Имплант Дентистри</td><td><span class="sub">этап 5 · Новость 2</span></td></tr>
+      <tr><td>ретейнер на зубы</td><td class="r no">нет</td><td>Добрая, Имплант Дентистри, Тридцать Два</td><td><span class="sub">этап 5 · Новость 2</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="a-demand">
+  <div class="sh"><h2>Спрос</h2><p>Вордстат, Краснодар, все устройства. Данные по месяцам — до октября 2026.</p></div>
+  <div class="chart" data-chart="d"><h3>«стоматология», декабрь 2024 — октябрь 2026</h3><div class="cs">запросов в месяц · октябрь 2026 к октябрю 2025: +2%</div></div>
+
+  <h3>Запросы тем этапа 5</h3>
+  <div class="tbl"><table><thead><tr><th>Запрос</th><th>Тема</th><th>Октябрь 2026</th><th class="r">К окт. 2025</th></tr></thead><tbody id="t-d"></tbody></table></div>
+
+  <div class="two" style="margin-top:20px">
+    <div class="note"><h3>Выводы по спросу</h3><ul>
+      <li><b>Декабрь — сезонный спад</b>: в декабре 2025 «лечение кариеса» было на 23% ниже ноября, «брекеты краснодар» — на 28%. «Ретейнер» почти не просел: −2%.</li>
+      <li><b>Терапия растёт</b>: «лечение кариеса» +17% к октябрю 2025, «лечение кариеса краснодар» +27%, «художественная реставрация зубов» — вдвое.</li>
+      <li><b>«Ортодонт» и «стоматолог терапевт» — самые частые из слабых запросов</b>: 6 362 и 2 531 в месяц при 5-м месте.</li>
+      <li><b>Запросы с «краснодар» по ретейнеру не ищут</b> (0 в октябре 2026) — работают «ретейнер», «ретейнер после брекетов», «ретейнер на зубы».</li>
+    </ul></div>
+    <div class="note"><h3>Что это значит для текстов</h3><ul>
+      <li>Новость 1 — с «стоматолог-терапевт», «лечение кариеса» и «пломба» в заголовке и первом абзаце.</li>
+      <li>Новость 2 — с «ретейнер после брекетов», «ортодонт» и «снятие брекетов».</li>
+      <li>В обоих текстах — «Краснодар» и «стоматология».</li>
+      <li>Ретейнеры и каппы добавить в прайс карточки — сейчас они есть только на сайте.</li>
+    </ul></div>
+  </div>
+  <h3>Источники</h3>
+  <div class="srcs">
+    <a href="https://yandex.ru/maps/org/crystal_dent/209317787662/" target="_blank" rel="noopener">«Crystal Dent» — Яндекс Карты</a>
+    <a href="https://crystaldent.pro/" target="_blank" rel="noopener">crystaldent.pro</a>
+    <a href="https://wordstat.yandex.ru/" target="_blank" rel="noopener">Яндекс Вордстат</a>
+    <a href="https://checko.ru/company/kristal-dent-1202300047828" target="_blank" rel="noopener">ООО «Кристал Дент» — лицензия, данные ЕГРЮЛ и Росздравнадзора</a>
+  </div>
+</section>
+</div></div>
+
+<div class="view vc" id="v-content" data-view="content" hidden><div class="wrap">
+<section class="hero" id="c-company">
+  <span class="eyebrow">Стоматологическая клиника · Краснодар · ул. Агрономическая, 2/5, корп. 1</span>
+  <h1>«Crystal Dent» — ТЗ на контент, этап 5</h1>
+  <p class="lead">2 новости с обложкой и 2 сторис в формате презентации, один слайд. Публикация — карточка компании «Crystal Dent» на Яндекс Картах и в 2ГИС.</p>
+  <div class="factgrid">
+    <div class="fact"><div class="k">Компания</div><div class="v">ООО «Кристал Дент» <small>семейная стоматологическая клиника</small></div></div>
+    <div class="fact"><div class="k">Адрес</div><div class="v">ул. Агрономическая, 2/5, корп. 1 <small>Краснодар, мкр. Горхутор</small></div></div>
+    <div class="fact"><div class="k">Режим работы</div><div class="v">Пн–Сб 09:00–21:00 <small>Вс 09:00–18:00</small></div></div>
+    <div class="fact"><div class="k">Направления</div><div class="v">Терапия, хирургия, имплантология <small>ортопедия, ортодонтия, гигиена</small></div></div>
+    <div class="fact"><div class="k">Консультация</div><div class="v">Бесплатно <small>первичный осмотр терапевта, ортопеда, хирурга</small></div></div>
+    <div class="fact"><div class="k">Оплата</div><div class="v">Рассрочка до 10 месяцев <small>беспроцентная, карта «Халва»</small></div></div>
+    <div class="fact"><div class="k">Команда</div><div class="v">Терапевты, ортопед, хирург, ортодонты <small>стаж врачей — от 5 до 17 лет</small></div></div>
+    <div class="fact"><div class="k">Лицензия</div><div class="v">№ Л041-01126-23/00361315 <small>от 06.04.2021, Росздравнадзор</small></div></div>
+  </div>
+</section>
+
+<section id="c-brandbook">
+  <div class="sec-head">
+    <span class="sec-num">01 · Мини-брендбук</span>
+    <h2>Фирменный стиль «Crystal Dent»</h2>
+    <p>После анализа сайта, оформления сообщества ВКонтакте и логотипа определены фирменные цвета клиники.</p>
+  </div>
+  <div class="swatches">
+    <div class="swatch" style="background:#60B2D2;color:#0C1626;border-color:#60B2D2"><div class="role">Акцентный</div><div class="name">Кристалл</div><div class="hex">#60B2D2</div></div>
+    <div class="swatch" style="background:#1C1C1C;color:#FFFFFF;border-color:#3A3A3A"><div class="role">Основной</div><div class="name">Графит</div><div class="hex">#1C1C1C</div></div>
+    <div class="swatch" style="background:#63BDEE;color:#0C1626;border-color:#63BDEE"><div class="role">Второстепенный</div><div class="name">Лазурь</div><div class="hex">#63BDEE</div></div>
+    <div class="swatch" style="background:#F4F4F4;color:#1C1C1C;border-color:#F4F4F4"><div class="role">Фоновый</div><div class="name">Светло-серый</div><div class="hex">#F4F4F4</div></div>
+    <div class="swatch" style="background:#FFFFFF;color:#1C1C1C;border-color:#FFFFFF"><div class="role">Текстовый на цвете</div><div class="name">Белый</div><div class="hex">#FFFFFF</div></div>
+  </div>
+</section>
+
+<section id="c-cycle">
+  <div class="sec-head">
+    <span class="sec-num">02 · Логика цикла</span>
+    <h2>Последовательность тем этапа 5</h2>
+    <p>На карточке две линии публикаций. Терапия: лечение каналов (этап 3), премиум-чистка (этап 4). Ортодонтия: варианты брекетов (2025), подготовка к брекетам (февраль 2026), гигиена перед брекетами — в посте о премиум-чистке. Этап 5 закрывает пропуск в каждой линии и берёт запросы, по которым карточка на 4–5 месте или её нет.</p>
+  </div>
+  <div class="cycle">
+    <div class="cycle-row"><div class="tag">Тема 1</div><p><b>Лечение кариеса у стоматолога-терапевта</b><span>Между чисткой и лечением каналов — кариес, о нём на карточке не было публикаций. Запросы: «стоматолог терапевт» — 5-е место, «пломба на зуб» — 5-е, «лечение кариеса», «восстановление зуба» — 4-е.</span></p></div>
+    <div class="cycle-row"><div class="tag">Тема 2</div><p><b>Ретейнер после брекетов</b><span>После подготовки к брекетам и самих брекетов — ретенционный период. Запросы: «ретейнер», «ретейнер на зубы» — карточки нет в выдаче, «ортодонт», «каппа после брекетов» — 5-е место.</span></p></div>
+  </div>
+</section>
+
+<section id="c-news">
+  <div class="sec-head">
+    <span class="sec-num">03 · Новости</span>
+    <h2>Темы для новостных публикаций</h2>
+    <p>2 темы с обложкой. Публикация — карточка компании «Crystal Dent» на Яндекс Картах и 2ГИС.</p>
+  </div>
+  <div class="tone-banner"><b>Тон текстов:</b> обращение на «вы», спокойно, от первого лица клиники. Вступление задаёт голос, дальше факты по теме — дословно по источнику у тезиса, без перечня всех услуг клиники. В тексте нет телефона и e-mail, превосходных степеней, гарантий результата, торговых марок медизделий и упоминаний других клиник. В конце — «Имеются противопоказания. Необходима консультация специалиста». Объём — до 3 000 знаков с пробелами.</div>
+
+  <div class="card">
+    <div class="card-top"><div><span class="num">Новость 1</span><h3>Лечение кариеса у стоматолога-терапевта в Краснодаре: как проходит приём и чем восстанавливают зуб в «Crystal Dent»</h3></div><span class="purpose">Терапия</span></div>
+    <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Главное для наших врачей — сохранить вашу улыбку. Поэтому лечение кариеса в Crystal Dent начинается с осмотра: врач объясняет тактику лечения и составляет план.</div>
+    <span class="thesis-lbl">Тезисы</span>
+    <ul class="thesis">
+      <li>Как проходит приём: вы рассказываете о проблеме и желаемом результате — доктор отвечает на вопросы и объясняет тактику лечения — при необходимости проводится рентген-диагностика — составляется план лечения и рассчитывается стоимость.<span class="src">сайт</span></li>
+      <li>Лечение проводится с анестезией, подобранной индивидуально.<span class="src">сайт</span></li>
+      <li>Первичный осмотр терапевта с диагнозом и планом лечения — бесплатно.<span class="src">прайс сайта</span></li>
+      <li>Чем восстанавливают зуб после лечения кариеса: пломба или художественная реставрация; при сильном разрушении — восстановление на стекловолоконном штифте или пломба под коронку.<span class="src">прайс сайта</span></li>
+      <li>Лечение ведут стоматологи-терапевты, эндодонтисты и реставраторы; в их профиле — художественная реставрация зубов.<span class="src">сайт, «Команда»</span></li>
+      <li>В клинике работают с дентальным микроскопом.<span class="src">пост карточки, 11.2025</span></li>
+      <li>Лечение можно оплатить в беспроцентную рассрочку до 10 месяцев.<span class="src">сайт</span></li>
+    </ul>
+    <div class="seo-box"><span class="lbl">SEO-блок</span>
+      <div class="meta-row"><span><b>H1 · </b>Лечение кариеса у стоматолога-терапевта в Краснодаре — «Crystal Dent»</span></div>
+      <div class="meta-row"><span><b>Title · </b>Лечение кариеса и пломба на зуб в Краснодаре, стоматолог-терапевт | Crystal Dent</span></div>
+      <div class="meta-row"><span><b>Description · </b>Лечение кариеса в стоматологии «Crystal Dent»: бесплатный осмотр терапевта, рентген при необходимости, пломба или художественная реставрация зуба. Краснодар, ул. Агрономическая, 2/5.</span></div>
+      <div class="chips"><span class="chip-kw">кариес</span><span class="chip-kw">лечение кариеса</span><span class="chip-kw">лечение кариеса краснодар</span><span class="chip-kw">стоматолог терапевт</span><span class="chip-kw">стоматолог-терапевт краснодар</span><span class="chip-kw">пломба на зуб</span><span class="chip-kw">поставить пломбу</span><span class="chip-kw">художественная реставрация зубов</span><span class="chip-kw">восстановление зуба</span><span class="chip-kw">лечение зубов краснодар</span><span class="chip-kw">стоматология краснодар</span></div>
     </div>
-  </header>
-
-  <section id="company">
-    <div class="section-head"><span class="num">01</span><h2>Компания — факты</h2></div>
-    <div class="fact-grid">
-      <div class="fact-card">
-        <div class="k">Адрес и график</div>
-        <div class="v">Краснодар, ул. Агрономическая, 2/5, корп. 1 (мкр. Горхутор)<small>Пн–Сб 09:00–21:00 · Вс 09:00–18:00</small></div>
-      </div>
-      <div class="fact-card">
-        <div class="k">Формат</div>
-        <div class="v">Семейная клиника: терапия, хирургия, имплантология, ортопедия, ортодонтия, гигиена<small>ООО «Кристал Дент», работает с 2021 года</small></div>
-      </div>
-      <div class="fact-card">
-        <div class="k">Ключевые преимущества</div>
-        <div class="v">Гарантия на все виды работ, пожизненная гарантия на имплантат OSSTEM<small>Специалисты со стажем от 5 лет</small></div>
-      </div>
-      <div class="fact-card">
-        <div class="k">Доступность</div>
-        <div class="v">Бесплатная консультация (терапевт, ортопед, хирург) с планом лечения<small>Бесплатный трансфер для иногородних · беспроцентная рассрочка до 10 мес. · карта «Халва»</small></div>
-      </div>
-      <div class="fact-card">
-        <div class="k">Терапия</div>
-        <div class="v">Лечение корневых каналов любой сложности под микроскопом, художественная реставрация<small>Профгигиена, отбеливание Zoom 4, лечение заболеваний дёсен</small></div>
-      </div>
-      <div class="fact-card">
-        <div class="k">Ортопедия</div>
-        <div class="v">Коронки: металлокерамика, цирконий, E-max; виниры E-max; временные коронки CAD/CAM<small>Съёмные и бюгельные протезы, протезирование на имплантатах</small></div>
-      </div>
-      <div class="fact-card">
-        <div class="k">Команда</div>
-        <div class="v">Главный врач-терапевт, терапевты-эндодонтисты-реставраторы, ортопед, хирург-имплантолог, ортодонт<small>Стаж врачей — от 5 до 17 лет</small></div>
-      </div>
-      <div class="fact-card">
-        <div class="k">Оснащение</div>
-        <div class="v">Импортное оборудование, дентальный микроскоп, визиограф<small>Хирургический 3D-шаблон для имплантации</small></div>
-      </div>
+    <div class="seo-box legal"><span class="lbl">Проверено по реестрам · мед-юр часть</span><ul>
+      <li>Лицензия на медицинскую деятельность № Л041-01126-23/00361315 от 06.04.2021, Росздравнадзор, действующая.</li>
+      <li>Услуги темы есть в прайсе на сайте: лечение кариеса, художественная реставрация зуба, восстановление на стекловолоконном штифте, пломба под коронку, первичный осмотр терапевта.</li>
+      <li>38-ФЗ, ст. 24: без торговых марок медизделий, без гарантий результата, без случаев излечения и отзывов пациентов.</li>
+      <li>Предупреждение о противопоказаниях — на тексте и обложке, не менее 5% площади.</li>
+    </ul></div>
+    <p class="cta-line"><b>CTA:</b> записывайтесь на бесплатный осмотр терапевта в Crystal Dent — врач составит план лечения.</p>
+    <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+      <div class="thesis-cover">«Лечение кариеса»</div>
+      <p>Подзаголовок: «Пломба или художественная реставрация». Композиция: кабинет клиники с креслом или врач за дентальным микроскопом, без изображений полости рта и «до/после». Логотип в углу, текст — не больше 20% площади, внизу строка «Имеются противопоказания. Необходима консультация специалиста» — не меньше 5% площади.</p>
+      <p>Цвета: фон — светло-серый #F4F4F4, заголовок — графит #1C1C1C, слово «кариеса» — голубой #60B2D2.</p>
     </div>
-  </section>
+  </div>
 
-  <section id="brandbook">
-    <div class="section-head"><span class="num">02</span><h2>Мини-брендбук</h2></div>
-    <p class="section-sub">После анализа сайта, оформления сообщества ВКонтакте и логотипа определены фирменные цвета «Crystal Dent».</p>
-    <div class="swatch-row">
-      <div class="swatch light" style="background:#60b2d2"><span class="role">Акцентный</span><span class="name">Кристалл · #60B2D2</span></div>
-      <div class="swatch" style="background:#1c1c1c"><span class="role">Основной</span><span class="name">Графит · #1C1C1C</span></div>
-      <div class="swatch light" style="background:#63bdee"><span class="role">Второстепенный</span><span class="name">Лазурь · #63BDEE</span></div>
-      <div class="swatch light" style="background:#f4f4f4"><span class="role">Фоновый</span><span class="name">Светло-серый · #F4F4F4</span></div>
-      <div class="swatch light" style="background:#ffffff"><span class="role">Текстовый на цвете</span><span class="name">Белый · #FFFFFF</span></div>
+  <div class="card">
+    <div class="card-top"><div><span class="num">Новость 2</span><h3>Ретейнер после брекетов в Краснодаре: как ортодонт «Crystal Dent» сохраняет результат исправления прикуса</h3></div><span class="purpose">Ортодонтия</span></div>
+    <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Красивые ровные зубы — признак здоровья и уверенности в себе. После снятия брекетов работа ортодонта продолжается: важно сохранить результат.</div>
+    <span class="thesis-lbl">Тезисы</span>
+    <ul class="thesis">
+      <li>После снятия брекетов наступает ретенционный период: зубы удерживают в новом положении с помощью ретенционных аппаратов.<span class="src">общее</span></li>
+      <li>Несъёмный ретейнер — на одну челюсть.<span class="src">прайс сайта</span></li>
+      <li>Съёмные варианты — стабилизирующая ортодонтическая каппа и ретенционная пластинка.<span class="src">прайс сайта</span></li>
+      <li>Снятие брекетов с установкой ретейнеров и каппы — одной услугой.<span class="src">прайс сайта</span></li>
+      <li>Когда ретенционный период завершён, ретейнер снимают в клинике.<span class="src">прайс сайта</span></li>
+      <li>Ортодонты клиники исправляют прикус брекет-системами и элайнерами; первичный осмотр ортодонта — с диагнозом и планом лечения.<span class="src">сайт, «Команда», прайс</span></li>
+    </ul>
+    <div class="seo-box"><span class="lbl">SEO-блок</span>
+      <div class="meta-row"><span><b>H1 · </b>Ретейнер после брекетов в Краснодаре — ортодонт «Crystal Dent»</span></div>
+      <div class="meta-row"><span><b>Title · </b>Ретейнер и каппа после брекетов, снятие брекетов в Краснодаре | Crystal Dent</span></div>
+      <div class="meta-row"><span><b>Description · </b>Ретенционный период после брекетов в «Crystal Dent»: несъёмный ретейнер, стабилизирующая каппа, ретенционная пластинка, снятие брекетов с установкой ретейнеров. Ортодонт в Краснодаре.</span></div>
+      <div class="chips"><span class="chip-kw">ретейнер</span><span class="chip-kw">ретейнер после брекетов</span><span class="chip-kw">ретейнер на зубы</span><span class="chip-kw">снятие брекетов</span><span class="chip-kw">каппа после брекетов</span><span class="chip-kw">ортодонт</span><span class="chip-kw">ортодонт краснодар</span><span class="chip-kw">брекеты краснодар</span><span class="chip-kw">исправление прикуса</span><span class="chip-kw">элайнеры краснодар</span><span class="chip-kw">стоматология краснодар</span></div>
     </div>
-  </section>
-
-  <section id="sequence">
-    <div class="section-head"><span class="num">03</span><h2>Логика цикла</h2></div>
-    <p class="section-sub">Этап 3 показал, как клиника сохраняет собственный зуб и восстанавливает его коронкой или виниром. Этап 4 начинается с новости клиники — обновлённого оборудования и составов для профессиональной чистки, которая поддерживает и собственные зубы, и любые конструкции. Затем ортопедическая линия продолжается: когда зубов не хватает, — съёмные протезы.</p>
-    <details class="stage-acc" style="border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--surface);margin-bottom:12px;">
-      <summary><span class="stage-name">Этапы 1–3 · пройдены</span></summary>
-      <div class="sequence" style="box-shadow:none;border:none;border-top:1px solid var(--line-soft);border-radius:0;">
-        <div class="step"><div class="n">01</div><div class="t">Имплантация</div><div class="d">форматы, костная ткань, стоимость</div></div>
-        <div class="step"><div class="n">02</div><div class="t">Потеря зубов</div><div class="d">почему не откладывать</div></div>
-        <div class="step"><div class="n">03</div><div class="t">Комплексный подход</div><div class="d">команда врачей, технологии</div></div>
-        <div class="step"><div class="n">04</div><div class="t">Путь пациента</div><div class="d">этапы восстановления</div></div>
-        <div class="step"><div class="n">05</div><div class="t">Сохранение зуба</div><div class="d">каналы под микроскопом</div></div>
-        <div class="step"><div class="n">06</div><div class="t">Коронки и виниры</div><div class="d">материалы</div></div>
-      </div>
-    </details>
-    <div class="sequence">
-      <div class="step new"><div class="n">07</div><div class="t">Премиум-чистка</div><div class="d">Air Flow EMS + Flash Pearl NSK</div></div>
-      <div class="step new"><div class="n">08</div><div class="t">Съёмные протезы</div><div class="d">бюгельные, нейлоновые, акриловые</div></div>
+    <div class="seo-box legal"><span class="lbl">Проверено по реестрам · мед-юр часть</span><ul>
+      <li>Лицензия на медицинскую деятельность № Л041-01126-23/00361315 от 06.04.2021, Росздравнадзор, действующая.</li>
+      <li>Услуги темы есть в прайсе на сайте: ретейнер (на одну челюсть), стабилизирующая ортодонтическая каппа, ретенционная пластинка, снятие брекетов с установкой ретейнеров и каппы, снятие ретейнера, первичный осмотр ортодонта.</li>
+      <li>38-ФЗ, ст. 24: без торговых марок брекет-систем и других медизделий, без гарантий результата, без случаев излечения и отзывов пациентов.</li>
+      <li>Предупреждение о противопоказаниях — на тексте и обложке, не менее 5% площади.</li>
+    </ul></div>
+    <p class="cta-line"><b>CTA:</b> записывайтесь на консультацию ортодонта в Crystal Dent — врач составит план лечения и ретенционного периода.</p>
+    <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+      <div class="thesis-cover">«После брекетов»</div>
+      <p>Подзаголовок: «Ретейнер и каппа». Композиция: прозрачная каппа или модель зубного ряда крупным планом, без изображений полости рта, «до/после» и логотипов производителей. Логотип клиники в углу, текст — не больше 20% площади, внизу строка «Имеются противопоказания. Необходима консультация специалиста» — не меньше 5% площади.</p>
+      <p>Цвета: фон — графит #1C1C1C, заголовок — белый #FFFFFF, подзаголовок — голубой #60B2D2.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="news">
-    <div class="section-head"><span class="num">04</span><h2>Новости — этап 4, 2 темы + обложка</h2></div>
-    <div class="tone-banner"><b>Тон:</b> от первого лица команды «Crystal Dent», на «вы», спокойно и по-человечески, без перечисления полного списка услуг в каждой карточке. Медицинская тематика: без обещаний «безопасно / безболезненно / эффективно», без превосходных степеней, в конце — строка «Имеются противопоказания. Необходима консультация специалиста». CTA — только словами, без телефона и e-mail в тексте, до 3 000 знаков. Публикация — карточка компании на Яндекс Картах и 2ГИС.</div>
+<section id="c-stories">
+  <div class="sec-head">
+    <span class="sec-num">04 · Сторис</span>
+    <h2>Темы для сторис</h2>
+    <p>2 темы, формат презентации. Один слайд — тезис, факты, призыв и заметка по дизайну. Публикация — карточка компании на Яндекс Картах и 2ГИС, вместе с парной новостью.</p>
+  </div>
+  <div class="story-grid">
+    <div class="story-card"><div class="story-top"><div class="story-thesis">Лечение кариеса: как проходит приём</div><span class="slide-no">Сторис 1</span></div>
+      <div class="facts-line"><span class="fact-pill">Осмотр терапевта — бесплатно</span><span class="fact-pill">Рентген — при необходимости</span><span class="fact-pill">Анестезия — индивидуально</span><span class="fact-pill">Пломба или художественная реставрация</span></div>
+      <div class="design-note"><b>Дизайн слайда:</b> фон светло-серый #F4F4F4, тезис графитом #1C1C1C, четыре шага в белых карточках с номерами голубого #60B2D2, как блок «На приёме у врача-стоматолога» на сайте. Призыв «Записаться на осмотр» нижней кнопкой, под ней «Имеются противопоказания. Необходима консультация специалиста» — не меньше 5% площади.</div></div>
+    <div class="story-card"><div class="story-top"><div class="story-thesis">После брекетов: ретейнер и каппа</div><span class="slide-no">Сторис 2</span></div>
+      <div class="facts-line"><span class="fact-pill">Несъёмный ретейнер</span><span class="fact-pill">Стабилизирующая каппа</span><span class="fact-pill">Ретенционная пластинка</span><span class="fact-pill">Снятие брекетов + ретейнеры и каппа</span></div>
+      <div class="design-note"><b>Дизайн слайда:</b> фон голубой #60B2D2, тезис белым #FFFFFF, факты в квадратных плашках графит #1C1C1C с белым текстом, как блоки услуг на сайте. Призыв «Консультация ортодонта» нижней кнопкой, под ней «Имеются противопоказания. Необходима консультация специалиста» — не меньше 5% площади.</div></div>
+  </div>
+</section>
 
-    <div class="theme-card">
-      <div class="theme-idx">Тема 1 / 2 · анонс</div>
-      <div class="theme-head"><h3>Премиум-чистка зубов в Краснодаре: аппарат Air Flow EMS и порошок Flash Pearl NSK в «Crystal Dent»</h3><span class="theme-tag">анонс · гигиена</span></div>
-      <div class="field-grid">
-        <div class="field full">
-          <div class="label">Почему актуально</div>
-          <div class="body">Новость клиники: обновлены составы и аппараты для профессиональной чистки, появилась премиум-чистка. Отдельного материала о профессиональной гигиене на карточке ещё не было — только акция в марте 2025 года и упоминание в посте о подготовке к брекетам. Запросы о чистке зубов в Краснодаре растут к ноябрю и в 2026 году выше прошлого года.</div>
-        </div>
-        <div class="field full voice">
-          <div class="label">Вступление (тон и голос)</div>
-          <div class="body">«Мы обновили составы и аппараты для профессиональной чистки зубов. Теперь в Crystal Dent можно сделать премиум-чистку за 4 990 ₽».</div>
-        </div>
-        <div class="field full">
-          <div class="label">Тезисы</div>
-          <div class="body"><ul>
-            <li>Новость: в клинике обновили составы и аппараты для профессиональной чистки зубов <i>(сообщение клиники)</i></li>
-            <li>Аппарат Air Flow от EMS, Швейцария <i>(сообщение клиники, фото)</i></li>
-            <li>Порошок Flash Pearl от NSK, Япония <i>(сообщение клиники, фото)</i></li>
-            <li>Стоимость премиум-чистки — 4 990 ₽ <i>(сообщение клиники)</i></li>
-            <li>Чистку проводят стоматологи-терапевты, в профиле которых указана профессиональная гигиена <i>(сайт, раздел «Команда»)</i></li>
-            <li>Профессиональная гигиена — обязательный этап подготовки к брекетам: эмаль должна быть чистой, чтобы фиксация каждого замка была надёжной <i>(пост компании на карточке, февраль 2026)</i></li>
-          </ul></div>
-        </div>
-        <div class="field full">
-          <div class="label">Вордстат · Краснодар · проверка актуальности на ноябрь</div>
-          <div class="ws-wrap"><table class="ws">
-            <thead><tr><th>Запрос</th><th class="r">Окт 2025</th><th class="r">Ноя 2025</th><th class="r">Окт→Ноя</th><th class="r">Сен 2026</th><th class="r">К сен 2025</th></tr></thead>
-            <tbody><tr><td>чистка зубов</td><td class="r">4 335</td><td class="r">4 627</td><td class="r up">+7%</td><td class="r">5 128</td><td class="r up">+36%</td></tr><tr><td>чистка зубов краснодар</td><td class="r">968</td><td class="r">1 089</td><td class="r up">+13%</td><td class="r">1 299</td><td class="r up">+52%</td></tr><tr><td>профессиональная чистка зубов</td><td class="r">302</td><td class="r">317</td><td class="r up">+5%</td><td class="r">383</td><td class="r up">+32%</td></tr><tr><td>чистка зубов цена</td><td class="r">341</td><td class="r">449</td><td class="r up">+32%</td><td class="r">338</td><td class="r dn">−1%</td></tr><tr><td>чистка зубов air flow</td><td class="r">50</td><td class="r">49</td><td class="r dn">−2%</td><td class="r">36</td><td class="r dn">−14%</td></tr></tbody>
-          </table></div>
-        </div>
-        <div class="field">
-          <div class="label">SEO-ключи</div>
-          <div class="chip-row">
-            <span class="chip">премиум чистка зубов краснодар</span>
-            <span class="chip">чистка зубов air flow</span>
-            <span class="chip">air flow ems</span>
-            <span class="chip">flash pearl nsk</span>
-            <span class="chip">профессиональная чистка зубов краснодар</span>
-            <span class="chip">чистка зубов краснодар</span>
-            <span class="chip">чистка зубов цена</span>
-            <span class="chip">профессиональная гигиена полости рта</span>
-            <span class="chip">удаление зубного налета</span>
-            <span class="chip">стоматология краснодар</span>
-          </div>
-        </div>
-        <div class="field">
-          <div class="label">CTA</div>
-          <div class="body">Записывайтесь на премиум-чистку в Crystal Dent</div>
-        </div>
-      </div>
-      <div class="cover-brief">
-        <div class="label">ТЗ на обложку</div>
-        <div class="body">
-          <b>Заголовок:</b> Премиум-чистка зубов<br>
-          <b>Подзаголовок:</b> Air Flow EMS + Flash Pearl NSK · 4 990 ₽<br><br>
-          Фото клиники: аппарат Air Flow EMS на переднем плане, коробка NSK Flash Pearl и модель челюсти за ним (фото с зеленью на фоне). Плашка с текстом — графит #1C1C1C с белым заголовком #FFFFFF, цена — голубым #60B2D2; плашку ставить в нижнюю или верхнюю часть кадра, не перекрывая аппарат и логотипы EMS/NSK. Логотип Crystal Dent в углу, текст — не более 20% площади, без слова «акция».
-        </div>
-      </div>
+<section id="c-map">
+  <div class="sec-head"><span class="sec-num">05 · Карта тем</span><h2>Дорожная карта этапов</h2></div>
+  <details class="stage">
+    <summary>Этап 1 — имплантация</summary>
+    <div class="stage-body">
+      <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Имплантация за 1 день: когда формат действительно применим</b>показания, этапы, немедленная нагрузка</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Имплантация за 1 день</b>показания, этапы, результат</span></div>
+      <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Недостаток костной ткани: какие решения применяются в имплантации</b>костная регенерация, синус-лифтинг, десневая пластика</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Синус-лифтинг и костная регенерация</b>когда применяются</span></div>
+      <div class="stage-item"><span class="fmt">Новость 3</span><span class="txt"><b>Из чего складывается стоимость имплантации и как работает рассрочка</b>цена, рассрочка до 10 месяцев</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 3</span><span class="txt"><b>All-on-4 / All-on-6</b>отличия и клинические случаи</span></div>
+      <div class="stage-item"><span class="fmt">Новость 4</span><span class="txt"><b>Почему отсутствие даже одного зуба нельзя откладывать</b>смещение зубов, атрофия кости</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 4</span><span class="txt"><b>5 признаков, что пора к стоматологу</b>симптомы до появления боли</span></div>
     </div>
-
-    <div class="theme-card">
-      <div class="theme-idx">Тема 2 / 2</div>
-      <div class="theme-head"><h3>Съёмные протезы в Краснодаре: бюгельные, нейлоновые и акриловые конструкции в «Crystal Dent»</h3><span class="theme-tag">информационный · ортопедия</span></div>
-      <div class="field-grid">
-        <div class="field full">
-          <div class="label">Почему актуально</div>
-          <div class="body">Этап 3 рассказал о коронках и винирах — восстановлении отдельных зубов. Следующий шаг ортопедической линии — ситуация, когда зубов не хватает несколько или нет совсем, а пациенту нужна съёмная конструкция. Отдельной публикации о видах съёмных протезов на карточке ещё не было. Спрос в Краснодаре в ноябре растёт по всем пяти запросам темы.</div>
-        </div>
-        <div class="field full voice">
-          <div class="label">Вступление (тон и голос)</div>
-          <div class="body">«Восстановить зубной ряд можно не только имплантацией. В Crystal Dent съёмный протез подбирают индивидуально — в зависимости от пожеланий пациента и медицинских показаний».</div>
-        </div>
-        <div class="field full">
-          <div class="label">Тезисы</div>
-          <div class="body"><ul>
-            <li>Съёмные протезы в клинике: частичный и полный съёмный протез из акрила, нейлоновый протез, бюгельный протез с кламмерной или замковой фиксацией <i>(прайс на сайте)</i></li>
-            <li>Чем отличаются: частичный протез восполняет отсутствие нескольких зубов, полный — всего зубного ряда; бюгельный протез держится на металлическом каркасе-дуге, фиксация — кламмерами или замками</li>
-            <li>Протез на время лечения: временный протез и иммедиат-протез (акриловый или нейлоновый) <i>(прайс на сайте)</i></li>
-            <li>Съёмный протез на имплантатах — вариант, когда протез фиксируется на установленных имплантатах <i>(прайс на сайте)</i></li>
-            <li>Конструкцию подбирает стоматолог-ортопед; направление ортопеда клиники — в том числе тотальное протезирование <i>(сайт, раздел «Команда»)</i></li>
-            <li>Начало — бесплатная консультация: осмотр, диагноз и план лечения; гарантия на все виды работ, беспроцентная рассрочка до 10 месяцев <i>(сайт)</i></li>
-          </ul></div>
-        </div>
-        <div class="field full">
-          <div class="label">Вордстат · Краснодар · проверка актуальности на ноябрь</div>
-          <div class="ws-wrap"><table class="ws">
-            <thead><tr><th>Запрос</th><th class="r">Окт 2025</th><th class="r">Ноя 2025</th><th class="r">Окт→Ноя</th><th class="r">Сен 2026</th><th class="r">К сен 2025</th></tr></thead>
-            <tbody><tr><td>съемный протез</td><td class="r">1 796</td><td class="r">1 903</td><td class="r up">+6%</td><td class="r">1 792</td><td class="r up">+19%</td></tr><tr><td>бюгельный протез</td><td class="r">543</td><td class="r">684</td><td class="r up">+26%</td><td class="r">773</td><td class="r dn">−3%</td></tr><tr><td>нейлоновый протез</td><td class="r">143</td><td class="r">207</td><td class="r up">+45%</td><td class="r">187</td><td class="r up">+36%</td></tr><tr><td>частичный съемный протез</td><td class="r">82</td><td class="r">119</td><td class="r up">+45%</td><td class="r">119</td><td class="r up">+19%</td></tr><tr><td>протезирование зубов</td><td class="r">1 079</td><td class="r">1 188</td><td class="r up">+10%</td><td class="r">935</td><td class="r dn">−17%</td></tr></tbody>
-          </table></div>
-        </div>
-        <div class="field">
-          <div class="label">SEO-ключи</div>
-          <div class="chip-row">
-            <span class="chip">съемный протез краснодар</span>
-            <span class="chip">бюгельный протез</span>
-            <span class="chip">бюгельный протез на замках</span>
-            <span class="chip">нейлоновый протез</span>
-            <span class="chip">частичный съемный протез</span>
-            <span class="chip">полный съемный протез</span>
-            <span class="chip">протез на имплантатах</span>
-            <span class="chip">иммедиат протез</span>
-            <span class="chip">протезирование зубов краснодар</span>
-            <span class="chip">стоматолог-ортопед</span>
-            <span class="chip">стоматологическая клиника краснодар</span>
-          </div>
-        </div>
-        <div class="field">
-          <div class="label">CTA</div>
-          <div class="body">Записывайтесь на бесплатную консультацию — ортопед подберёт вид протеза под вашу ситуацию</div>
-        </div>
-      </div>
-      <div class="cover-brief">
-        <div class="label">ТЗ на обложку</div>
-        <div class="body">
-          <b>Заголовок:</b> Съёмные протезы<br>
-          <b>Подзаголовок:</b> Бюгельные, нейлоновые, акриловые<br><br>
-          Светло-серый фон #F4F4F4, заголовок графитом #1C1C1C, слово «протезы» — голубым #60B2D2. Фото: съёмный протез на модели челюсти крупным планом, без изображений полости рта и «до/после». Логотип в углу, текст — не более 20% площади.
-        </div>
-      </div>
+  </details>
+  <details class="stage">
+    <summary>Этап 2 — комплексное восстановление</summary>
+    <div class="stage-body">
+      <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Имплантация при полном отсутствии зубов</b>комплексный подход</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Команда специалистов — один план лечения</b>хирург, ортопед, терапевт</span></div>
+      <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Роль стоматолога-ортопеда в успешной имплантации</b>совместное планирование</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Современные технологии в стоматологии</b>диагностика и планирование</span></div>
+      <div class="stage-item"><span class="fmt">Новость 3</span><span class="txt"><b>Что происходит после потери нескольких зубов</b>нагрузка, смещение, прикус</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 3</span><span class="txt"><b>Какие случаи можно решить с помощью имплантации</b>один, несколько, все зубы</span></div>
+      <div class="stage-item"><span class="fmt">Новость 4</span><span class="txt"><b>Полное восстановление зубного ряда: этапы лечения</b>от обращения до контроля результата</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 4</span><span class="txt"><b>Что важно учитывать перед восстановлением зубов</b>общая картина</span></div>
     </div>
-  </section>
-
-  <section id="stories">
-    <div class="section-head"><span class="num">05</span><h2>Сторис — этап 4, 2 темы</h2></div>
-    <p class="section-sub">Формат презентации: один слайд — одна тема, тезисно, только факты. Публикация — карточка компании на Яндекс Картах и 2ГИС.</p>
-
-    <div class="story-grid">
-      <div class="story-card">
-        <div class="idx">01 · Анонс</div>
-        <h3>Премиум-чистка за 4 990 ₽</h3>
-        <div class="slide-block"><div class="label">Тезисы</div><div class="body"><ul>
-          <li>Обновили составы и аппараты</li>
-          <li>Аппарат Air Flow EMS — Швейцария</li>
-          <li>Порошок Flash Pearl NSK — Япония</li>
-          <li>Премиум-чистка — 4 990 ₽</li>
-        </ul></div></div>
-        <div class="slide-block"><div class="label">SEO-ключи</div><div class="chip-row">
-          <span class="chip">премиум чистка зубов краснодар</span>
-          <span class="chip">чистка зубов air flow</span>
-        </div></div>
-        <div class="slide-block design"><div class="label">Дизайн слайда</div><div class="body">Фон — фото клиники: аппарат Air Flow и саше NSK Flash Pearl на светлом столе (вертикальный кадр). Тезисы — в плашке графит #1C1C1C с белым текстом #FFFFFF в свободной верхней или нижней части кадра, цена 4 990 ₽ — крупно голубым #60B2D2. Плашка не перекрывает аппарат и логотипы.</div></div>
-        <div class="slide-block"><div class="label">CTA</div><div class="body">Кнопка «Записаться на чистку»</div></div>
-      </div>
-
-      <div class="story-card">
-        <div class="idx">02 · Ортопедия</div>
-        <h3>Съёмные протезы: какие бывают</h3>
-        <div class="slide-block"><div class="label">Тезисы</div><div class="body"><ul>
-          <li>Частичный и полный — акрил</li>
-          <li>Нейлоновый</li>
-          <li>Бюгельный — на кламмерах или замках</li>
-          <li>На имплантатах</li>
-          <li>Вид протеза подбирает стоматолог-ортопед</li>
-        </ul></div></div>
-        <div class="slide-block"><div class="label">SEO-ключи</div><div class="chip-row">
-          <span class="chip">съемный протез краснодар</span>
-          <span class="chip">бюгельный протез</span>
-        </div></div>
-        <div class="slide-block design"><div class="label">Дизайн слайда</div><div class="body">Графитовый фон #1C1C1C, заголовок белым #FFFFFF, виды протезов — в квадратных плашках голубого цвета #60B2D2 с белым текстом, как блоки услуг на сайте.</div></div>
-        <div class="slide-block"><div class="label">CTA</div><div class="body">Кнопка «Консультация ортопеда»</div></div>
-      </div>
+  </details>
+  <details class="stage">
+    <summary>Этап 3 — сохранение зуба и коронки</summary>
+    <div class="stage-body">
+      <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Лечение корневых каналов под микроскопом: как сохранить собственный зуб</b>эндодонтия, диагностика, восстановление</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Лечим каналы под микроскопом</b>каналы любой сложности</span></div>
+      <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Коронки и виниры: из каких материалов восстанавливают зубы</b>металлокерамика, цирконий, керамика, временные коронки</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Коронки: какие бывают</b>материалы и подбор ортопедом</span></div>
     </div>
-  </section>
-
-  <section id="map">
-    <div class="section-head"><span class="num">06</span><h2>Карта тем</h2></div>
-    <div class="map-accordion">
-      <details class="stage-acc">
-        <summary><span class="stage-name">Этап 1</span></summary>
-        <div class="roadmap">
-          <div class="roadmap-item"><div class="kind">Новость 1</div><h4>Имплантация за 1 день: когда формат действительно применим</h4><p>Показания, этапы и ограничения немедленной нагрузки</p></div>
-          <div class="roadmap-item"><div class="kind">История 1</div><h4>Имплантация за 1 день</h4><p>Показания, этапы, результат</p></div>
-          <div class="roadmap-item"><div class="kind">Новость 2</div><h4>Недостаток костной ткани: какие решения применяются в имплантации</h4><p>Костная регенерация, синус-лифтинг, десневая пластика</p></div>
-          <div class="roadmap-item"><div class="kind">История 2</div><h4>Синус-лифтинг и костная регенерация</h4><p>Когда применяются при недостатке костной ткани</p></div>
-          <div class="roadmap-item"><div class="kind">Новость 3</div><h4>Из чего складывается стоимость имплантации и как работает рассрочка</h4><p>Ценообразование, акционная стоимость, рассрочка до 10 месяцев</p></div>
-          <div class="roadmap-item"><div class="kind">История 3</div><h4>All-on-4 / All-on-6</h4><p>Отличия, клинические случаи, результат</p></div>
-          <div class="roadmap-item"><div class="kind">Новость 4</div><h4>Почему отсутствие даже одного зуба нельзя откладывать «на потом»</h4><p>Смещение зубов, атрофия кости, усложнение лечения со временем</p></div>
-          <div class="roadmap-item"><div class="kind">История 4</div><h4>5 признаков, что пора к стоматологу, даже если ничего не болит</h4><p>Кровоточивость дёсен, запах, чувствительность, потемнение, застревание пищи</p></div>
-        </div>
-      </details>
-      <details class="stage-acc">
-        <summary><span class="stage-name">Этап 2</span></summary>
-        <div class="roadmap">
-          <div class="roadmap-item"><div class="kind">Новость 1</div><h4>Имплантация при полном отсутствии зубов: современные возможности восстановления улыбки</h4><p>Комплексная диагностика и индивидуальный план без привязки к системам</p></div>
-          <div class="roadmap-item"><div class="kind">История 1</div><h4>Команда специалистов — один план лечения</h4><p>Хирург, ортопед, терапевт работают по единому плану</p></div>
-          <div class="roadmap-item"><div class="kind">Новость 2</div><h4>Роль стоматолога-ортопеда в успешной имплантации</h4><p>Совместное планирование хирурга и ортопеда</p></div>
-          <div class="roadmap-item"><div class="kind">История 2</div><h4>Современные технологии в стоматологии: точность и комфорт лечения</h4><p>Цифровая диагностика и планирование</p></div>
-          <div class="roadmap-item"><div class="kind">Новость 3</div><h4>Что происходит с зубами и прикусом после потери нескольких зубов</h4><p>Нагрузка, смещение, прикус — понимание проблемы</p></div>
-          <div class="roadmap-item"><div class="kind">История 3</div><h4>Какие случаи можно решить с помощью имплантации</h4><p>Один, несколько, все зубы — тактика после диагностики</p></div>
-          <div class="roadmap-item"><div class="kind">Новость 4</div><h4>Полное восстановление зубного ряда: из каких этапов состоит лечение</h4><p>От обращения до контроля результата</p></div>
-          <div class="roadmap-item"><div class="kind">История 4</div><h4>Что важно учитывать перед восстановлением зубов</h4><p>Соседние зубы, дёсны, кость, прикус, нагрузка, эстетика</p></div>
-        </div>
-      </details>
-      <details class="stage-acc">
-        <summary><span class="stage-name">Этап 3</span></summary>
-        <div class="roadmap">
-          <div class="roadmap-item"><div class="kind">Новость 1</div><h4>Лечение корневых каналов под микроскопом: как сохранить собственный зуб</h4><p>Эндодонтия под микроскопом, диагностика, восстановление после лечения</p></div>
-          <div class="roadmap-item"><div class="kind">История 1</div><h4>Лечим каналы под микроскопом</h4><p>Каналы любой сложности, микроскоп, рентген, восстановление</p></div>
-          <div class="roadmap-item"><div class="kind">Новость 2</div><h4>Коронки и виниры: из каких материалов «Crystal Dent» восстанавливает зубы</h4><p>Металлокерамика, цирконий, E-max, CAD/CAM, подбор ортопедом</p></div>
-          <div class="roadmap-item"><div class="kind">История 2</div><h4>Коронки: какие бывают</h4><p>Материалы коронок и индивидуальный подбор</p></div>
-        </div>
-      </details>
-      <details class="stage-acc" open>
-        <summary><span class="stage-name">Этап 4</span> <span class="cur">· актуальный</span></summary>
-        <div class="roadmap">
-          <div class="roadmap-item"><div class="kind">Новость 1</div><h4>Премиум-чистка зубов в Краснодаре: аппарат Air Flow EMS и порошок Flash Pearl NSK в «Crystal Dent»</h4><p>Анонс: обновлённые составы и аппараты, премиум-чистка за 4 990 ₽</p></div>
-          <div class="roadmap-item"><div class="kind">История 1</div><h4>Премиум-чистка за 4 990 ₽</h4><p>Air Flow EMS, Flash Pearl NSK, цена</p></div>
-          <div class="roadmap-item"><div class="kind">Новость 2</div><h4>Съёмные протезы в Краснодаре: бюгельные, нейлоновые и акриловые конструкции в «Crystal Dent»</h4><p>Частичные и полные, бюгель на кламмерах и замках, иммедиат-протезы, протез на имплантатах</p></div>
-          <div class="roadmap-item"><div class="kind">История 2</div><h4>Съёмные протезы: какие бывают</h4><p>Виды протезов и подбор ортопедом</p></div>
-        </div>
-      </details>
+  </details>
+  <details class="stage">
+    <summary>Этап 4 — премиум-чистка и съёмные протезы</summary>
+    <div class="stage-body">
+      <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Премиум-чистка зубов в Краснодаре</b>анонс клиники: обновлённые аппараты и составы, 4 990 ₽</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Премиум-чистка за 4 990 ₽</b>ключевые факты</span></div>
+      <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Съёмные протезы: бюгельные, нейлоновые и акриловые</b>виды, иммедиат-протезы, протез на имплантатах</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Съёмные протезы: какие бывают</b>виды и подбор ортопедом</span></div>
     </div>
-  </section>
+  </details>
+  <details class="stage" open>
+    <summary>Этап 5 — лечение кариеса и ретейнер после брекетов <span class="badge">Актуальный</span></summary>
+    <div class="stage-body">
+      <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Лечение кариеса у стоматолога-терапевта в Краснодаре</b>приём, бесплатный осмотр, пломба или художественная реставрация</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Лечение кариеса: как проходит приём</b>четыре шага приёма</span></div>
+      <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Ретейнер после брекетов в Краснодаре</b>ретенционный период, ретейнер, каппа, пластинка</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>После брекетов: ретейнер и каппа</b>виды ретенционных аппаратов</span></div>
+    </div>
+  </details>
+</section>
+
+</div></div>
 </main>
+<script>
+const M=['дек 24','янв 25','фев 25','мар 25','апр 25','май 25','июн 25','июл 25','авг 25','сен 25','окт 25','ноя 25','дек 25','янв 26','фев 26','мар 26','апр 26','май 26','июн 26','июл 26','авг 26','сен 26','окт 26'];
+const D=[66761,73962,71797,76864,71315,96698,79111,82633,76577,76989,80574,76446,68799,69664,69313,83126,80450,73791,81839,86898,84899,80242,82533];
+const fmt=n=>n.toLocaleString('ru-RU');
+function nice(v){const p=Math.pow(10,Math.floor(Math.log10(v)));return [1,2,2.5,5,10].find(k=>k*p>=v)*p}
+document.querySelectorAll('[data-chart]').forEach(box=>{
+  const d=D,W=760,H=230,L=48,R=8,T=18,B=24,mx=nice(Math.max(...d)*1.1);
+  const bw=(W-L-R)/d.length,y=v=>T+(H-T-B)*(1-v/mx),pk=d.indexOf(Math.max(...d));
+  let g='';for(let i=0;i<=4;i++){const v=mx*i/4,yy=y(v);g+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}"/><text x="${L-6}" y="${yy+4}" text-anchor="end">${fmt(v)}</text>`}
+  d.forEach((v,i)=>{const x=L+i*bw+bw*.16,w=bw*.68;g+=`<rect class="col${i===pk?' pk':''}" x="${x}" y="${y(v)}" width="${w}" height="${y(0)-y(v)}" rx="2"/>`+(i%2===0||i===pk?`<text class="val" x="${x+w/2}" y="${y(v)-5}" text-anchor="middle">${(v/1000).toFixed(1).replace('.',',')}</text><text x="${x+w/2}" y="${H-6}" text-anchor="middle">${M[i]}</text>`:'')});
+  box.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${box.querySelector('h3').textContent}">${g}</svg>`);
+});
+const rows=[['ортодонт','Новость 2',6362,'+8%'],['кариес','Новость 1',6048,'−4%'],['стоматолог терапевт','Новость 1',2531,'−6%'],['ортодонт краснодар','Новость 2',1548,'+4%'],['ретейнер','Новость 2',1239,'+11%'],['лечение кариеса','Новость 1',1149,'+17%'],['лечение зубов краснодар','Новость 1',682,'+9%'],['пломба на зуб','Новость 1',496,'−1%'],['поставить пломбу','Новость 1',487,'+24%'],['восстановление зуба','Новость 1',414,'+4%'],['лечение кариеса краснодар','Новость 1',295,'+27%'],['снятие брекетов','Новость 2',242,'+16%'],['исправление прикуса','Новость 2',241,'−18%'],['художественная реставрация зубов','Новость 1',181,'+108%'],['ретейнер после брекетов','Новость 2',92,'+8%'],['ретейнер на зубы','Новость 2',61,'+53%'],['каппа после брекетов','Новость 2',16,'+23%']];
+const mx=Math.max(...rows.map(r=>r[2]));document.getElementById('t-d').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td><span class="sub">${r[1]}</span></td><td><div class="barcell"><i style="width:${Math.max(2,Math.round(r[2]/mx*160))}px"></i><span>${fmt(r[2])}</span></div></td><td class="r num">${r[3]}</td></tr>`).join('');
+const NAV={analytics:[['a-summary','Итог'],['a-maps','Позиции на Картах'],['a-demand','Спрос']],content:[['c-company','Компания'],['c-brandbook','Брендбук'],['c-cycle','Логика цикла'],['c-news','Новости'],['c-stories','Сторис'],['c-map','Карта тем']]};
+const sub=document.getElementById('subnav');
+function show(view,scroll){
+  if(!NAV[view])view='analytics';
+  document.querySelectorAll('.view').forEach(el=>{el.hidden=el.dataset.view!==view});
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.go===view?'true':'false'));
+  sub.innerHTML=NAV[view].map(([id,t])=>`<button type="button" data-to="${id}">${t}</button>`).join('');
+  if(location.hash.slice(1)!==view){try{history.replaceState(null,'','#'+view)}catch(e){}}
+  if(scroll)window.scrollTo({top:0});
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){show(g.dataset.go,true);return}
+  const t=e.target.closest('[data-to]');if(t){const el=document.getElementById(t.dataset.to);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});sub.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))}
+});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+show(location.hash.slice(1),false);
+</script>
 </body>
 </html>
