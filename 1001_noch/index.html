@@ -3,351 +3,405 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>1000 и 1 Ночь — ТЗ</title>
+<title>«1000 и 1 Ночь» — ТЗ, этап 4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout: single sticky top bar + one reading column; client palette lives only in swatches and design notes */
+/* HDR Group ТЗ продления: одна страница, sticky-панель с разделами, тёмно-синий + золото */
 :root{
-  --ocean:#0E3B47; --teal:#1B6B78; --ice:#F5F8F8; --roe:#C4572B;
-  --ink:#12262A; --ink-soft:#4C6066; --line:#DCE6E6; --card:#FFFFFF; --bg:#F5F8F8;
-  --mono:'IBM Plex Mono', ui-monospace, Menlo, monospace;
-  --disp:'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --body:'Public Sans', ui-sans-serif, system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ocean:#8FD5E3; --teal:#5FC2D0; --ice:#0B1E22; --roe:#E98A5C;
-    --ink:#EAF3F3; --ink-soft:#A9BEC2; --line:#22383D; --card:#102428; --bg:#0B1E22; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --ocean:#8FD5E3; --teal:#5FC2D0; --ice:#0B1E22; --roe:#E98A5C;
-  --ink:#EAF3F3; --ink-soft:#A9BEC2; --line:#22383D; --card:#102428; --bg:#0B1E22; color-scheme:dark;
+  color-scheme:dark;
+  --bg:#0F1B2D; --panel:#16263E; --panel-2:#1B2E4A; --sunk:#0C1626;
+  --ink:#EEF1F5; --ink-2:#B8C2CF; --ink-3:#8794A6;
+  --line:rgba(152,161,172,.20); --gold-line:rgba(227,192,138,.30);
+  --gold:#E3C08A; --gold-2:#D9B870; --bronze:#B89A5A; --gold-soft:rgba(227,192,138,.10);
+  --crit:#F08A7E; --crit-soft:rgba(240,138,126,.13); --good:#7FCBA4; --good-soft:rgba(127,203,164,.13); --warn:#E8B65F; --warn-soft:rgba(232,182,95,.13);
+  --f-mark:'EB Garamond',Georgia,serif; --f-display:'Montserrat',system-ui,sans-serif; --f-body:'Manrope',system-ui,-apple-system,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;font-size:15px}
-h1,h2,h3,h4{font-family:var(--disp);font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}
-a{color:var(--teal)}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--roe);outline-offset:3px;border-radius:4px}
-
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;
-  background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);padding:14px max(16px,calc((100% - 980px)/2 + 28px))}
-.topbar .brand{font-family:var(--disp);font-weight:700;font-size:17px;color:var(--ocean);margin-right:auto}
-.topbar nav{display:flex;gap:6px 18px;flex-wrap:wrap}
-.topbar nav a{font-size:13.5px;color:var(--ink-soft);text-decoration:none;font-weight:600}
-.topbar nav a:hover{color:var(--roe)}
-
-.wrap{max-width:980px;margin:0 auto;padding-inline:28px}
-@media (max-width:560px){.wrap{padding-inline:16px}}
-section{padding-block:56px;border-bottom:1px solid var(--line);scroll-margin-top:70px}
-section:last-of-type{border-bottom:none}
-.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--roe);margin-bottom:10px}
-h1.title{font-size:clamp(28px,5vw,40px);line-height:1.12}
-h2.title{font-size:clamp(23px,4vw,28px);line-height:1.2}
-.lede{color:var(--ink-soft);max-width:66ch;margin:10px 0 0;font-size:15px}
-
-.facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
-.fact{background:var(--card);padding:16px 18px;min-width:0}
-.fact .k{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
-.fact .v{font-size:14.5px;font-weight:600;margin-top:6px}
-
-.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:24px}
-.sw{border-radius:14px;min-height:132px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;border:1px solid var(--line)}
-.sw .role{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;opacity:.85}
-.sw .name{font-family:var(--disp);font-weight:600;font-size:15px;line-height:1.25}
-.sw .hex{font-family:var(--mono);font-size:13px;font-weight:600}
-.sw.light{color:#FFFFFF}
-.sw.dark{color:#1B1E0B}
-
-.timeline{display:grid;gap:12px;margin-top:24px}
-.stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
-.stage summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--disp);font-weight:600;font-size:15.5px}
-.stage summary::-webkit-details-marker{display:none}
-.stage summary::before{content:"▸";color:var(--ink-soft);font-size:13px;transition:transform .15s}
-.stage[open] summary::before{transform:rotate(90deg)}
-.stage .when{font-family:var(--mono);font-size:11px;color:var(--ink-soft);font-weight:400}
-.badge{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--roe) 15%,transparent);color:var(--roe)}
-.stage-body{margin-top:14px}
-.stage-body p{margin:0;color:var(--ink-soft);font-size:14px;max-width:70ch}
-.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-.flow span{font-size:13px;background:var(--ice);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-.flow i{font-style:normal;color:var(--ink-soft)}
-
-.tone-banner{margin-top:22px;background:color-mix(in srgb,var(--teal) 9%,var(--card));border:1px solid color-mix(in srgb,var(--teal) 30%,var(--line));border-radius:12px;padding:14px 18px;font-size:14px}
-.tone-banner b{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--teal);display:block;margin-bottom:4px}
-
-.theme-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-top:20px}
-@media (max-width:560px){.theme-card{padding:20px 18px}}
-.theme-head{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;align-items:flex-start}
-.theme-head .num{font-family:var(--mono);font-size:11px;color:var(--roe);letter-spacing:.06em;text-transform:uppercase;width:100%}
-.theme-head h3{font-size:19px;line-height:1.3;max-width:600px;flex:1 1 300px;min-width:0}
-.tag{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal);border-radius:999px;padding:5px 11px;white-space:nowrap}
-.why{font-size:14px;color:var(--ink-soft);margin-top:10px;max-width:70ch}
-.blk{margin-top:18px}
-.blk-h{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);margin-bottom:6px}
-.voice{border-left:3px solid var(--roe);padding:4px 0 4px 14px;font-size:15px;max-width:70ch}
-ul.thesis{margin:0;padding-left:18px;font-size:14.5px;max-width:72ch}
-ul.thesis li{margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font-family:var(--mono);font-size:11.5px;background:var(--ice);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--ink-soft)}
-.meta{font-size:13.5px;color:var(--ink-soft);max-width:72ch}
-.cta{font-size:14.5px;font-weight:600;color:var(--roe)}
-.cover-box{margin-top:18px;background:var(--ice);border:1px dashed color-mix(in srgb,var(--ink-soft) 40%,var(--line));border-radius:12px;padding:14px 16px;font-size:14px}
-.cover-box .blk-h{color:var(--roe)}
-.cover-box dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}
-.cover-box dt{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
-.cover-box dd{margin:0;min-width:0}
-@media (max-width:520px){.cover-box dl{grid-template-columns:1fr}.cover-box dd{margin-bottom:6px}}
-
-.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
-.story-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
-.story-card .slide-tag{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--roe);letter-spacing:.06em;display:block;margin-bottom:8px}
-.story-card h4{font-size:16.5px}
-.story-card .lead{font-size:13.5px;color:var(--ink-soft);margin:6px 0 0}
-.story-card ul{margin:12px 0 0;padding-left:17px;font-size:14px}
-.story-card ul li{margin-bottom:4px}
-.story-card .chips{margin-top:12px}
-.design-note{margin-top:14px;background:var(--ice);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--ink-soft)}
-.design-note b{color:var(--ink)}
-
-.road{list-style:none;margin:14px 0 0;padding:0;position:relative}
-.road::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.road li{position:relative;padding:0 0 14px 28px}
-.road li:last-child{padding-bottom:0}
-.road li::before{content:"";position:absolute;left:1px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--card);border:2px solid var(--teal)}
-.road li.st::before{border-color:var(--roe)}
-.road .fmt{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
-.road li.st .fmt{color:var(--roe)}
-.road .t{font-weight:600;font-size:14.5px;display:block;margin-top:1px}
-.road .d{font-size:13.5px;color:var(--ink-soft);display:block}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--sunk)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em}
+a{color:var(--gold)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,22,38,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold-line)}
+.bar-in,.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{display:flex;align-items:center;gap:18px;padding-block:12px;min-width:0}
+.id{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.mark{font-family:var(--f-mark);font-weight:600;color:var(--gold);font-size:17px;letter-spacing:.32em;white-space:nowrap}
+.mark i{font-style:normal;color:var(--bronze);margin:0 .05em}
+.mark small{font-size:12.5px;letter-spacing:.42em;color:var(--ink-2);margin-left:.4em}
+.id .sep{width:1px;height:22px;background:var(--gold-line)}
+.id b{font-family:var(--f-display);font-weight:600;font-size:14.5px;white-space:nowrap}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font:500 12.5px var(--f-mono);color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap;text-decoration:none}
+.nav a:hover{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
+@media(max-width:640px){.bar-in{flex-wrap:wrap;gap:10px}.id .sep,.id b{display:none}.nav{width:100%}}
+main section{padding-block:48px;border-bottom:1px solid var(--line);scroll-margin-top:72px}
+main section:last-of-type{border-bottom:0}
+.hero{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);display:block;margin-bottom:12px}
+.hero h1{font-size:clamp(26px,4vw,40px);line-height:1.12;max-width:24ch}
+.lead{margin:14px 0 0;max-width:64ch;color:var(--ink-2);font-size:16.5px}
+.factgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:30px}
+.fact{background:var(--panel);padding:16px 18px;min-width:0}
+.fact .k{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.fact .v{margin-top:6px;font:700 15.5px var(--f-display)}
+.fact .v small{display:block;font:500 13px var(--f-body);color:var(--ink-2);margin-top:3px}
+.sec-head{margin-bottom:26px;display:grid;gap:6px;max-width:72ch}
+.sec-num{font-family:var(--f-mono);font-size:12px;color:var(--gold);font-weight:600}
+.sec-head h2{font-size:clamp(22px,3vw,28px)}
+.sec-head p{margin:0;color:var(--ink-2)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11.5px var(--f-mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;background:var(--sunk);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td .sub2{display:block;font-size:13px;color:var(--ink-3)}
+.pill{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill.good{color:var(--good);background:var(--good-soft)} .pill.crit{color:var(--crit);background:var(--crit-soft)} .pill.info{color:var(--ink-2);background:var(--line)} .pill.warn{color:var(--warn);background:var(--warn-soft)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--gold-line);border:1px solid var(--gold-line);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.kpi{background:var(--panel);padding:16px 18px;min-width:0}
+.kpi .k{font-size:12.5px;color:var(--ink-3)}
+.kpi .n{font:700 24px var(--f-display);margin-top:4px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.kpi .n s{color:var(--ink-3);font-weight:600;font-size:17px;text-decoration:none;margin-right:6px}
+.small{font-size:14px;color:var(--ink-2);max-width:78ch;margin:12px 0 0}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.swatch{border-radius:12px;padding:18px 16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line)}
+.swatch .role{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.swatch .name{font-weight:700;font-size:14.5px;margin-top:5px}
+.swatch .hex{font-family:var(--f-mono);font-size:12.5px;margin-top:3px;opacity:.85}
+.cycle{display:grid;gap:12px}
+.cycle-row{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.cycle-row .tag{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--gold);white-space:nowrap;padding-top:3px;min-width:64px}
+.cycle-row p{margin:0;font-size:15px;min-width:0}
+details.prev{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:14px}
+details.prev summary{cursor:pointer;padding:14px 18px;list-style:none;font:700 15px var(--f-display);color:var(--ink-2)}
+details.prev summary::-webkit-details-marker{display:none}
+details.prev .cycle{padding:0 18px 18px}
+details.prev .cycle-row{background:var(--sunk)}
+.tone-banner{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:10px;padding:13px 16px;font-size:14px;color:var(--ink-2)}
+.tone-banner b{color:var(--ink)}
+.period{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:30px;padding-bottom:10px;border-bottom:1px solid var(--gold-line)}
+.period h3{font:700 19px var(--f-display);color:var(--gold)}
+.pmeta{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:18px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.card-top>div{min-width:0}
+.num{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.card h3{font:700 20px/1.3 var(--f-display);max-width:46ch;margin-top:6px}
+.purpose{font-family:var(--f-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.goal{margin:10px 0 0;font-size:14.5px;color:var(--ink-2);max-width:72ch}
+.intro{margin-top:16px;font-size:15px;padding:14px 16px;background:var(--sunk);border-radius:10px;border-left:3px solid var(--gold)}
+.lbl{display:block;font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:8px;color:var(--ink-3)}
+.intro .lbl,.cover-box .lbl{color:var(--gold)}
+.thesis-lbl{margin-top:18px}
+.thesis{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.thesis li{position:relative;padding-left:20px;font-size:15px}
+.thesis li::before{content:"";position:absolute;left:2px;top:.65em;width:8px;height:1px;background:var(--gold)}
+.src{display:inline-block;margin-left:8px;font-family:var(--f-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:1px 6px;vertical-align:1px;white-space:nowrap}
+.seo-box{margin-top:18px;padding:14px 16px;background:var(--sunk);border:1px solid var(--line);border-radius:10px}
+.meta-row{margin-bottom:8px;font-size:14px;color:var(--ink-2)}
+.meta-row b{color:var(--gold-2);font-weight:600;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip-kw{font-family:var(--f-mono);font-size:11.5px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--ink-2)}
+.cta-line{margin:14px 0 0;font-size:14.5px;color:var(--ink-2);padding:12px 14px;border:1px solid var(--gold-line);border-radius:10px}
+.cta-line b{color:var(--gold)}
+.cover-box{margin-top:16px;padding:16px 18px;border-radius:10px;border:1px dashed var(--gold-line)}
+.thesis-cover{font:700 17px var(--f-display);margin-bottom:8px}
+.cover-box p{margin:0 0 6px;font-size:14px;color:var(--ink-2)}
+.cover-box p:last-child{margin-bottom:0}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.story-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.story-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.story-thesis{font:700 18px/1.25 var(--f-display);min-width:0}
+.slide-no{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);white-space:nowrap;padding-top:3px}
+.facts-line{display:flex;flex-wrap:wrap;gap:8px}
+.fact-pill{font-family:var(--f-mono);font-size:12px;background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.story-cta{font-size:14px;color:var(--ink)}
+.story-cta b{color:var(--gold);font-weight:600}
+.design-note{margin-top:auto;padding:12px 14px;background:var(--sunk);border-radius:9px;font-size:14px;color:var(--ink-2)}
+.design-note b{color:var(--gold-2);font-weight:600}
+details.stage{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:14px;overflow:hidden}
+details.stage[open]{border-color:var(--gold-line)}
+details.stage summary{cursor:pointer;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font:700 15.5px var(--f-display)}
+details.stage summary::-webkit-details-marker{display:none}
+.badge{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.badge.actual{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
+.badge.done{background:var(--good-soft);color:var(--good)}
+.stage-body{padding:4px 20px 20px;display:grid;border-left:1px solid var(--gold-line);margin-left:28px}
+.stage-item{font-size:14px;color:var(--ink-2);display:flex;gap:12px;padding:8px 0}
+.stage-item .fmt{font-family:var(--f-mono);font-size:10.5px;color:var(--gold);font-weight:600;white-space:nowrap;padding-top:2px;min-width:78px}
+.stage-item .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.stage-item .txt b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.kpi:last-child:nth-child(odd){grid-column:1/-1}.card{padding:20px 18px}.story-grid{grid-template-columns:1fr}.cycle-row{flex-direction:column;gap:6px}.stage-body{margin-left:12px}.stage-item{flex-direction:column;gap:2px}}
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">«1000 и 1 Ночь»</div>
-  <nav aria-label="Разделы">
-    <a href="#company">Компания</a>
-    <a href="#brandbook">Брендбук</a>
-    <a href="#cycle">Логика цикла</a>
-    <a href="#news">Новости</a>
-    <a href="#stories">Сторис</a>
-    <a href="#map">Карта тем</a>
-  </nav>
-</header>
 
-<main class="wrap">
+<div class="bar">
+  <div class="bar-in">
+    <div class="id"><span class="mark">H<i>|</i>D<i>|</i>R<small>GROUP</small></span><span class="sep"></span><b>1000 и 1 Ночь · Екатеринбург</b></div>
+    <nav class="nav" aria-label="Разделы ТЗ">
+      <a href="#company">Компания</a><a href="#positions">Позиции</a><a href="#brandbook">Брендбук</a><a href="#cycle">Логика цикла</a><a href="#news">Новости</a><a href="#stories">Сторис</a><a href="#map">Карта тем</a>
+    </nav>
+  </div>
+</div>
 
-  <section id="company">
-    <div class="eyebrow">01 · Компания</div>
-    <h1 class="title">«1000 и 1 Ночь», Екатеринбург</h1>
-    <p class="lede">Оздоровительный центр в Екатеринбурге. Отдых для души и тела в атмосфере восточной сказки. Пять залов, финская, турецкая и русская парные, бассейны, бильярд и караоке. Работает круглосуточно. Публикация новостей и сторис — карточка компании на Яндекс Картах и в 2ГИС.</p>
-    <div class="facts-grid">
-      <div class="fact"><div class="k">Рубрики</div><div class="v">Сауна · баня · бассейн</div></div>
-      <div class="fact"><div class="k">Адрес</div><div class="v">Екатеринбург, ул. Готвальда, 12А, этаж 1 · Заречный, Верх-Исетский район</div></div>
+<main><div class="wrap">
+  <section class="hero" id="company">
+    <span class="eyebrow">Сауна и баня · Екатеринбург, Заречный</span>
+    <h1>«1000 и 1 Ночь» — ТЗ на контент, этап 4</h1>
+    <p class="lead">2 новости с обложкой и 2 сторис в формате презентации, один слайд. Этап завершает рассказ о залах комплекса залом «Грация» и показывает бассейны и джакузи. Публикация — карточка компании «1000 и 1 Ночь» на Яндекс Картах и в 2ГИС.</p>
+    <div class="factgrid">
+      <div class="fact"><div class="k">Компания</div><div class="v">«1000 и 1 Ночь» <small>оздоровительный центр: сауна, баня, бассейн</small></div></div>
+      <div class="fact"><div class="k">Залы</div><div class="v">Пять залов <small>Финский зал, зал «Оазис», Турецкий зал, Аппартаменты, Грация</small></div></div>
+      <div class="fact"><div class="k">Парные</div><div class="v">Русская, финская, турецкая</div></div>
+      <div class="fact"><div class="k">Бассейн</div><div class="v">Крытый, с подогревом <small>очистка воды: УФ, хлорирование</small></div></div>
+      <div class="fact"><div class="k">Адрес</div><div class="v">ул. Готвальда, 12А, этаж 1 <small>Заречный, Верх-Исетский район</small></div></div>
       <div class="fact"><div class="k">Режим работы</div><div class="v">Круглосуточно</div></div>
-      <div class="fact"><div class="k">Телефоны</div><div class="v">+7 (343) 268-65-55 · +7 908 908 67 55</div></div>
-      <div class="fact"><div class="k">Залы</div><div class="v">Финский зал, зал «Оазис», Турецкий зал, Аппартаменты, Грация</div></div>
-      <div class="fact"><div class="k">Стоимость по сайту</div><div class="v">Турецкий зал — от 2000 ₽/час · Аппартаменты — 800–1000 ₽/час · Грация — 3000 ₽/час</div></div>
-      <div class="fact"><div class="k">Парные</div><div class="v">Финская, турецкая (хамам), русская</div></div>
-      <div class="fact"><div class="k">Бассейны</div><div class="v">Бассейн с подогревом, подсветкой и водопадом, джакузи, гидро- и аэромассаж, купель</div></div>
-      <div class="fact"><div class="k">В залах</div><div class="v">Бильярд, караоке, комнаты отдыха, массажное кресло</div></div>
-      <div class="fact"><div class="k">Удобства</div><div class="v">Парковка, в том числе для людей с инвалидностью, Wi‑Fi, оплата картой, подарочные сертификаты</div></div>
-      <div class="fact"><div class="k">Включено в отдых</div><div class="v">Веники, простыни, тапочки, посуда, обливное ведро, заказ еды в зал</div></div>
-      <div class="fact"><div class="k">Предложение</div><div class="v">−10% в день рождения</div></div>
+      <div class="fact"><div class="k">Сайт</div><div class="v">1001ночь.site</div></div>
     </div>
   </section>
 
+  <section id="positions">
+    <div class="sec-head">
+      <span class="sec-num">00 · Позиции на Яндекс Картах</span>
+      <h2>Карточка было → стало и запросы этапа</h2>
+      <p>Карточка — замеры 05.10.2026 и 03.12.2026. Позиции — замер 03.12.2026: поиск в Екатеринбурге без геолокации, в радиусе около 2 км от комплекса и по всему городу, первая пятёрка выдачи. Частоты — Вордстат, регион «Екатеринбург», 01.11–30.11.2026.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Рейтинг</div><div class="n"><s>4,9</s>4,9</div></div>
+      <div class="kpi"><div class="k">Оценок</div><div class="n"><s>464</s>480</div></div>
+      <div class="kpi"><div class="k">Отзывов</div><div class="n"><s>309</s>324</div></div>
+      <div class="kpi"><div class="k">Новостей</div><div class="n"><s>19</s>21</div></div>
+      <div class="kpi"><div class="k">Фото</div><div class="n"><s>115</s>116</div></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Запрос</th><th class="r">В месяц</th><th class="r">Рядом, 2 км</th><th class="r">Екатеринбург</th><th>Этап 4</th></tr></thead>
+      <tbody>
+        <tr><td>сауна с бассейном<span class="sub2">«сауна екатеринбург с бассейном» — 2 083</span></td><td class="r">2 988</td><td class="r">1</td><td class="r">вне топ-5</td><td><span class="pill warn">новость 2</span></td></tr>
+        <tr><td>хамам<span class="sub2">«хамам екатеринбург» — 586, «хамам с бассейном» — 162</span></td><td class="r">4 680</td><td class="r">2</td><td class="r">вне топ-5</td><td><span class="pill warn">новость 1, 2</span></td></tr>
+        <tr><td>сауна с хамамом<span class="sub2">«сауна хамам екатеринбург» — 137</span></td><td class="r">120</td><td class="r">—</td><td class="r">4</td><td><span class="pill warn">новость 1</span></td></tr>
+        <tr><td>сауна с бильярдом<span class="sub2">«сауна с бильярдом екатеринбург» — 73</span></td><td class="r">120</td><td class="r">1</td><td class="r">4</td><td><span class="pill warn">новость 1</span></td></tr>
+        <tr><td>сауна с караоке<span class="sub2">«сауна с караоке екатеринбург» — 56</span></td><td class="r">68</td><td class="r">1</td><td class="r">вне топ-5</td><td><span class="pill warn">новость 1</span></td></tr>
+        <tr><td>сауна с джакузи<span class="sub2">«сауна с джакузи екатеринбург» — 30</span></td><td class="r">50</td><td class="r">1</td><td class="r">4</td><td><span class="pill warn">новость 1, 2</span></td></tr>
+        <tr><td>сауна с большим бассейном</td><td class="r">125</td><td class="r">1</td><td class="r">3</td><td><span class="pill good">держим</span></td></tr>
+        <tr><td>сауна на двоих<span class="sub2">тема новости 1 этапа 3</span></td><td class="r">—</td><td class="r">1</td><td class="r">—</td><td><span class="pill good">1-е место</span></td></tr>
+        <tr><td>сауна для компании<span class="sub2">тема новости 2 этапа 3</span></td><td class="r">12</td><td class="r">1</td><td class="r">—</td><td><span class="pill good">1-е место</span></td></tr>
+        <tr><td>финская сауна</td><td class="r">182</td><td class="r">1</td><td class="r">—</td><td><span class="pill good">1-е место</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Рядом с комплексом карточка на 1-м месте почти по всем запросам, включая темы этапа 3 — «сауна на двоих» и «сауна для компании». По всему Екатеринбургу её нет в первой пятёрке по главным запросам «сауна с бассейном», «хамам» и «сауна с караоке», а по «сауна с бильярдом», «сауна с хамамом» и «сауна с джакузи» она 4-я. Темы этапа 4 добирают именно эти запросы: зал «Грация» — хаммам, джакузи, бильярд и караоке в одном зале, вторая новость — бассейны и джакузи комплекса.</p>
+  </section>
+
   <section id="brandbook">
-    <div class="eyebrow">02 · Мини-брендбук</div>
-    <h2 class="title">Фирменные цвета</h2>
-    <p class="lede">После анализа ресурсов компании определены фирменные цвета: тёмно-оливковый логотипа и заголовков, золото месяца и звезды, кремовый фон сайта и сторис. Тёмные кадры интерьера используются под золотой логотип и золотые надписи.</p>
+    <div class="sec-head">
+      <span class="sec-num">01 · Мини-брендбук</span>
+      <h2>Фирменный стиль «1000 и 1 Ночь»</h2>
+      <p>Цвета для обложек и слайдов — те же, что на этапе 3: тёмно-оливковый логотипа и заголовков, золото месяца и звёзд, кремовый фон сайта и сторис, оливково-чёрный текст.</p>
+    </div>
     <div class="swatches">
-      <div class="sw light" style="background:#343B18"><span class="role">Основной</span><span class="name">Тёмно-оливковый</span><span class="hex">#343B18</span></div>
-      <div class="sw dark" style="background:#DAB66B"><span class="role">Акцентный</span><span class="name">Золото</span><span class="hex">#DAB66B</span></div>
-      <div class="sw light" style="background:#A9824B"><span class="role">Второстепенный</span><span class="name">Тёмное золото</span><span class="hex">#A9824B</span></div>
-      <div class="sw dark" style="background:#F8F3D7"><span class="role">Фоновый</span><span class="name">Кремовый</span><span class="hex">#F8F3D7</span></div>
-      <div class="sw light" style="background:#1B1E0B"><span class="role">Текстовый</span><span class="name">Оливково-чёрный</span><span class="hex">#1B1E0B</span></div>
+      <div class="swatch" style="background:#343B18;color:#FFFFFF;border-color:#343B18"><div class="role">Основной</div><div class="name">Тёмно-оливковый</div><div class="hex">#343B18</div></div>
+      <div class="swatch" style="background:#DAB66B;color:#1B1E0B;border-color:#DAB66B"><div class="role">Акцентный</div><div class="name">Золото</div><div class="hex">#DAB66B</div></div>
+      <div class="swatch" style="background:#A9824B;color:#FFFFFF;border-color:#A9824B"><div class="role">Второстепенный</div><div class="name">Тёмное золото</div><div class="hex">#A9824B</div></div>
+      <div class="swatch" style="background:#F8F3D7;color:#1B1E0B;border-color:#F8F3D7"><div class="role">Фоновый</div><div class="name">Кремовый</div><div class="hex">#F8F3D7</div></div>
+      <div class="swatch" style="background:#1B1E0B;color:#F8F3D7;border-color:#3A3D28"><div class="role">Текстовый</div><div class="name">Оливково-чёрный</div><div class="hex">#1B1E0B</div></div>
     </div>
   </section>
 
   <section id="cycle">
-    <div class="eyebrow">03 · Логика цикла</div>
-    <h2 class="title">От знакомства с комплексом к каждому залу</h2>
-    <div class="timeline">
-      <details class="stage">
-        <summary>Этап 1 — знакомство с форматами отдыха</summary>
-        <div class="stage-body">
-          <p>Финская сауна и хамам, польза отдыха после рабочей недели, праздники и встречи, полный перечень услуг комплекса.</p>
-          <div class="flow"><span>Сауна или хамам</span><i>→</i><span>Восстановление</span><i>→</i><span>Праздники</span><i>→</i><span>Что входит в отдых</span></div>
-        </div>
-      </details>
-      <details class="stage">
-        <summary>Этап 2 — два больших зала и дополнения к отдыху</summary>
-        <div class="stage-body">
-          <p>Турецкий и Финский залы как самостоятельные пространства, банные процедуры, круглосуточная работа и всё необходимое на месте.</p>
-          <div class="flow"><span>Турецкий и Финский залы</span><i>→</i><span>Веники, масла, процедуры</span><i>→</i><span>Круглосуточно</span><i>→</i><span>Всё для отдыха</span></div>
-        </div>
-      </details>
-      <details class="stage" open>
-        <summary>Этап 3 — камерные форматы <span class="badge">актуальный</span></summary>
-        <div class="stage-body">
-          <p>После двух больших залов цикл переходит к форматам для небольшого числа гостей: Аппартаменты с финской парной на двоих и зал «Оазис» с финской парной для небольшой компании.</p>
-          <div class="flow"><span>Аппартаменты на двоих</span><i>→</i><span>Зал «Оазис» для небольшой компании</span></div>
-        </div>
-      </details>
+    <div class="sec-head">
+      <span class="sec-num">02 · Логика цикла</span>
+      <h2>Последовательность тем</h2>
+      <p>Этапы 1–2 рассказали о форматах отдыха, Турецком и Финском залах и дополнениях к отдыху. Этап 3 перешёл к камерным залам — Аппартаментам и «Оазису». Этап 4 завершает рассказ о залах залом «Грация», а затем показывает, какие бассейны и джакузи есть в комплексе.</p>
+    </div>
+    <details class="prev">
+      <summary>Этап 1 — форматы отдыха и всё, что входит в отдых</summary>
+      <div class="cycle">
+        <div class="cycle-row"><div class="tag">Тема 1</div><p>Финская сауна или хамам — что выбрать.</p></div>
+        <div class="cycle-row"><div class="tag">Тема 2</div><p>Отдых в сауне после рабочей недели.</p></div>
+        <div class="cycle-row"><div class="tag">Тема 3</div><p>Место для праздника, встречи друзей и семейного отдыха.</p></div>
+        <div class="cycle-row"><div class="tag">Тема 4</div><p>Что входит в отдых в комплексе.</p></div>
+      </div>
+    </details>
+    <details class="prev">
+      <summary>Этап 2 — два больших зала и дополнения к отдыху</summary>
+      <div class="cycle">
+        <div class="cycle-row"><div class="tag">Тема 1</div><p>Турецкий зал и Финский зал: два формата отдыха.</p></div>
+        <div class="cycle-row"><div class="tag">Тема 2</div><p>Веники, аромамасла и другие банные процедуры.</p></div>
+      </div>
+    </details>
+    <details class="prev">
+      <summary>Этап 3 — камерные залы</summary>
+      <div class="cycle">
+        <div class="cycle-row"><div class="tag">Тема 1</div><p>Аппартаменты: финская сауна на двоих.</p></div>
+        <div class="cycle-row"><div class="tag">Тема 2</div><p>Зал «Оазис»: финская сауна для небольшой компании.</p></div>
+      </div>
+    </details>
+    <div class="period"><h3>Этап 4</h3><span class="pmeta">актуальный</span></div>
+    <div class="cycle" style="margin-top:14px">
+      <div class="cycle-row"><div class="tag">Тема 1</div><p>Зал «Грация»: хаммам и финская парная, джакузи, бильярд со столом 12 футов, ТВ и профессиональное караоке, 3000 ₽/час. Пятый зал, о котором на карточке была только короткая новость об открытии. CTA: бронируйте зал «Грация».</p></div>
+      <div class="cycle-row"><div class="tag">Тема 2</div><p>Бассейны и джакузи комплекса: крытый бассейн с подогревом, подсветка, водопад, гидромассаж, купель, очистка воды УФ и хлорированием, СПА-бассейн Турецкого зала и бассейн Финского зала. CTA: выбирайте зал с бассейном и бронируйте время.</p></div>
     </div>
   </section>
 
   <section id="news">
-    <div class="eyebrow">04 · Новости</div>
-    <h2 class="title">Новости этапа 3</h2>
-    <p class="lede">Публикация — карточка компании «1000 и 1 Ночь» на Яндекс Картах и в 2ГИС. Тексты до 3000 знаков с пробелами, гео-ключи «Екатеринбург», «Заречный», «ул. Готвальда» в первом абзаце и далее по тексту. Телефон и адрес в тексте не указываются: они находятся в полях карточки.</p>
-    <div class="tone-banner"><b>Тон текстов</b>Каждый текст начинается от лица компании («мы») и раскрывает один зал как отдельное пространство. Факты подаются как часть рассказа о зале, без перечисления всех услуг комплекса подряд. SEO-ключи вплетаются в предложения, без списков и повторов подряд.</div>
+    <div class="sec-head">
+      <span class="sec-num">03 · Новости</span>
+      <h2>Темы для новостных публикаций</h2>
+      <p>2 темы с обложкой. Публикация — карточка компании «1000 и 1 Ночь» на Яндекс Картах и 2ГИС.</p>
+    </div>
+    <div class="tone-banner"><b>Тон текстов:</b> обращение на «вы», вступление от лица компании («мы»), дальше факты по теме. Факты в тезисах приведены дословно по источнику, указанному у каждого тезиса. Гео — «Екатеринбург», «Заречный», «Верх-Исетский район», «ул. Готвальда» — в первом абзаце и далее по тексту. В тексте нет телефона, e-mail, ссылок на сайт, превосходных степеней, упоминаний других саун, алкоголя и кальяна. Каждая новость заканчивается CTA. Объём — до 3 000 знаков с пробелами.</div>
 
-    <article class="theme-card">
-      <div class="theme-head">
-        <span class="num">Новость 1</span>
-        <h3>Аппартаменты в «1000 и 1 Ночь»: финская сауна на двоих в Екатеринбурге</h3>
-        <span class="tag">Продающий</span>
-      </div>
-      <p class="why">Прошлые этапы рассказали о больших залах для компании. Аппартаменты — отдельный формат на двух человек, о котором в карточке ещё не было публикаций.</p>
-      <div class="blk"><div class="blk-h">Вступление (тон и голос)</div><p class="voice">«В «1000 и 1 Ночь» есть зал для двоих — Аппартаменты. Своя финская парная, Смарт TV и музыка через bluetooth, и мы открыты круглосуточно».</p></div>
-      <div class="blk"><div class="blk-h">Тезисы</div>
-        <ul class="thesis">
-          <li>Аппартаменты — один из пяти залов комплекса, рассчитан на 2 человека</li>
-          <li>Финская парная с сухим жарким паром</li>
-          <li>Смарт TV и bluetooth-аудиосистема в зале</li>
-          <li>Стоимость — 800–1000 ₽/час</li>
-          <li>Работает круглосуточно: визит можно запланировать днём, вечером или ночью</li>
-          <li>Адрес: ул. Готвальда, 12А, Заречный</li>
-        </ul>
-      </div>
-      <div class="blk"><div class="blk-h">SEO-ключи</div>
-        <div class="chips"><span class="chip">сауна на двоих Екатеринбург</span><span class="chip">финская сауна на двоих</span><span class="chip">сауна для двоих Екатеринбург</span><span class="chip">сауна Екатеринбург</span><span class="chip">финская сауна Екатеринбург</span><span class="chip">сауна круглосуточно Екатеринбург</span><span class="chip">сауна Заречный</span><span class="chip">сауна Готвальда</span><span class="chip">снять сауну Екатеринбург</span></div>
-      </div>
-      <div class="blk"><div class="blk-h">Meta-описание</div><p class="meta">Аппартаменты в «1000 и 1 Ночь» — финская сауна на двоих в Екатеринбурге: своя парная, Смарт TV, bluetooth-аудиосистема. 800–1000 ₽/час, круглосуточно, ул. Готвальда, 12А.</p></div>
-      <div class="blk"><div class="blk-h">CTA</div><p class="cta">Бронируйте Аппартаменты на удобное время.</p></div>
-      <div class="cover-box">
-        <div class="blk-h">ТЗ на обложку</div>
-        <dl>
-          <dt>Тезис</dt><dd>«Сауна на двоих»</dd>
-          <dt>Фото</dt><dd>Аппартаменты: финская парная или зона отдыха зала, тёплый свет</dd>
-          <dt>Цвета</dt><dd>Заголовок золотом #DAB66B, логотип в золоте; если фото светлое — плашка #343B18 под текстом</dd>
-          <dt>Подпись</dt><dd>«800–1000 ₽/час · круглосуточно»</dd>
-        </dl>
-      </div>
-    </article>
+    <div class="period"><h3>Этап 4</h3><span class="pmeta">2 новости · актуальный</span></div>
 
-    <article class="theme-card">
-      <div class="theme-head">
-        <span class="num">Новость 2</span>
-        <h3>Зал «Оазис»: финская сауна для небольшой компании в Заречном</h3>
-        <span class="tag">Продающий</span>
+    <div class="card">
+      <div class="card-top"><div><span class="num">Новость 1</span><h3>Зал «Грация» в Екатеринбурге: хаммам, финская парная, джакузи, бильярд и караоке в одном зале</h3></div><span class="purpose">Продающий</span></div>
+      <p class="goal">Цель: раскрыть пятый зал комплекса и вывести карточку в первую пятёрку по всему Екатеринбургу по запросам «сауна с бильярдом», «сауна с караоке», «сауна с хамамом» и «сауна с джакузи».</p>
+      <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Зал «Грация» у нас выполнен в тёплых тонах: в нём хаммам и финская парная, джакузи, бильярд и караоке.</div>
+      <span class="lbl thesis-lbl">Тезисы</span>
+      <ul class="thesis">
+        <li>Зал «Грация» выполнен в теплых тонах, обставлен профессиональным оборудованием.<span class="src">Яндекс Карты · новость компании</span></li>
+        <li>Хаммам и Финская парная, Джакузи.<span class="src">Яндекс Карты · новость компании</span></li>
+        <li>Бильярд (стол 12 футов).<span class="src">Яндекс Карты · новость компании</span></li>
+        <li>Аудио и Тв с профессиональным караоке.<span class="src">Яндекс Карты · новость компании</span></li>
+        <li>Грация — 3000 ₽/час.<span class="src">сайт · Яндекс Карты · прайс</span></li>
+        <li>Грация — один из пяти залов комплекса: Финский зал, зал «Оазис», Турецкий зал, Аппартаменты, Грация.<span class="src">сайт · Яндекс Карты · прайс</span></li>
+        <li>Работаем круглосуточно. Екатеринбург, ул. Готвальда, 12А, Заречный, Верх-Исетский район.<span class="src">Яндекс Карты</span></li>
+      </ul>
+      <div class="seo-box"><span class="lbl">SEO-блок</span>
+        <div class="meta-row"><b>H1 · </b>Зал «Грация» в Екатеринбурге — сауна с хаммамом, джакузи, бильярдом и караоке</div>
+        <div class="meta-row"><b>Title · </b>Сауна с бильярдом и караоке в Екатеринбурге: зал «Грация» | 1000 и 1 Ночь</div>
+        <div class="meta-row"><b>Description · </b>Зал «Грация» в комплексе «1000 и 1 Ночь»: хаммам и финская парная, джакузи, бильярд со столом 12 футов, ТВ и профессиональное караоке. 3000 ₽/час, круглосуточно, ул. Готвальда, 12А, Заречный.</div>
+        <div class="chips">
+          <span class="chip-kw">сауна с бильярдом екатеринбург</span><span class="chip-kw">сауна с бильярдом</span>
+          <span class="chip-kw">сауна с караоке екатеринбург</span><span class="chip-kw">сауна с бильярдом и караоке</span>
+          <span class="chip-kw">сауна с хамамом</span><span class="chip-kw">сауна хамам екатеринбург</span>
+          <span class="chip-kw">хамам екатеринбург</span><span class="chip-kw">сауна с джакузи екатеринбург</span>
+          <span class="chip-kw">финская сауна екатеринбург</span><span class="chip-kw">сауна круглосуточно екатеринбург</span>
+          <span class="chip-kw">сауна заречный</span><span class="chip-kw">сауна 1001 ночь</span>
+        </div>
       </div>
-      <p class="why">Между залом на двоих и большими залами на 20 человек стоит «Оазис» — формат для небольшой компании. Тема продолжает рассказ о залах комплекса по вместимости.</p>
-      <div class="blk"><div class="blk-h">Вступление (тон и голос)</div><p class="voice">«Для небольшой компании у нас есть зал «Оазис»: финская парная с сухим жарким паром, рассчитанная на 6 гостей, а если вас больше — до 10».</p></div>
-      <div class="blk"><div class="blk-h">Тезисы</div>
-        <ul class="thesis">
-          <li>Зал «Оазис» — финская парная с сухим жарким паром</li>
-          <li>Вместимость — 6 человек, максимум 10</li>
-          <li>Каждый гость сверх 6 — доплата 300 ₽/час</li>
-          <li>Работает круглосуточно</li>
-          <li>Адрес: ул. Готвальда, 12А, Заречный, Верх-Исетский район</li>
-        </ul>
+      <p class="cta-line"><b>CTA:</b> Бронируйте зал «Грация» на удобное время — мы работаем круглосуточно.</p>
+      <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+        <div class="thesis-cover">«Зал «Грация»»</div>
+        <p>Композиция: фото зала «Грация» с сайта — бильярдный стол с зелёным сукном и лампами над ним, мягкая зона и ТВ на заднем плане, без людей. Тезис на плашке в нижней трети, под ним строка «хаммам · джакузи · бильярд · караоке». Золотой логотип в верхнем левом углу. Текст и логотип вместе — не больше 20% площади.</p>
+        <p>Цвета: плашка — тёмно-оливковый #343B18, тезис — золото #DAB66B, строка — кремовый #F8F3D7, тонкая линия под тезисом — тёмное золото #A9824B.</p>
       </div>
-      <div class="blk"><div class="blk-h">SEO-ключи</div>
-        <div class="chips"><span class="chip">сауна для компании Екатеринбург</span><span class="chip">сауна на 6 человек Екатеринбург</span><span class="chip">сауна до 10 человек</span><span class="chip">финская сауна Екатеринбург</span><span class="chip">сауна Заречный</span><span class="chip">сауна Верх-Исетский район</span><span class="chip">баня Екатеринбург</span><span class="chip">сауна круглосуточно</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><div><span class="num">Новость 2</span><h3>Сауна с бассейном в Екатеринбурге: какие бассейны и джакузи есть в залах «1000 и 1 Ночь»</h3></div><span class="purpose">Продающий</span></div>
+      <p class="goal">Цель: собрать в одной публикации всё, что связано с водой в комплексе, и вывести карточку в первую пятёрку по всему Екатеринбургу по главному запросу сферы «сауна с бассейном» и по «хамам с бассейном».</p>
+      <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Бассейн у нас крытый и с подогревом, а воду мы очищаем ультрафиолетом и хлорированием.</div>
+      <span class="lbl thesis-lbl">Тезисы</span>
+      <ul class="thesis">
+        <li>Тип бассейна: крытый, с подогревом.<span class="src">Яндекс Карты · особенности</span></li>
+        <li>Бассейн: джакузи, гидромассажная ванна, гидромассаж, плавательный бассейн, подсветка, подогрев, водопад, купель.<span class="src">Яндекс Карты · особенности</span></li>
+        <li>Способ очистки воды: УФ, хлорирование.<span class="src">Яндекс Карты · особенности</span></li>
+        <li>Турецкий зал: турецкий хамам, СПА-бассейн с гидро- и аэромассажем.<span class="src">Яндекс Карты · новость компании</span></li>
+        <li>Финский зал: финская парная, бассейн с подогревом.<span class="src">Яндекс Карты · новость компании</span></li>
+        <li>Турецкий и Финский залы: оба зала позволяют сочетать парную и водные процедуры без смены локации.<span class="src">Яндекс Карты · новость компании</span></li>
+        <li>Зал «Грация»: Хаммам и Финская парная, Джакузи.<span class="src">Яндекс Карты · новость компании</span></li>
+        <li>Работаем круглосуточно. ул. Готвальда, 12А, Заречный.<span class="src">Яндекс Карты</span></li>
+      </ul>
+      <div class="seo-box"><span class="lbl">SEO-блок</span>
+        <div class="meta-row"><b>H1 · </b>Сауна с бассейном в Екатеринбурге — бассейны и джакузи комплекса «1000 и 1 Ночь»</div>
+        <div class="meta-row"><b>Title · </b>Сауна с бассейном в Екатеринбурге: подогрев, водопад, гидромассаж | 1000 и 1 Ночь</div>
+        <div class="meta-row"><b>Description · </b>Сауна с бассейном в Заречном: крытый бассейн с подогревом, подсветка, водопад, гидромассаж, джакузи и купель, очистка воды УФ и хлорированием. Хамам и финская парная, круглосуточно, ул. Готвальда, 12А.</div>
+        <div class="chips">
+          <span class="chip-kw">сауна с бассейном</span><span class="chip-kw">сауна екатеринбург с бассейном</span>
+          <span class="chip-kw">снять сауну с бассейном в екатеринбурге</span><span class="chip-kw">сауна с теплым бассейном</span>
+          <span class="chip-kw">хамам с бассейном</span><span class="chip-kw">сауна с джакузи и бассейном</span>
+          <span class="chip-kw">сауна с джакузи екатеринбург</span><span class="chip-kw">сауны екб с бассейном</span>
+          <span class="chip-kw">сауна с бассейном заречный</span><span class="chip-kw">сауна с бассейном круглосуточно</span>
+          <span class="chip-kw">сауна 1001 ночь</span>
+        </div>
       </div>
-      <div class="blk"><div class="blk-h">Meta-описание</div><p class="meta">Зал «Оазис» в «1000 и 1 Ночь» — финская сауна для компании до 10 человек в Екатеринбурге, Заречный. Работает круглосуточно, ул. Готвальда, 12А.</p></div>
-      <div class="blk"><div class="blk-h">CTA</div><p class="cta">Бронируйте зал «Оазис» для своей компании.</p></div>
-      <div class="cover-box">
-        <div class="blk-h">ТЗ на обложку</div>
-        <dl>
-          <dt>Тезис</dt><dd>«Зал «Оазис»»</dd>
-          <dt>Фото</dt><dd>Интерьер зала «Оазис»: финская парная или зона отдыха</dd>
-          <dt>Цвета</dt><dd>Заголовок золотом #DAB66B, логотип в золоте, затемнение фото к низу кадра под текст</dd>
-          <dt>Подпись</dt><dd>«6 гостей · максимум 10»</dd>
-        </dl>
+      <p class="cta-line"><b>CTA:</b> Выбирайте зал с бассейном и бронируйте время — мы работаем круглосуточно.</p>
+      <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+        <div class="thesis-cover">«Бассейн с подогревом»</div>
+        <p>Композиция: бассейн комплекса с включённой подсветкой и водопадом, вид под углом, без людей. Тезис на плашке в верхней трети, внизу строка «подсветка · водопад · гидромассаж · джакузи». Золотой логотип в верхнем левом углу. Текст и логотип вместе — не больше 20% площади.</p>
+        <p>Цвета: плашка — тёмно-оливковый #343B18, тезис — кремовый #F8F3D7, строка — золото #DAB66B.</p>
       </div>
-    </article>
+    </div>
   </section>
 
   <section id="stories">
-    <div class="eyebrow">05 · Сторис</div>
-    <h2 class="title">Сторис этапа 3</h2>
-    <p class="lede">Публикация — карточка компании на Яндекс Картах и в 2ГИС. Один слайд — один зал, только тезисы и факты.</p>
+    <div class="sec-head">
+      <span class="sec-num">04 · Сторис</span>
+      <h2>Темы для сторис</h2>
+      <p>2 темы, формат презентации. Один слайд — тезис, сухие факты, CTA и заметка по дизайну слайда. Публикация — карточка компании на Яндекс Картах и 2ГИС, вместе с парной новостью.</p>
+    </div>
+    <div class="period"><h3>Этап 4</h3><span class="pmeta">2 сторис · актуальный</span></div>
     <div class="story-grid">
       <div class="story-card">
-        <span class="slide-tag">Сторис 1 · 1 слайд</span>
-        <h4>Аппартаменты — сауна на двоих</h4>
-        <ul>
-          <li>Финская парная</li>
-          <li>Вместимость — 2 человека</li>
-          <li>Смарт TV и bluetooth-аудиосистема</li>
-          <li>800–1000 ₽/час</li>
-          <li>Круглосуточно</li>
-        </ul>
-        <div class="chips"><span class="chip">сауна на двоих Екатеринбург</span><span class="chip">финская сауна</span></div>
-        <div class="design-note"><b>Дизайн слайда:</b> кремовый фон #F8F3D7, золотой месяц со звёздами #A9824B–#DAB66B в верхнем углу, заголовок капсом #343B18, тезисы в светлых плашках, фото Аппартаментов в арке внизу слайда.</div>
+        <div class="story-top"><div class="story-thesis">Зал «Грация»</div><span class="slide-no">Сторис 1</span></div>
+        <div class="facts-line"><span class="fact-pill">Хаммам и финская парная</span><span class="fact-pill">Джакузи</span><span class="fact-pill">Бильярд — стол 12 футов</span><span class="fact-pill">ТВ и профессиональное караоке</span><span class="fact-pill">3000 ₽/час</span><span class="fact-pill">Круглосуточно</span></div>
+        <div class="story-cta"><b>CTA на слайде:</b> Бронируйте зал «Грация»</div>
+        <div class="design-note"><b>Дизайн слайда:</b> как в опубликованных сторис компании — кремовый фон #F8F3D7, золотой месяц со звёздами #A9824B → #DAB66B в верхнем левом углу, заголовок капсом тёмно-оливковым #343B18, факты в светлых плашках текстом #1B1E0B, фото зала «Грация» с бильярдным столом в арке в нижней части слайда, CTA тёмно-оливковым #343B18 над аркой.</div>
       </div>
       <div class="story-card">
-        <span class="slide-tag">Сторис 2 · 1 слайд</span>
-        <h4>Зал «Оазис» — для небольшой компании</h4>
-        <ul>
-          <li>Финская парная, сухой жаркий пар</li>
-          <li>6 гостей, максимум 10</li>
-          <li>Сверх 6 гостей — 300 ₽/час за человека</li>
-          <li>Круглосуточно</li>
-        </ul>
-        <div class="chips"><span class="chip">сауна для компании</span><span class="chip">сауна Заречный</span></div>
-        <div class="design-note"><b>Дизайн слайда:</b> кремовый фон #F8F3D7, золотой месяц со звёздами в верхнем углу, заголовок капсом #343B18, цифры вместимости крупно золотом #A9824B, фото зала «Оазис» в арке внизу слайда.</div>
+        <div class="story-top"><div class="story-thesis">Бассейн с подогревом</div><span class="slide-no">Сторис 2</span></div>
+        <div class="facts-line"><span class="fact-pill">Крытый, с подогревом</span><span class="fact-pill">Подсветка · водопад</span><span class="fact-pill">Гидромассаж · джакузи</span><span class="fact-pill">Купель</span><span class="fact-pill">Очистка УФ и хлорированием</span></div>
+        <div class="story-cta"><b>CTA на слайде:</b> Выбирайте зал с бассейном</div>
+        <div class="design-note"><b>Дизайн слайда:</b> кремовый фон #F8F3D7, золотой месяц со звёздами в верхнем углу, заголовок капсом #343B18, факты двумя колонками в светлых плашках, фото бассейна с подсветкой в арке в нижней части слайда, CTA тёмным золотом #A9824B.</div>
       </div>
     </div>
   </section>
 
   <section id="map">
-    <div class="eyebrow">06 · Карта тем</div>
-    <h2 class="title">Карта тем по этапам</h2>
-    <div class="timeline">
-      <details class="stage">
-        <summary>Этап 1 <span class="when">4 новости · 4 сторис</span></summary>
-        <ol class="road">
-          <li><span class="fmt">Новость 1</span><span class="t">Финская сауна или хамам — что выбрать?</span><span class="d">Преимущества финской сауны, кому подходит хамам, парение и бассейн</span></li>
-          <li class="st"><span class="fmt">История 1</span><span class="t">Три вида отдыха в одном месте</span><span class="d">Финская сауна и турецкий хамам</span></li>
-          <li><span class="fmt">Новость 2</span><span class="t">Отдых в сауне для восстановления после рабочей недели</span><span class="d">Расслабление, отдых без гаджетов, пар и прохладный бассейн</span></li>
-          <li class="st"><span class="fmt">История 2</span><span class="t">Что входит в стоимость отдыха</span><span class="d">Бассейн, джакузи, караоке, бильярд, комнаты отдыха, парная</span></li>
-          <li><span class="fmt">Новость 3</span><span class="t">Место для праздника, встречи друзей и семейного отдыха</span><span class="d">Дни рождения, корпоративы, большие компании, приватность</span></li>
-          <li class="st"><span class="fmt">История 3</span><span class="t">Почему выбирают комплекс</span><span class="d">Круглосуточная работа, большие залы, чистая вода, оборудование</span></li>
-          <li><span class="fmt">Новость 4</span><span class="t">Что входит в отдых в комплексе «1000 и 1 Ночь»</span><span class="d">Бассейн, хамам, финская сауна, джакузи, комнаты отдыха, караоке, бильярд</span></li>
-          <li class="st"><span class="fmt">История 4</span><span class="t">Идея для выходных</span><span class="d">Парная → бассейн → чай → караоке → бильярд → отдых</span></li>
-        </ol>
-      </details>
-      <details class="stage">
-        <summary>Этап 2 <span class="when">2 новости · 2 сторис</span></summary>
-        <ol class="road">
-          <li><span class="fmt">Новость 1</span><span class="t">Турецкий зал и Финский зал: два формата отдыха</span><span class="d">Интерьер, парные, бассейны и зоны отдыха каждого зала</span></li>
-          <li class="st"><span class="fmt">История 1</span><span class="t">«1000 и 1 Ночь» работает круглосуточно</span><span class="d">Дневной, вечерний и ночной отдых, 24/7</span></li>
-          <li><span class="fmt">Новость 2</span><span class="t">Отдых можно дополнить: веники, аромамасла и банные процедуры</span><span class="d">Веники, масла, скрабы, массаж, обливное ведро</span></li>
-          <li class="st"><span class="fmt">История 2</span><span class="t">Всё необходимое для банного отдыха</span><span class="d">Веники, простыни, тапочки, посуда, заказ еды, парковка</span></li>
-        </ol>
-      </details>
-      <details class="stage" open>
-        <summary>Этап 3 <span class="when">2 новости · 2 сторис</span> <span class="badge">актуальный</span></summary>
-        <ol class="road">
-          <li><span class="fmt">Новость 1</span><span class="t">Аппартаменты: финская сауна на двоих в Екатеринбурге</span><span class="d">Финская парная, 2 человека, Смарт TV, bluetooth, 800–1000 ₽/час</span></li>
-          <li class="st"><span class="fmt">История 1</span><span class="t">Аппартаменты — сауна на двоих</span><span class="d">Парная, вместимость, оснащение, стоимость</span></li>
-          <li><span class="fmt">Новость 2</span><span class="t">Зал «Оазис»: финская сауна для небольшой компании</span><span class="d">Финская парная, 6 гостей, максимум 10, доплата 300 ₽/час</span></li>
-          <li class="st"><span class="fmt">История 2</span><span class="t">Зал «Оазис» — для небольшой компании</span><span class="d">Парная, вместимость, доплата, круглосуточно</span></li>
-        </ol>
-      </details>
-    </div>
+    <div class="sec-head"><span class="sec-num">05 · Карта тем</span><h2>Дорожная карта этапов</h2></div>
+    <details class="stage">
+      <summary>Этап 1 — форматы отдыха и всё, что входит в отдых <span class="badge done">готово</span></summary>
+      <div class="stage-body">
+        <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Финская сауна или хамам — что выбрать?</b>преимущества финской сауны, кому подходит хамам, парение и бассейн</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Три вида отдыха в одном месте</b>финская сауна и турецкий хамам</span></div>
+        <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Отдых в сауне после рабочей недели</b>расслабление, отдых без гаджетов, пар и бассейн</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Что входит в стоимость отдыха</b>бассейн, джакузи, караоке, бильярд, комнаты отдыха, парная</span></div>
+        <div class="stage-item"><span class="fmt">Новость 3</span><span class="txt"><b>Место для праздника, встречи друзей и семейного отдыха</b>дни рождения, корпоративы, большие компании</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 3</span><span class="txt"><b>Почему выбирают комплекс</b>круглосуточно, большие залы, чистая вода</span></div>
+        <div class="stage-item"><span class="fmt">Новость 4</span><span class="txt"><b>Что входит в отдых в комплексе «1000 и 1 Ночь»</b>бассейн, хамам, сауна, джакузи, комнаты отдыха, караоке, бильярд</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 4</span><span class="txt"><b>Идея для выходных</b>парная → бассейн → чай → караоке → бильярд</span></div>
+      </div>
+    </details>
+    <details class="stage">
+      <summary>Этап 2 — два больших зала и дополнения к отдыху <span class="badge done">готово</span></summary>
+      <div class="stage-body">
+        <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Турецкий зал и Финский зал: два формата отдыха</b>интерьер, парные, бассейны и зоны отдыха каждого зала</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>«1000 и 1 Ночь» работает круглосуточно</b>дневной, вечерний и ночной отдых</span></div>
+        <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Отдых можно дополнить: веники, аромамасла и банные процедуры</b>веники, масла, скрабы, массаж, обливное ведро</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Всё необходимое для банного отдыха</b>веники, простыни, тапочки, посуда, заказ еды</span></div>
+      </div>
+    </details>
+    <details class="stage">
+      <summary>Этап 3 — камерные залы <span class="badge done">готово</span></summary>
+      <div class="stage-body">
+        <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Аппартаменты: финская сауна на двоих в Екатеринбурге</b>финская парная, 2 человека, Смарт TV, bluetooth, 800–1000 ₽/час</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Аппартаменты — сауна на двоих</b>парная, вместимость, оснащение, стоимость</span></div>
+        <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Зал «Оазис»: финская сауна для небольшой компании</b>финская парная, 6 гостей, максимум 10, доплата 300 ₽/час</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Зал «Оазис» — для небольшой компании</b>вместимость, доплата, круглосуточно</span></div>
+      </div>
+    </details>
+    <details class="stage" open>
+      <summary>Этап 4 — зал «Грация», бассейны и джакузи <span class="badge actual">Актуальный</span></summary>
+      <div class="stage-body">
+        <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Зал «Грация»: хаммам, финская парная, джакузи, бильярд и караоке</b>стол 12 футов, ТВ и профессиональное караоке, 3000 ₽/час · CTA: бронируйте зал «Грация»</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Зал «Грация»</b>парные, джакузи, бильярд, караоке, цена · CTA: бронируйте зал «Грация»</span></div>
+        <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Сауна с бассейном: какие бассейны и джакузи есть в залах</b>крытый бассейн с подогревом, подсветка, водопад, гидромассаж, купель, очистка воды · CTA: выбирайте зал с бассейном</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Бассейн с подогревом</b>оснащение бассейнов и очистка воды · CTA: выбирайте зал с бассейном</span></div>
+      </div>
+    </details>
   </section>
+</div></main>
 
-</main>
 </body>
 </html>
