@@ -78,15 +78,18 @@
   .bb-note .t{font-family:var(--font-display); font-weight:700; font-size:14.5px; margin-bottom:6px;}
   .bb-note .d{font-size:13.5px; color:var(--ink-soft);}
 
-  /* ЛОГИКА ЦИКЛА */
-  .cycle{display:flex; flex-wrap:wrap; gap:12px; align-items:stretch;}
-  .cycle-step{flex:1 1 200px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; position:relative;}
-  .cycle-step .n{font-family:var(--font-mono); font-size:11px; color:var(--roe); margin-bottom:6px;}
-  .cycle-step .t{font-family:var(--font-display); font-weight:700; font-size:14.5px; margin-bottom:6px;}
-  .cycle-step .d{font-size:12.5px; color:var(--ink-soft);}
-  .cycle-step.done{opacity:.6;}
-  .cycle-arrow{align-self:center; color:var(--line); font-size:20px; display:flex; align-items:center;}
-  @media(max-width:760px){.cycle{flex-direction:column;} .cycle-arrow{display:none;}}
+  /* ЛОГИКА ЦИКЛА — вертикальный таймлайн, устойчив к любой ширине и теме */
+  .cycle{display:flex; flex-direction:column;}
+  .cycle-step{display:flex; gap:16px; position:relative; padding-bottom:26px;}
+  .cycle-step:last-child{padding-bottom:0;}
+  .cycle-step::before{content:""; position:absolute; left:19px; top:40px; bottom:0; width:1px; background:var(--line);}
+  .cycle-step:last-child::before{display:none;}
+  .cycle-step .n{flex:none; width:40px; height:40px; border-radius:50%; background:var(--card); border:2px solid var(--roe); color:var(--roe); font-family:var(--font-mono); font-size:13px; font-weight:600; display:flex; align-items:center; justify-content:center; z-index:1;}
+  .cycle-step.done .n{border-color:var(--line); color:var(--ink-soft); background:var(--bg);}
+  .cycle-step .body{flex:1; padding-top:7px;}
+  .cycle-step .t{font-family:var(--font-display); font-weight:700; font-size:15px; margin-bottom:4px;}
+  .cycle-step .d{font-size:13px; color:var(--ink-soft); max-width:580px;}
+  .cycle-step.done .t{color:var(--ink-soft);}
 
   /* CARDS — NEWS */
   .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:26px 26px 24px; margin-bottom:22px;}
@@ -227,19 +230,16 @@
   <div class="wrap">
     <div class="eyebrow"><span class="num">03</span> Логика цикла</div>
     <h2 class="sec-title">Связная последовательность тем</h2>
-    <p class="sec-sub">Этап 1 закрыл реактивную защиту бизнеса — когда спор уже случился. Этап 2 логично продолжает цикл: от защиты в споре — к предотвращению риска на входе.</p>
+    <p class="sec-sub">Этапы 1–2 закрыли реактивную защиту бизнеса и аудит «на входе». Этап 3 — расширение продуктовой линейки по категориям, которые отдельно утвердила компания: углубление налоговой темы и первый выход в медицинскую практику.</p>
     <div class="cycle">
-      <div class="cycle-step done"><div class="n">01</div><div class="t">Судебное сопровождение</div><div class="d">Базовая компетенция — полный цикл судебной работы</div></div>
-      <div class="cycle-arrow">→</div>
-      <div class="cycle-step done"><div class="n">02</div><div class="t">Налоговые споры</div><div class="d">Частная, но частая боль — претензии ФНС</div></div>
-      <div class="cycle-arrow">→</div>
-      <div class="cycle-step done"><div class="n">03</div><div class="t">Арбитражные споры</div><div class="d">Коммерческие конфликты между компаниями</div></div>
-      <div class="cycle-arrow">→</div>
-      <div class="cycle-step done"><div class="n">04</div><div class="t">Взыскание задолженности</div><div class="d">Самый предметный кейс — от претензии до денег</div></div>
-      <div class="cycle-arrow">→</div>
-      <div class="cycle-step"><div class="n">05</div><div class="t">Кадровый аудит</div><div class="d">Предотвращение трудовых споров и штрафов ГИТ — проверка «на входе»</div></div>
-      <div class="cycle-arrow">→</div>
-      <div class="cycle-step"><div class="n">06</div><div class="t">Тендерное сопровождение</div><div class="d">Защита бизнеса при участии в закупках по 44-ФЗ и 223-ФЗ</div></div>
+      <div class="cycle-step done"><div class="n">01</div><div class="body"><div class="t">Судебное сопровождение</div><div class="d">Базовая компетенция — полный цикл судебной работы</div></div></div>
+      <div class="cycle-step done"><div class="n">02</div><div class="body"><div class="t">Налоговые споры</div><div class="d">Частная, но частая боль — претензии ФНС</div></div></div>
+      <div class="cycle-step done"><div class="n">03</div><div class="body"><div class="t">Арбитражные споры</div><div class="d">Коммерческие конфликты между компаниями</div></div></div>
+      <div class="cycle-step done"><div class="n">04</div><div class="body"><div class="t">Взыскание задолженности</div><div class="d">Самый предметный кейс — от претензии до денег</div></div></div>
+      <div class="cycle-step done"><div class="n">05</div><div class="body"><div class="t">Кадровый аудит</div><div class="d">Предотвращение трудовых споров и штрафов ГИТ — проверка «на входе»</div></div></div>
+      <div class="cycle-step done"><div class="n">06</div><div class="body"><div class="t">Тендерное сопровождение</div><div class="d">Защита бизнеса при участии в закупках по 44-ФЗ и 223-ФЗ</div></div></div>
+      <div class="cycle-step"><div class="n">07</div><div class="body"><div class="t">Дробление бизнеса</div><div class="d">Углубление налоговой темы — защита группы компаний от объединения в один бизнес</div></div></div>
+      <div class="cycle-step"><div class="n">08</div><div class="body"><div class="t">Защита клиники</div><div class="d">Первая медицинская практика — защита бизнеса клиники от претензий пациентов</div></div></div>
     </div>
   </div>
 </section>
@@ -247,69 +247,70 @@
 <section id="news">
   <div class="wrap">
     <div class="eyebrow"><span class="num">04</span> Новости</div>
-    <h2 class="sec-title">Темы для новостей (2 + обложка) — этап 2</h2>
-    <p class="sec-sub">Тексты — с максимальной SEO-оптимизацией: ключи вшиты в заголовок, подзаголовки и первый абзац, без «воды» и без формулировок вроде «мы оказываем качественные услуги».</p>
+    <h2 class="sec-title">Темы для новостей (2 + обложка) — этап 3</h2>
+    <p class="sec-sub">Темы согласованы компанией по категориям «налоги» и «медицина» из продуктовой матрицы. Тексты — с максимальной SEO-оптимизацией: ключи вшиты в заголовок, подзаголовки и первый абзац, без «воды».</p>
 
     <div class="card">
-      <div class="card-head"><span class="card-num">Новость 05</span><span class="tag">Экспертная / превентивная</span></div>
-      <h3>Кадровый аудит бизнеса: как избежать штрафов ГИТ и прокуратуры</h3>
+      <div class="card-head"><span class="card-num">Новость 07</span><span class="tag alt">Категория: налоги</span></div>
+      <h3>Защита бизнеса при обвинении в дроблении: как доказать самостоятельность компаний</h3>
       <ul class="thesis">
-        <li>Когда нужен аудит: назначена проверка ГИТ, усиливается контроль надзорных органов, возникают конфликты с сотрудниками, меняется трудовое законодательство</li>
-        <li>Выездной формат — полная проверка кадровой документации в офисе (трудовые договоры, личные карточки, табели учёта рабочего времени), возможна проверка до 3000 сотрудников</li>
-        <li>Дистанционный формат — проверка документов удалённо, от 10 до 100 личных дел</li>
-        <li>Аудит охраны труда — проверка СОУТ, обучения по ГО и ЧС, медосмотров, выдачи СИЗ, электробезопасности</li>
-        <li>Финансовая гарантия: если надзорный орган найдёт нарушение, не отражённое в отчёте аудита, компания компенсирует штраф</li>
+        <li>Признаки, по которым ФНС объединяет несколько компаний в один бизнес: единая управляемость, общие сотрудники, адреса, клиенты, счета, IP-адреса, бухгалтерия</li>
+        <li>Анализ структуры группы компаний, доказывание деловой цели и самостоятельности каждого участника</li>
+        <li>Актуально для групп компаний, сетей, франчайзинговых моделей, семейного бизнеса, компаний на УСН/патенте/ОСНО с несколькими ИП или ООО</li>
+        <li>Последствия обвинения: объединение выручки нескольких компаний, доначисление НДС и налога на прибыль, пени, штрафы</li>
+        <li>Защита не только компании, но и руководителей/собственников от личной ответственности</li>
       </ul>
-      <div class="note-box"><b>Факт с сайта:</b> стоимость проведения кадрового аудита — от 25 000 ₽. <b>Кейс:</b> защита интересов клиента при проверке трудовой инспекцией. <b>Акцент:</b> показывать три формата и результат (отчёт + гарантия), не использовать формулировку «сведём риски к 0%» — проверить юридически перед публикацией.</div>
+      <div class="note-box"><b>Факт из продуктовой матрицы компании:</b> услуга — от 150 000 ₽. <b>Акцент:</b> показывать работу с доказательствами самостоятельности (ресурсы, персонал, клиенты, управленческие решения), не пересказывать норму закона о дроблении.</div>
       <div class="seo-block">
         <div class="seo-label">SEO — основные</div>
         <div class="chips">
-          <span class="chip">кадровый аудит</span><span class="chip">кадровый аудит в Саратове</span><span class="chip">проведение кадрового аудита</span><span class="chip">аудит кадрового делопроизводства</span><span class="chip">трудовые юристы</span><span class="chip">юрист по трудовым спорам</span>
+          <span class="chip">дробление бизнеса</span><span class="chip">защита от дробления бизнеса</span><span class="chip">искусственное дробление бизнеса</span><span class="chip">юрист по делам о дроблении бизнеса</span><span class="chip">налоговые риски дробления</span>
         </div>
       </div>
       <div class="seo-block">
         <div class="seo-label">SEO — дополнительные</div>
         <div class="chips">
-          <span class="chip add">аудит охраны труда</span><span class="chip add">проверка ГИТ</span><span class="chip add">защита при проверке трудовой инспекции</span><span class="chip add">кадровое делопроизводство</span><span class="chip add">штрафы ГИТ и прокуратуры</span>
+          <span class="chip add">ФНС объединение выручки нескольких компаний</span><span class="chip add">доказать самостоятельность компаний</span><span class="chip add">налоговая реструктуризация бизнеса</span><span class="chip add">деловая цель группы компаний</span><span class="chip add">судебная практика дробление бизнеса</span>
         </div>
       </div>
-      <div class="cta-line"><b>CTA</b> — получить бесплатную консультацию и подобрать формат аудита</div>
+      <div class="cta-line"><b>CTA</b> — получить анализ структуры группы компаний на риски дробления</div>
       <div class="cover-block">
         <div class="cb-label">ТЗ на обложку</div>
-        <div class="cb-title">Кадровый аудит бизнеса</div>
-        <div class="cb-sub">Как избежать штрафов ГИТ и прокуратуры — от 25 000 ₽</div>
-        <div class="cb-visual">Папка с кадровыми документами / рабочий стол HR-специалиста + фирменный бронзовый акцент из брендбука.</div>
+        <div class="cb-title">Дробление бизнеса: как защититься</div>
+        <div class="cb-sub">Доказываем самостоятельность компаний группы перед ФНС</div>
+        <div class="cb-visual">Схема нескольких юрлиц / деловой портрет юриста + фирменный бронзовый акцент из брендбука.</div>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-head"><span class="card-num">Новость 06</span><span class="tag">Экспертная / продающая</span></div>
-      <h3>Тендерное сопровождение по 44-ФЗ и 223-ФЗ: от анализа закупки до победы в тендере</h3>
+      <div class="card-head"><span class="card-num">Новость 08</span><span class="tag alt">Категория: медицина</span></div>
+      <h3>Защита клиники от претензий пациентов: как снизить финансовые и репутационные риски</h3>
       <ul class="thesis">
-        <li>Подбор тендера и анализ заказчика: проверка на конфликтность, средний % падения цены по прошлым тендерам, % допуска заявок, число конкурентов</li>
-        <li>Подготовка документации специалистами с опытом более 13 лет — 98% клиентов компании получают допуск к тендеру</li>
-        <li>Полное сопровождение: выпуск электронной подписи, аккредитация на ЭТП, банковская гарантия, подписание контракта</li>
-        <li>Защита при спорах: обжалование решений ФАС, снятие обвинений в картельном сговоре, исключение из РНП, представительство в арбитражном суде</li>
+        <li>Анализ медицинских документов и обстоятельств конфликта с пациентом</li>
+        <li>Подготовка юридически безопасного ответа на претензию — без лишних признаний вины, но в рамках закона</li>
+        <li>Переговоры с пациентом, снижение риска завышенной компенсации и судебного иска</li>
+        <li>Защита интересов клиники при проверках Росздравнадзора, Роспотребнадзора, прокуратуры</li>
+        <li>Стратегия снижения репутационных рисков — работа с жалобами и негативными отзывами</li>
       </ul>
-      <div class="note-box"><b>Факты с сайта:</b> вероятность выигрыша тендера — до 80%; сопровождение оказано более 1000 компаний; при отклонении заявки по вине компании — возврат денег и бесплатная подача новой. <b>Специалисты:</b> тендерный специалист (15+ лет) и руководитель направления госзакупок (15+ лет).</div>
+      <div class="note-box"><b>Факт из продуктовой матрицы компании:</b> услуга — от 30 000 ₽, отдельно доступна подготовка ответа на претензию — от 20 000 ₽. <b>Целевая аудитория:</b> частные клиники, стоматологии, косметологии, диагностические центры, медицинские сети. <b>Акцент:</b> позиция «защищаем бизнес клиники», а не пациента — согласуется с B2B-позиционированием компании.</div>
       <div class="seo-block">
         <div class="seo-label">SEO — основные</div>
         <div class="chips">
-          <span class="chip">тендерное сопровождение</span><span class="chip">юрист по тендерам и госзакупкам</span><span class="chip">сопровождение по 44-ФЗ</span><span class="chip">сопровождение по 223-ФЗ</span><span class="chip">юридическая помощь участникам тендеров</span><span class="chip">сопровождение торгов</span>
+          <span class="chip">защита клиники от претензий пациента</span><span class="chip">юрист для медицинской клиники</span><span class="chip">защита медицинской организации</span><span class="chip">ответ на претензию пациента</span><span class="chip">медицинский юрист для бизнеса</span>
         </div>
       </div>
       <div class="seo-block">
         <div class="seo-label">SEO — дополнительные</div>
         <div class="chips">
-          <span class="chip add">подготовка заявки на участие в тендере</span><span class="chip add">банковская гарантия для тендера</span><span class="chip add">обжалование решения ФАС</span><span class="chip add">исключение из РНП</span><span class="chip add">электронная подпись для торгов</span>
+          <span class="chip add">сопровождение проверок Росздравнадзора</span><span class="chip add">защита деловой репутации клиники</span><span class="chip add">юрист для стоматологии и косметологии</span><span class="chip add">защита от жалоб пациентов</span><span class="chip add">медицинский комплаенс</span>
         </div>
       </div>
-      <div class="cta-line"><b>CTA</b> — получить анализ тендера и оценку шансов на выигрыш</div>
+      <div class="cta-line"><b>CTA</b> — получить консультацию по защите клиники от претензии пациента</div>
       <div class="cover-block">
         <div class="cb-label">ТЗ на обложку</div>
-        <div class="cb-title">Тендерное сопровождение под ключ</div>
-        <div class="cb-sub">44-ФЗ, 223-ФЗ — вероятность выигрыша тендера до 80%</div>
-        <div class="cb-visual">Документы заявки на тендер / рабочий стол с ноутбуком и печатью + бронзовый акцент из брендбука.</div>
+        <div class="cb-title">Защита клиники от претензий пациентов</div>
+        <div class="cb-sub">Снижаем финансовые и репутационные риски медицинского бизнеса</div>
+        <div class="cb-visual">Интерьер клиники / деловой портрет юриста с документами + бронзовый акцент из брендбука.</div>
       </div>
     </div>
   </div>
@@ -318,34 +319,34 @@
 <section id="stories">
   <div class="wrap">
     <div class="eyebrow"><span class="num">05</span> Сторис</div>
-    <h2 class="sec-title">Темы для сторис (2, формат — 1 слайд) — этап 2</h2>
+    <h2 class="sec-title">Темы для сторис (2, формат — 1 слайд) — этап 3</h2>
     <p class="sec-sub">Каждая сторис — один слайд: заголовок, тезисы, факт. Без обложек. Только сухие факты, без «N причин» и превосходных степеней.</p>
     <div class="stories-grid">
 
       <div class="story-card">
-        <span class="card-num">Сторис 05</span>
-        <h4>Кадровый аудит бизнеса</h4>
-        <div class="sub">Проверка кадрового делопроизводства до того, как это сделает ГИТ</div>
+        <span class="card-num">Сторис 07</span>
+        <h4>Дробление бизнеса</h4>
+        <div class="sub">Как доказать самостоятельность компаний группы</div>
         <ul class="thesis">
-          <li>Три формата: выездной, дистанционный, аудит охраны труда</li>
-          <li>Проверка трудовых договоров, личных карточек, табелей учёта рабочего времени</li>
-          <li>Финансовая гарантия при выявленных нарушениях на проверке</li>
+          <li>Анализ структуры группы компаний и признаков, на которые смотрит ФНС</li>
+          <li>Доказывание деловой цели и самостоятельности каждой компании</li>
+          <li>Защита компании и лично руководителей/собственников</li>
         </ul>
-        <div class="story-fact">Аудит — <b>от 25 000 ₽</b>, выездная проверка — до 3000 сотрудников</div>
-        <div class="design-note"><div class="dn-label">Дизайн слайда</div>Фон <code>#1B2036</code>, типографика белая, акцент — бронзовый <code>#BD9257</code> на сумме «от 25 000 ₽». Фотография документов/папок, минимум декора, без обложки.</div>
+        <div class="story-fact">Для групп компаний, сетей, франшиз и бизнеса на нескольких ИП/ООО — <b>от 150 000 ₽</b></div>
+        <div class="design-note"><div class="dn-label">Дизайн слайда</div>Фон <code>#1B2036</code>, типографика белая, акцент — бронзовый <code>#BD9257</code> на сумме «от 150 000 ₽». Схема структуры / документы, без обложки.</div>
       </div>
 
       <div class="story-card">
-        <span class="card-num">Сторис 06</span>
-        <h4>Сопровождение тендеров под ключ</h4>
-        <div class="sub">44-ФЗ, 223-ФЗ — от анализа заказчика до подписания контракта</div>
+        <span class="card-num">Сторис 08</span>
+        <h4>Защита клиники от претензий пациентов</h4>
+        <div class="sub">Для частных клиник, стоматологий, косметологий и медицинских сетей</div>
         <ul class="thesis">
-          <li>Подбор тендера и анализ заказчика на конфликтность</li>
-          <li>Подготовка заявки специалистами с опытом 13+ лет</li>
-          <li>ЭЦП, банковская гарантия, участие в торгах, подписание контракта</li>
+          <li>Анализ документов и подготовка юридически безопасного ответа на претензию</li>
+          <li>Переговоры с пациентом и снижение риска суда</li>
+          <li>Сопровождение проверок Росздравнадзора и Роспотребнадзора</li>
         </ul>
-        <div class="story-fact">Вероятность выигрыша — <b>до 80%</b>, допуск к тендеру получают <b>98%</b> клиентов</div>
-        <div class="design-note"><div class="dn-label">Дизайн слайда</div>Документы / рабочий стол с ноутбуком, крупные проценты как визуальный акцент на <code>#1B2036</code>, подписи бронзовым <code>#BD9257</code>.</div>
+        <div class="story-fact">Защита клиники — <b>от 30 000 ₽</b>, ответ на претензию — <b>от 20 000 ₽</b></div>
+        <div class="design-note"><div class="dn-label">Дизайн слайда</div>Интерьер клиники / документы на столе, крупная сумма как визуальный акцент на <code>#1B2036</code>, подписи бронзовым <code>#BD9257</code>.</div>
       </div>
 
     </div>
@@ -357,7 +358,18 @@
     <div class="eyebrow"><span class="num">06</span> Карта тем</div>
     <h2 class="sec-title">История этапов</h2>
     <details class="stage" open>
-      <summary><span class="badge-current">Актуальный</span> Этап 2 — 2 новости + 2 сторис</summary>
+      <summary><span class="badge-current">Актуальный</span> Этап 3 — 2 новости + 2 сторис</summary>
+      <div class="stage-body">
+        <div class="stage-list">
+          <div>Новость: Защита бизнеса при обвинении в дроблении</div>
+          <div>Новость: Защита клиники от претензий пациентов</div>
+          <div>Сторис: Дробление бизнеса</div>
+          <div>Сторис: Защита клиники от претензий пациентов</div>
+        </div>
+      </div>
+    </details>
+    <details class="stage">
+      <summary><span class="badge-done">Завершён</span> Этап 2 — 2 новости + 2 сторис</summary>
       <div class="stage-body">
         <div class="stage-list">
           <div>Новость: Кадровый аудит бизнеса</div>
