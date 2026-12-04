@@ -1,431 +1,521 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ЦентроВет — ТЗ</title>
-<style>
-  :root{
-    --ocean:#0E3B47; --teal:#1B6B78; --ice:#F5F8F8; --roe:#C4572B;
-    --ink:#132329; --ink-soft:#4C6068; --line:#D8E2E1; --line-soft:#E7EEED;
-    --card:#FFFFFF; --card-alt:#EEF4F3; --bg:#F5F8F8;
-    --ok:#2F7D5A; --warn:#B4762B;
-    --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
-    --body:'Public Sans',-apple-system,'Segoe UI',sans-serif;
-    --display:'Bricolage Grotesque',var(--body);
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --ocean:#BFE3E9; --teal:#7FC3CC; --ice:#0B1B20; --roe:#E38257;
-      --ink:#EAF3F2; --ink-soft:#A9BEC1; --line:#22383E; --line-soft:#1B2E33;
-      --card:#102227; --card-alt:#0D1D22; --bg:#0B1B20;
-      --ok:#5FBF8F; --warn:#E0A857;
-    }
-  }
-  :root[data-theme="dark"]{
-    --ocean:#BFE3E9; --teal:#7FC3CC; --ice:#0B1B20; --roe:#E38257;
-    --ink:#EAF3F2; --ink-soft:#A9BEC1; --line:#22383E; --line-soft:#1B2E33;
-    --card:#102227; --card-alt:#0D1D22; --bg:#0B1B20;
-    --ok:#5FBF8F; --warn:#E0A857;
-  }
-  *{box-sizing:border-box;}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;}
-  h1,h2,h3,h4{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;color:var(--ink);}
-  p{margin:0;}
-  a{color:var(--teal);}
-  ::selection{background:var(--roe);color:#fff;}
-
-  .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
-    gap:16px;padding:14px 28px;background:color-mix(in srgb, var(--ice) 92%, transparent);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
-  .brand{display:flex;align-items:baseline;gap:8px;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.01em;white-space:nowrap;}
-  .brand span{font-family:var(--mono);font-weight:500;font-size:11px;color:var(--ink-soft);letter-spacing:.06em;}
-  .nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;}
-  .nav-links a{font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-soft);
-    text-decoration:none;padding:7px 11px;border-radius:7px;transition:background .15s,color .15s;}
-  .nav-links a:hover,.nav-links a:focus-visible{background:var(--card-alt);color:var(--ink);outline:none;}
-
-  main{max-width:1040px;margin:0 auto;padding:0 28px;}
-  section{padding:64px 0;border-bottom:1px solid var(--line-soft);}
-  section:last-of-type{border-bottom:none;}
-  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--roe);margin-bottom:10px;display:block;}
-  .lede{color:var(--ink-soft);font-size:16px;max-width:64ch;margin-top:14px;}
-
-  .hero{padding:56px 0 48px;border-bottom:1px solid var(--line-soft);}
-  .hero h1{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.01em;max-width:18ch;}
-  .hero .tag{font-family:var(--mono);font-size:13px;color:var(--teal);margin-top:16px;}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
-  .pill{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--ink-soft);
-    border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:var(--card);}
-  .pill b{color:var(--ink);font-weight:600;}
-
-  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;
-    background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:32px;}
-  .fact{background:var(--card);padding:20px;}
-  .fact .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);}
-  .fact .v{margin-top:8px;font-size:15px;font-weight:600;line-height:1.4;}
-  .fact .v.small{font-size:13px;font-weight:400;color:var(--ink-soft);}
-
-  .brand-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:28px;}
-  .swatch{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);}
-  .swatch .chip{height:64px;position:relative;}
-  .swatch .info{padding:12px 14px;}
-  .swatch .role{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);}
-  .swatch .name{font-weight:700;margin-top:3px;font-size:14px;}
-  .swatch .status{font-family:var(--mono);font-size:10.5px;margin-top:6px;color:var(--warn);}
-  .bb-block{margin-top:30px;}
-  .bb-block h4{font-size:14px;margin-bottom:10px;}
-  .bb-block ul{margin:0;padding-left:0;list-style:none;display:grid;gap:9px;}
-  .bb-block li{font-size:14.5px;padding-left:18px;position:relative;color:var(--ink);}
-  .bb-block li::before{content:'';position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:1px;background:var(--roe);}
-
-  .cycle{display:flex;flex-wrap:wrap;gap:0;margin-top:20px;counter-reset:step;}
-  .step{flex:1 1 200px;position:relative;padding:20px 22px 20px 0;}
-  .step:not(:last-child)::after{content:'→';position:absolute;right:-2px;top:20px;color:var(--line);font-size:18px;}
-  .step .num{font-family:var(--mono);font-size:11px;color:var(--roe);}
-  .step h4{margin-top:8px;font-size:15px;}
-  .step p{margin-top:6px;font-size:13px;color:var(--ink-soft);}
-  .step.new .num{color:var(--ok);}
-  .new-badge{display:inline-block;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;
-    color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle;}
-
-  details.history{margin-top:24px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;}
-  details.history summary{cursor:pointer;padding:14px 18px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);
-    letter-spacing:.03em;text-transform:uppercase;list-style:none;display:flex;align-items:center;gap:8px;}
-  details.history summary::-webkit-details-marker{display:none;}
-  details.history summary::before{content:'▸';font-size:10px;transition:transform .15s;}
-  details.history[open] summary::before{transform:rotate(90deg);}
-  details.history .history-body{padding:4px 18px 18px;border-top:1px solid var(--line-soft);}
-
-  .news-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:32px;}
-  .news-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;}
-  .news-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px 18px;
-    border-bottom:1px solid var(--line-soft);}
-  .news-head .idx{font-family:var(--mono);font-size:11px;color:var(--ink-soft);}
-  .news-head h3{font-size:19px;margin-top:6px;max-width:46ch;}
-  .angle-tag{flex:none;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;
-    color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:5px 10px;white-space:nowrap;}
-  .news-body{padding:20px 24px 24px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;}
-  @media (max-width:680px){.news-body{grid-template-columns:1fr;}}
-  .news-body h5{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:8px;}
-  .thesis{margin:0;padding-left:0;list-style:none;display:grid;gap:7px;}
-  .thesis li{font-size:14px;padding-left:16px;position:relative;}
-  .thesis li::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--roe);}
-  .seo-box{background:var(--card-alt);border-radius:10px;padding:14px 16px;}
-  .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
-  .kw span{font-family:var(--mono);font-size:11px;background:var(--card);border:1px solid var(--line);
-    padding:3px 9px;border-radius:6px;color:var(--ink);}
-  .meta-line{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-top:10px;line-height:1.5;}
-  .cta-line{margin-top:12px;font-size:13px;}
-  .cta-line b{font-family:var(--mono);color:var(--roe);font-weight:600;}
-  .cover-box{margin-top:24px;padding:16px 18px;border:1px dashed var(--teal);border-radius:10px;background:color-mix(in srgb, var(--teal) 6%, transparent);}
-  .cover-box h5{color:var(--teal);}
-  .cover-box .headline{font-family:var(--display);font-weight:700;font-size:16px;margin-top:4px;}
-  .cover-box p{font-size:13.5px;color:var(--ink-soft);margin-top:6px;}
-
-  .story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:32px;}
-  .story-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;}
-  .story-card-title{padding:16px 20px 0;font-family:var(--mono);font-size:11px;color:var(--ink-soft);}
-  .story-body{padding:14px 20px 22px;}
-  .story-body h4{font-size:15.5px;}
-  .story-body ul{margin:12px 0 0;padding-left:0;list-style:none;display:grid;gap:8px;}
-  .story-body li{font-size:13px;padding-left:15px;position:relative;color:var(--ink);}
-  .story-body li::before{content:'';position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--roe);}
-  .story-design{margin-top:14px;padding:12px 14px;background:var(--card-alt);border-radius:8px;font-size:12.5px;color:var(--ink-soft);}
-  .story-design b{color:var(--ink);font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;}
-
-  table{width:100%;border-collapse:collapse;margin-top:0;font-size:13.5px;}
-  th{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);
-    text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);}
-  td{padding:11px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
-  tr:last-child td{border-bottom:none;}
-  .fmt{font-family:var(--mono);font-size:11px;color:var(--teal);}
-  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:28px;}
-  .tbl-wrap table{margin-top:0;}
-  .tbl-wrap th:first-child,.tbl-wrap td:first-child{padding-left:16px;}
-  .tbl-plain{overflow-x:auto;}
-  .current-badge{display:inline-block;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;
-    color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:3px 10px;margin-left:10px;vertical-align:middle;}
-
-  footer{padding:36px 28px 60px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--ink-soft);}
-  footer .src-links a{color:var(--ink-soft);margin:0 4px;}
-  footer .src-links{margin-top:8px;}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Проект «ЦентроВет»</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* HDR Group project site: navy deck, gold hairlines, one sticky bar with view tabs + section chips; two views (Аналитика / Контент-план), single company */
+:root{
+  color-scheme:dark;
+  --bg:#0F1B2D; --panel:#16263E; --panel-2:#1B2E4A; --sunk:#0C1626;
+  --ink:#EEF1F5; --ink-2:#B8C2CF; --ink-3:#8794A6;
+  --line:rgba(152,161,172,.20); --gold-line:rgba(227,192,138,.30);
+  --gold:#E3C08A; --gold-2:#D9B870; --bronze:#B89A5A; --gold-soft:rgba(227,192,138,.10);
+  --crit:#F08A7E; --crit-soft:rgba(240,138,126,.13); --warn:#E8B65F; --warn-soft:rgba(232,182,95,.13); --good:#7FCBA4; --good-soft:rgba(127,203,164,.13);
+  --f-mark:'EB Garamond',Georgia,serif; --f-display:'Montserrat',system-ui,sans-serif; --f-body:'Manrope',system-ui,-apple-system,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--sunk)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,22,38,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold-line)}
+.bar-in,.subnav-in,.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding-block:12px}
+.id{display:flex;align-items:center;gap:14px;min-width:0}
+.mark{font-family:var(--f-mark);font-weight:600;color:var(--gold);font-size:17px;letter-spacing:.32em;white-space:nowrap}
+.mark i{font-style:normal;color:var(--bronze);margin:0 .05em}
+.mark small{font-size:12.5px;letter-spacing:.42em;color:var(--ink-2);margin-left:.4em}
+.id .sep{width:1px;height:22px;background:var(--gold-line)}
+.id .co{font:700 15px var(--f-display);color:var(--ink);white-space:nowrap}
+.tabs{display:flex;gap:4px;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:4px}
+.tabs button{font:600 13.5px var(--f-body);color:var(--ink-2);background:none;border:0;border-radius:7px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--gold);color:#16263E}
+.subnav{border-top:1px solid var(--line)}
+.subnav-in{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.subnav-in::-webkit-scrollbar{display:none}
+.subnav button{font:500 12.5px var(--f-mono);color:var(--ink-3);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.subnav button:hover,.subnav button.on{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
+@media(max-width:640px){.bar-in{gap:10px}.tabs{width:100%}.tabs button{flex:1;padding:7px 6px}.id .sep{display:none}.id{width:100%;justify-content:space-between}}
+@media(max-width:380px){.mark{font-size:15px;letter-spacing:.24em}.mark small{display:none}}
+main section,main header.top,main .hero{scroll-margin-top:150px}
+main section{padding-block:48px;border-bottom:1px solid var(--line)}
+main section:last-of-type{border-bottom:0}
+.vc .hero{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
+.vc .eyebrow,.va .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);display:block;margin-bottom:12px}
+.vc .hero h1{font-size:clamp(26px,4vw,40px);line-height:1.12;max-width:22ch}
+.vc .lead{margin:14px 0 0;max-width:62ch;color:var(--ink-2);font-size:16.5px}
+.vc .factgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:30px}
+.vc .fact{background:var(--panel);padding:16px 18px;min-width:0}
+.vc .fact .k{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.vc .fact .v{margin-top:6px;font:700 15.5px var(--f-display)}
+.vc .fact .v small{display:block;font:500 13px var(--f-body);color:var(--ink-2);margin-top:3px}
+.vc .sec-head{margin-bottom:26px;display:grid;gap:6px;max-width:70ch}
+.vc .sec-num{font-family:var(--f-mono);font-size:12px;color:var(--gold);font-weight:600}
+.vc .sec-head h2{font-size:clamp(22px,3vw,28px)}
+.vc .sec-head p{margin:0;color:var(--ink-2)}
+.vc .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.vc .swatch{border-radius:12px;padding:18px 16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line)}
+.vc .swatch .role{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.vc .swatch .name{font-weight:700;font-size:14.5px;margin-top:5px}
+.vc .swatch .hex{font-family:var(--f-mono);font-size:12.5px;margin-top:3px;opacity:.85}
+.vc .cycle{display:grid;gap:12px}
+.vc .cycle-row{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.vc .cycle-row .tag{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--gold);white-space:nowrap;padding-top:3px;min-width:60px}
+.vc .cycle-row p{margin:0;font-size:15px;min-width:0}
+.vc .tone-banner{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:10px;padding:13px 16px;font-size:14px;color:var(--ink-2)}
+.vc .tone-banner b{color:var(--ink)}
+.vc .period{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:30px;padding-bottom:10px;border-bottom:1px solid var(--gold-line)}
+.vc .period h3{font:700 19px var(--f-display);color:var(--gold)}
+.vc .pmeta{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.vc .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:18px}
+.vc .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.vc .card-top>div{min-width:0}
+.vc .num{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.vc .card h3{font:700 20px/1.3 var(--f-display);max-width:46ch;margin-top:6px}
+.vc .purpose{font-family:var(--f-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.vc .intro{margin-top:16px;font-size:15px;padding:14px 16px;background:var(--sunk);border-radius:10px;border-left:3px solid var(--gold)}
+.vc .intro .lbl,.vc .thesis-lbl,.vc .seo-box .lbl,.vc .cover-box .lbl{display:block;font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:8px}
+.vc .intro .lbl{color:var(--gold)}
+.vc .thesis-lbl{color:var(--ink-3);margin-top:18px}
+.vc .thesis{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.vc .thesis li{position:relative;padding-left:20px;font-size:15px}
+.vc .thesis li::before{content:"";position:absolute;left:2px;top:.65em;width:8px;height:1px;background:var(--gold)}
+.vc .src{display:inline-block;margin-left:8px;font-family:var(--f-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:1px 6px;vertical-align:1px;white-space:nowrap}
+.vc .seo-box{margin-top:18px;padding:14px 16px;background:var(--sunk);border:1px solid var(--line);border-radius:10px}
+.vc .seo-box .lbl{color:var(--ink-3)}
+.vc .meta-row{display:grid;margin-bottom:8px;font-size:14px;color:var(--ink-2)}
+.vc .meta-row b{color:var(--gold-2);font-weight:600;font-size:12px}
+.vc .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vc .chip-kw{font-family:var(--f-mono);font-size:11.5px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--ink-2)}
+.vc .cta-line{margin:14px 0 0;font-size:14px;color:var(--ink-2)}
+.vc .cta-line b{color:var(--ink)}
+.vc .cover-box{margin-top:16px;padding:16px 18px;border-radius:10px;border:1px dashed var(--gold-line)}
+.vc .cover-box .lbl{color:var(--gold)}
+.vc .thesis-cover{font:700 17px var(--f-display);margin-bottom:8px}
+.vc .cover-box p{margin:0 0 6px;font-size:14px;color:var(--ink-2)}
+.vc .cover-box p:last-child{margin-bottom:0}
+.vc .story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.vc .story-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.vc .story-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.vc .story-thesis{font:700 18px/1.25 var(--f-display);min-width:0}
+.vc .slide-no{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);white-space:nowrap;padding-top:3px}
+.vc .facts-line{display:flex;flex-wrap:wrap;gap:8px}
+.vc .fact-pill{font-family:var(--f-mono);font-size:12px;background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.vc .design-note{margin-top:auto;padding:12px 14px;background:var(--sunk);border-radius:9px;font-size:14px;color:var(--ink-2)}
+.vc .design-note b{color:var(--gold-2);font-weight:600}
+.vc details.stage{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:14px;overflow:hidden}
+.vc details.stage[open]{border-color:var(--gold-line)}
+.vc details.stage summary{cursor:pointer;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font:700 15.5px var(--f-display)}
+.vc details.stage summary::-webkit-details-marker{display:none}
+.vc .badge{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.vc .badge.actual{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
+.vc .stage-body{padding:4px 20px 20px;display:grid;border-left:1px solid var(--gold-line);margin-left:28px}
+.vc .stage-item{font-size:14px;color:var(--ink-2);display:flex;gap:12px;padding:8px 0}
+.vc .stage-item .fmt{font-family:var(--f-mono);font-size:10.5px;color:var(--gold);font-weight:600;white-space:nowrap;padding-top:2px;min-width:78px}
+.vc .stage-item .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vc .stage-item .txt b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.vc .card{padding:20px 18px}.vc .story-grid{grid-template-columns:1fr}.vc .cycle-row{flex-direction:column;gap:6px}.vc .stage-body{margin-left:12px}.vc .stage-item{flex-direction:column;gap:2px}}
+.va header.top{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
+.va header.top h1{font-size:clamp(26px,4vw,40px);line-height:1.15;max-width:24ch}
+.va header.top p{max-width:66ch;color:var(--ink-2);margin:14px 0 0}
+.va .sh{display:grid;gap:8px;margin-bottom:24px;max-width:72ch}
+.va .sh h2{font-size:clamp(20px,2.6vw,26px);line-height:1.25}
+.va .sh p{margin:0;color:var(--ink-2)}
+.va h3{font:700 17px var(--f-display);margin:30px 0 12px}
+.va .num{font-variant-numeric:tabular-nums}
+.va .verdicts{display:grid;gap:10px}
+.va .v{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.va .v p{margin:0;min-width:0;color:var(--ink-2)}
+.va .v p b{display:block;margin-bottom:2px;color:var(--ink)}
+@media(max-width:520px){.va .v{grid-template-columns:1fr;gap:8px}.va .v .pill{justify-self:start}}
+.va .pill{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.va .pill.crit{color:var(--crit);background:var(--crit-soft)} .va .pill.warn{color:var(--warn);background:var(--warn-soft)} .va .pill.good{color:var(--good);background:var(--good-soft)} .va .pill.info{color:var(--ink-2);background:var(--line)}
+.va .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--gold-line);border:1px solid var(--gold-line);border-radius:12px;overflow:hidden;margin-top:28px}
+.va .kpi{background:var(--panel);padding:16px 18px;min-width:0}
+.va .kpi .k{font-size:12.5px;color:var(--ink-3)}
+.va .kpi .n{font:700 26px var(--f-display);margin-top:4px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.va .kpi .s{font-size:13px;color:var(--ink-2)}
+.va .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.va table{border-collapse:collapse;width:100%;font-size:14.5px}
+.va th,.va td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.va th{font:600 11.5px var(--f-mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;background:var(--sunk);white-space:nowrap}
+.va tr:last-child td{border-bottom:0}
+.va td.r,.va th.r{text-align:right}
+.va td .sub{font-size:13px;color:var(--ink-3)}
+.va .up{color:var(--good)} .va .down{color:var(--crit)}
+.va .causes{display:grid;gap:14px}
+.va .cause{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:8px}
+.va .cause-h{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.va .cause-h h3{margin:0;font-size:16.5px}
+.va .cause p{margin:0;color:var(--ink-2);max-width:76ch}
+.va .cause p b{color:var(--ink)}
+.va .cause .next{color:var(--ink);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:8px;padding:10px 12px}
+.va .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+@media(max-width:400px){.va .two{grid-template-columns:1fr}}
+.va .note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.va .note h3{margin:0 0 8px;font-size:15.5px}
+.va .note ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--ink-2)}
+.va .note li b{color:var(--ink)}
+.va .phases{display:grid;gap:16px}
+.va .phase{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.va .phase-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--gold-line);background:var(--panel-2)}
+.va .phase-h h3{margin:0;font-size:16.5px;color:var(--gold)}
+.va .phase-h .when{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.va .phase ol{margin:0;padding:14px 18px 16px 36px;display:grid;gap:12px}
+.va .phase li::marker{color:var(--gold);font-family:var(--f-mono)}
+.va .phase li b{display:block}
+.va .phase li span{color:var(--ink-2);font-size:15px}
+.va .small{font-size:14px;color:var(--ink-2);max-width:78ch}
+.va .src{display:grid;gap:6px;font-size:14px}
+</style>
 </head>
 <body>
-<nav class="nav">
-  <div class="brand">ЦЕНТРОВЕТ <span>ТЗ · ЭТАП 3</span></div>
-  <div class="nav-links">
-    <a href="#overview">Компания</a>
-    <a href="#brandbook">Брендбук</a>
-    <a href="#cycle">Логика</a>
-    <a href="#news">Новости</a>
-    <a href="#stories">Сторис</a>
-    <a href="#map">Карта тем</a>
+<div class="bar">
+  <div class="bar-in">
+    <div class="id"><span class="mark">H<i>|</i>D<i>|</i>R<small>GROUP</small></span><span class="sep"></span><span class="co">ЦентроВет · Красноярск</span></div>
+    <div class="tabs" role="tablist" aria-label="Разделы проекта">
+      <button type="button" role="tab" data-go="analytics">Аналитика</button>
+      <button type="button" role="tab" data-go="content">Контент-план</button>
+    </div>
   </div>
-</nav>
-
+  <div class="subnav"><div class="subnav-in" id="subnav"></div></div>
+</div>
 <main>
 
-  <section class="hero" id="overview">
-    <span class="eyebrow">Ветеринарная клиника · Ветеринарная аптека</span>
-    <h1>ТЗ на контент: новости и сторис для «ЦентроВет»</h1>
-    <p class="tag">Этап 3 — стоматология и офтальмология. Красноярск, ул. Копылова, 44</p>
-    <p class="lede">2 темы для новостей (тезисы, SEO-блок под максимальную оптимизацию, ТЗ на обложку) + 2 темы для сторис (1 слайд). Публикация — карточка компании «ЦентроВет» на Яндекс Картах и 2ГИС.</p>
+<div class="view va" id="v-cv-analytics" data-co="cv" data-view="analytics" hidden><div class="wrap">
+<header class="top" id="cv-top">
+  <span class="eyebrow">Красноярск · ветклиника + ветаптека · после этапа 4 · 04.12.2026</span>
+  <h1>Какие услуги «ЦентроВет» подтверждены, но ещё не стали темой — и что с этим делать</h1>
+  <p>За 4 этапа опубликовано 20 тем (10 новостей + 10 сторис) по карточке «ЦентроВет» на Яндекс Картах и 2ГИС. Эта версия аналитики построена на подтверждённых источниках — меню услуг и пяти разделах сайта centrovet.ru, карточках 2ГИС и Zoon, внутреннем реестре всех опубликованных тем и двух рыночных исследованиях. Трекинг позиций по запросам на Яндекс Картах и частоты Вордстата в этой версии не включены — почему и что нужно, чтобы их добавить, — в разделе «Методика».</p>
+</header>
 
-    <div class="hero-meta">
-      <span class="pill">Город: <b>Красноярск</b></span>
-      <span class="pill">Режим: <b>9:00–21:00</b> · стационар <b>24/7</b></span>
-      <span class="pill">Рейтинг: <b>4,7 / 5</b></span>
-      <span class="pill">Формат: <b>клиника + ветаптека</b> в одном месте</span>
+<section id="cv-summary">
+  <div class="sh"><h2>Коротко</h2></div>
+  <div class="verdicts">
+    <div class="v"><span class="pill good">видно</span><p><b>4 узких направления из 13 услуг уже получили отдельную SEO-тему</b>Онкология (тема 17), дерматология (тема 18), стоматология (тема 13), офтальмология (тема 14) — у каждой свой набор ключей, пересечений нет.</p></div>
+    <div class="v"><span class="pill crit">нет в контенте</span><p><b>5 подтверждённых услуг ни разу не стали темой: хирургия, терапия, неврология, эндоскопия, кардиология</b>При этом в теме 1 уже названы врачи этих специализаций — хирург-ортопед-нейрохирург Недочуков А.Б. и кардиолог-пульмонолог Алданов С.Ю. — фактура для отдельных тем уже есть, не хватает только самих публикаций.</p></div>
+    <div class="v"><span class="pill warn">риск</span><p><b>3 направления отложены из-за тонкого контента сайта</b>Эндокринология, акушерство и гинекология, генетические тесты подтверждены в меню услуг, но страницы почти пустые (проверено на этапе 4) — без доп. фактов от клиента тема не наберёт объём.</p></div>
+    <div class="v"><span class="pill info">рынок</span><p><b>Рынок ветуслуг РФ растёт быстрее многих сфер</b>Число клиник +21% за 4 года, выручка юрлиц в 2025 — 40,9 млрд ₽ (+25,2%), траты владельцев за январь–июль 2026 — 42,1 млрд ₽ (+27,4%). Владельцы всё чаще хотят для питомцев «медицину как у людей» — тренд прямо подтверждает логику этапов 3–4.</p></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="k">Рейтинг 2ГИС / Zoon</div><div class="n">4,7</div><div class="s">780 оценок · 575 отзывов на Zoon</div></div>
+    <div class="kpi"><div class="k">Опубликовано тем</div><div class="n">20</div><div class="s">10 новостей + 10 сторис, 4 этапа</div></div>
+    <div class="kpi"><div class="k">Охват услуг темами</div><div class="n">4 / 13</div><div class="s">онкология, дерматология, стоматология, офтальмология</div></div>
+    <div class="kpi"><div class="k">Готовая фактура без темы</div><div class="n">2</div><div class="s">именных врача без отдельной публикации</div></div>
+  </div>
+</section>
+
+<section id="cv-coverage">
+  <div class="sh"><h2>Услуги сайта vs. опубликованные темы</h2><p>Полный список услуг подтверждён выпадающим меню «Услуги» на centrovet.ru (индекс-страница /uslugi/ недоступна напрямую — SERVER_ERROR, список получен через меню на других страницах). Сверено с реестром всех 20 опубликованных тем.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Услуга (меню сайта)</th><th>Отдельная тема</th><th>Фактура на сайте</th></tr></thead>
+    <tbody>
+      <tr><td>Онкология</td><td><span class="pill good">да — тема 17</span></td><td>Богатая: гистиоцитома, возраст 6 мес.–2 года, подтверждённые случаи клиники</td></tr>
+      <tr><td>Дерматология</td><td><span class="pill good">да — тема 18</span></td><td>Самая богатая из пяти кандидатов этапа 4: новая услуга, экспресс-тест 72 часа, отодектоз, демодекоз</td></tr>
+      <tr><td>Стоматология</td><td><span class="pill good">да — тема 13</span></td><td>Подтверждена (этап 3)</td></tr>
+      <tr><td>Офтальмология</td><td><span class="pill good">да — тема 14</span></td><td>Подтверждена (этап 3)</td></tr>
+      <tr><td>Лаборатория</td><td><span class="pill warn">частично — тема 9</span></td><td>Упомянута внутри темы «Диагностика», отдельного SEO-блока под лабораторию нет</td></tr>
+      <tr><td>Хирургия</td><td><span class="pill crit">нет</span></td><td>Не проверялась отдельно — врач назван в теме 1 (Недочуков А.Б., хирург-ортопед-нейрохирург)</td></tr>
+      <tr><td>Терапия</td><td><span class="pill crit">нет</span></td><td>Не проверялась отдельно — частично пересекается с темами «Диагностика» и «Профилактика»</td></tr>
+      <tr><td>Неврология</td><td><span class="pill crit">нет</span></td><td>Не проверялась отдельно — тот же врач-нейрохирург Недочуков А.Б. назван в теме 1</td></tr>
+      <tr><td>Эндоскопия</td><td><span class="pill crit">нет</span></td><td>Не проверялась отдельно — врач Матосян О.А. (гастроскопия) назван в теме 1</td></tr>
+      <tr><td>Кардиология</td><td><span class="pill crit">нет</span></td><td>Не проверялась отдельно — врач назван в теме 1 (Алданов С.Ю., кардиолог-пульмонолог)</td></tr>
+      <tr><td>Эндокринология</td><td><span class="pill crit">нет</span></td><td>Страница почти пустая — только заголовок и контакты (проверено на этапе 4)</td></tr>
+      <tr><td>Акушерство и гинекология</td><td><span class="pill crit">нет</span></td><td>Один вводный абзац, без фактуры (проверено на этапе 4)</td></tr>
+      <tr><td>Генетические тесты</td><td><span class="pill crit">нет</span></td><td>Партнёрская услуга с лабораторией «Зооген», цены не публикуются (проверено на этапе 4)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:14px">Таблица заменяет позиционный отчёт по Яндекс Картам: прямой трекинг позиций по запросам в этой версии недоступен (см. «Методика»). Статус «нет в контенте» здесь — не домысел, а прямое сопоставление подтверждённого списка услуг с реестром уже вышедших публикаций.</p>
+</section>
+
+<section id="cv-why">
+  <div class="sh"><h2>Почему остаётся пробел</h2><p>Порядок — по готовности фактуры к публикации.</p></div>
+  <div class="causes">
+    <div class="cause">
+      <div class="cause-h"><span class="pill crit">главное</span><h3>Два именных врача есть, отдельной темы о них нет</h3></div>
+      <p>В теме 1 («ЦентроВет: узкие специалисты, стационар 24/7 и своя ветаптека») уже перечислены <b>Недочуков А.Б. — хирург, ортопед, нейрохирург</b> и <b>Алданов С.Ю. — кардиолог, пульмонолог</b>, но оба упомянуты одной строкой в общей теме. Отдельных публикаций с SEO-ключами под хирургию, ортопедию, неврологию и кардиологию не выходило — а дерматолог и онколог такую отдельную подачу уже получили в этапах 3–4.</p>
+      <p class="next">Взять этих двух врачей как темы этапа 5: фактура уже подтверждена (имя, специализация), новых фактов от клиента не требуется.</p>
     </div>
-
-    <div class="fact-grid">
-      <div class="fact"><div class="k">Адрес</div><div class="v">ул. Копылова, 44, Красноярск</div></div>
-      <div class="fact"><div class="k">Режим работы</div><div class="v small">9:00–21:00 ежедневно, стационар — круглосуточно</div></div>
-      <div class="fact"><div class="k">Диагностика</div><div class="v small">Собственная лаборатория, УЗИ, рентген, экспресс-анализы</div></div>
-      <div class="fact"><div class="k">Профилактика</div><div class="v small">Вакцинация, чипирование, кастрация/стерилизация</div></div>
-      <div class="fact"><div class="k">Стоматология</div><div class="v small">Чистка зубного камня, лечение дёсен, удаление зубов по показаниям</div></div>
-      <div class="fact"><div class="k">Офтальмология</div><div class="v small">Диагностика и лечение заболеваний глаз, неотложная помощь при травмах</div></div>
-      <div class="fact"><div class="k">Узкие специалисты</div><div class="v small">Хирург-ортопед-нейрохирург, дерматолог, кардиолог-пульмонолог, хирург-онколог и другие</div></div>
-      <div class="fact"><div class="k">Оборудование стационара</div><div class="v small">ИВЛ, кардиомониторы, пульсоксиметры, кислородный концентратор</div></div>
-      <div class="fact"><div class="k">Контакты</div><div class="v small">+7 (391) 227-85-07 · centrovet.ru@mail.ru</div></div>
-      <div class="fact"><div class="k">Принцип клиники</div><div class="v small">Каждый врач развивает узкую специализацию, а не приём «по всем вопросам сразу»</div></div>
+    <div class="cause">
+      <div class="cause-h"><span class="pill warn">сильное</span><h3>Три направления подтверждены в меню, но не готовы к тексту</h3></div>
+      <p>Эндокринология, акушерство/гинекология и генетические тесты — реальные пункты меню «Услуги», но на страницах сайта почти нет содержания: по эндокринологии — только заголовок, по акушерству — один абзац-миф, по генетическим тестам — партнёрская схема без конкретики. Без дополнительных фактов от клиента тема получится либо общей, либо нарушит правило «никаких выдумок».</p>
+      <p class="next">Либо запросить у клиента 3–5 конкретных фактов по каждому направлению, либо строить тему на общей, но проверяемой информации о методе диагностики (без привязки к несуществующим кейсам клиники).</p>
     </div>
-  </section>
-
-  <section id="brandbook">
-    <span class="eyebrow">02 · Мини-брендбук</span>
-    <h2>Фирменные цвета и стиль компании</h2>
-    <p class="lede">После анализа ресурсов компании определены фирменные цвета, типографика и фотостиль бренда — их придерживаемся при подготовке макетов для новостей и сторис. Все HEX сняты попиксельно с присланных скриншотов сайта.</p>
-
-    <div class="brand-row">
-      <div class="swatch">
-        <div class="chip" style="background:#42599E;"></div>
-        <div class="info"><div class="role">Акцентный</div><div class="name">Фирменный синий #42599E</div><div class="status">подтверждено пикселем</div></div>
-      </div>
-      <div class="swatch">
-        <div class="chip" style="background:#DAF6F7;"></div>
-        <div class="info"><div class="role">Декоративный</div><div class="name">Мятно-голубой #DAF6F7</div><div class="status">подтверждено пикселем</div></div>
-      </div>
-      <div class="swatch">
-        <div class="chip" style="background:#2F383E;"></div>
-        <div class="info"><div class="role">Фоновый (футер)</div><div class="name">Графитовый #2F383E</div><div class="status">подтверждено пикселем</div></div>
-      </div>
-      <div class="swatch">
-        <div class="chip" style="background:#838D93;"></div>
-        <div class="info"><div class="role">Второстепенный текст</div><div class="name">Серый #838D93</div><div class="status">подтверждено пикселем</div></div>
-      </div>
-      <div class="swatch">
-        <div class="chip" style="background:#FFFFFF;border-bottom:1px solid #2a2a2a;"></div>
-        <div class="info"><div class="role">Основной фон / текст</div><div class="name">Белый #FFFFFF / чёрный #000000</div><div class="status">подтверждено пикселем</div></div>
-      </div>
+    <div class="cause">
+      <div class="cause-h"><span class="pill info">слабое</span><h3>Расхождение в рейтинге Zoon</h3></div>
+      <p>Карточка Zoon показывает одновременно 575 отзывов и 780 оценок — расхождение зафиксировано с этапа 1, на контент не влияет, но стоит сверить у клиента при следующем запросе фактуры.</p>
     </div>
+  </div>
+</section>
 
-    <div class="bb-block">
-      <h4>Наблюдения по оформлению</h4>
-      <ul>
-        <li>Синий #42599E — единственный акцентный цвет: кнопка «Записаться на приём», панель баннера-карусели, левая рамка карточек услуг, ссылки, круглые кнопки навигации, акцентное слово в футере.</li>
-        <li>Мятно-голубой #DAF6F7 — декоративный водяной знак в виде лапки на карточках услуг, полупрозрачный.</li>
-        <li>Фон — светлый (белый), единственный тёмный блок — футер #2F383E с серым второстепенным текстом #838D93 и синими акцентными элементами.</li>
-        <li>Формы — скруглённые: кнопка-пилюля, круглые аватары врачей, круглые кнопки навигации; острых углов в UI почти нет.</li>
-        <li>Фотостиль — реальные сотрудники и пациенты клиники в интерьере, естественный свет, без сильной ретуши.</li>
-        <li>Типографика — жирный гротеск в заголовках разделов, чёрный текст на белом фоне в теле.</li>
-        <li>Тон коммуникации — спокойный, экспертный: «не стремимся объять необъятное», «каждый развивает специализацию».</li>
-      </ul>
+<section id="cv-demand">
+  <div class="sh"><h2>Спрос</h2><p>Без доступа к Вордстату в этой сессии точные частоты по Красноярску не измерялись (см. «Методика»). Ниже — подтверждённые качественные сигналы спроса.</p></div>
+  <div class="two">
+    <div class="note"><h3>Что подтверждено</h3><ul>
+      <li><b>Онкология и дерматология выбраны не только по сайту:</b> на справочных площадках по Красноярску для обоих направлений выделены отдельные категории ветеринарных услуг — люди целенаправленно ищут именно эти специализации, а не клинику вообще.</li>
+      <li><b>Рынок услуг «по-человечески» растёт быстрее массового спроса:</b> по данным «Российской газеты», владельцы всё чаще хотят для питомцев диагностику и лечение на уровне человеческой медицины — оба новых направления (онкология, дерматология) напрямую попадают в этот тренд.</li>
+      <li><b>Массовый спрос пока держится на базовых услугах:</b> вакцинация, первичный приём с УЗИ/рентгеном/анализами, стерилизация/кастрация — именно это уже закрыто темами этапов 1–2 («Диагностика», «Профилактика»).</li>
+    </ul></div>
+    <div class="note"><h3>Что это значит для текстов</h3><ul>
+      <li>Темы про хирургию/кардиологию/неврологию стоит вести от врача, а не от абстрактной услуги — это совпадает с тем, как эти специализации уже один раз были поданы в теме 1.</li>
+      <li>Для эндокринологии/акушерства/генетических тестов — не выпускать тему, пока нет 3–5 проверяемых фактов, чтобы не нарушить правило «без домыслов».</li>
+      <li>В любой новой теме — направление услуги и «Красноярск» в заголовке и первом тезисе, без привязки к конкретному запросу, который не измерялся.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="cv-market">
+  <div class="sh"><h2>Рынок</h2></div>
+  <div class="kpis" style="margin-top:0">
+    <div class="kpi"><div class="k">Клиник и ИП по мелким животным, РФ</div><div class="n">7 482</div><div class="s">+21% за 4 года (нач. 2022 → нач. 2026)</div></div>
+    <div class="kpi"><div class="k">Выручка юрлиц рынка, РФ, 2025</div><div class="n">40,9 млрд ₽</div><div class="s">+25,2% год к году</div></div>
+    <div class="kpi"><div class="k">Траты владельцев, РФ, янв–июль 2026</div><div class="n">42,1 млрд ₽</div><div class="s">+27,4% год к году</div></div>
+  </div>
+  <p class="small" style="margin-top:14px">Клиник становится больше, а владельцы тратят и ждут от ветеринарии больше, в том числе услуг «как у людей» — глубокой диагностики, онкологии, дерматологии, стоматологии. Это рыночный контекст, подтверждающий логику этапов 3–4, а не прогноз именно для Красноярска.</p>
+</section>
+
+<section id="cv-strategy">
+  <div class="sh"><h2>Стратегия</h2><p>От готовой фактуры к той, что требует доп. данных от клиента.</p></div>
+  <div class="phases">
+    <div class="phase"><div class="phase-h"><h3>1. Закрыть пробел по готовым специализациям</h3><span class="when">этап 5</span></div><ol>
+      <li><b>Тема про хирурга-ортопеда-нейрохирурга Недочукова А.Б.</b><span>Фактура уже подтверждена темой 1, новых фактов от клиента не требуется.</span></li>
+      <li><b>Тема про кардиолога-пульмонолога Алданова С.Ю.</b><span>Та же логика — именной врач уже назван, остаётся раскрыть специализацию отдельно.</span></li>
+    </ol></div>
+    <div class="phase"><div class="phase-h"><h3>2. Донести фактуру по отложенным направлениям</h3><span class="when">по готовности клиента</span></div><ol>
+      <li><b>Эндокринология, акушерство и гинекология, генетические тесты.</b><span>Запросить у клиента 3–5 конкретных фактов по каждому — либо строить тему на общей проверяемой информации без привязки к кейсам клиники.</span></li>
+      <li><b>Второй адрес (пр. Мира, 22Б).</b><span>Подтвердить у клиента — висит открытым вопросом с этапа 1.</span></li>
+    </ol></div>
+    <div class="phase"><div class="phase-h"><h3>3. Подключить измеримую аналитику</h3><span class="when">по готовности инструментов</span></div><ol>
+      <li><b>Реальный трекинг позиций и Вордстат.</b><span>Нужен либо доступ к Яндекс Вордстату, либо ручная/браузерная проверка позиций по запросам из таблицы охвата — тогда в аналитике появятся настоящие цифры вместо качественных сигналов.</span></li>
+    </ol></div>
+  </div>
+</section>
+
+<section id="cv-method">
+  <div class="sh"><h2>Методика</h2></div>
+  <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:6px">
+    <li>Услуги клиники: выпадающее меню «Услуги» на centrovet.ru (13 пунктов) + пять отдельных страниц услуг, открытых и прочитанных на этапе 4 (онкология, дерматология, эндокринология, акушерство и гинекология, генетические тесты).</li>
+    <li>Охват темами: сверка списка услуг с внутренним реестром всех 20 опубликованных тем (claude/centrovet-krasnoyarsk-registry.md).</li>
+    <li>Рейтинг и отзывы: карточки 2ГИС и Zoon, без изменений с этапа 1.</li>
+    <li>Рыночные цифры: «Инк Россия» (данные «Контур.Фокус») и «Российская газета», см. источники.</li>
+    <li><b>Чего нет в этой версии и почему:</b> живой трекинг позиций «ЦентроВет» на Яндекс Картах по запросам и помесячные частоты Вордстата по Красноярску не включены — в этой сессии нет доступа к браузеру для ручной проверки карт и к Вордстату (нужен вход в аккаунт Яндекса). Как только появится такой доступ — либо через студийный инструмент, либо через выгрузку от клиента/студии — в «Спросе» и «Коротко» появятся измеренные цифры вместо качественных сигналов из этого раздела.</li>
+  </ul>
+  <h3>Источники</h3>
+  <div class="src">
+    <a href="https://centrovet.ru/" target="_blank" rel="noopener">centrovet.ru — меню услуг и пять страниц направлений</a>
+    <a href="https://2gis.ru/krasnoyarsk/firm/985690700643172" target="_blank" rel="noopener">«Центровет», Копылова, 44 — 2ГИС</a>
+    <a href="https://krasnoyarsk.zoon.ru/vet/veterinarnaya_klinika_tsentrovet_na_ulitse_kopylova_44/" target="_blank" rel="noopener">«ЦентроВет» — Zoon</a>
+    <a href="https://incrussia.ru/news/rynok-veterinarnyh-uslug-v-rossii-vyros-na-21-za-chetyre-goda/" target="_blank" rel="noopener">Inc Russia — рынок ветуслуг вырос на 21% за четыре года (данные «Контур.Фокус»)</a>
+    <a href="https://rg.ru/2026/05/22/ekspert-ruklecov-rossiiane-vse-chashche-hotiat-dlia-pitomcev-mediciny-kak-u-liudej.html" target="_blank" rel="noopener">«Российская газета» — спрос на ветуслуги «как у людей»</a>
+  </div>
+</section>
+</div></div>
+
+<div class="view vc" id="v-cv-content" data-co="cv" data-view="content" hidden><div class="wrap">
+<section class="hero" id="cv-company">
+  <span class="eyebrow">Ветеринарная клиника · ветеринарная аптека · Красноярск</span>
+  <h1>«ЦентроВет» — ТЗ на контент, этап 4</h1>
+  <p class="lead">2 новости с обложкой и 2 сторис в формате презентации, один слайд (сокращённый объём этапа — по формату клиента). Публикация — карточка компании «ЦентроВет» на Яндекс Картах и 2ГИС, ул. Копылова, 44.</p>
+  <div class="factgrid">
+    <div class="fact"><div class="k">Формат</div><div class="v">Клиника + ветаптека <small>в одном месте</small></div></div>
+    <div class="fact"><div class="k">Режим работы</div><div class="v">9:00–21:00 ежедневно <small>стационар — круглосуточно</small></div></div>
+    <div class="fact"><div class="k">Рейтинг</div><div class="v">4,7 / 5 <small>2ГИС и Zoon</small></div></div>
+    <div class="fact"><div class="k">Адрес</div><div class="v">ул. Копылова, 44 <small>Железнодорожный район</small></div></div>
+    <div class="fact"><div class="k">Оборудование стационара</div><div class="v">ИВЛ, кардиомониторы <small>пульсоксиметры, кислородный концентратор</small></div></div>
+    <div class="fact"><div class="k">Принцип клиники</div><div class="v">Узкая специализация врачей <small>«не стремимся объять необъятное»</small></div></div>
+    <div class="fact"><div class="k">Услуги (меню сайта)</div><div class="v">13 направлений <small>хирургия, терапия, онкология и другие</small></div></div>
+    <div class="fact"><div class="k">Сайт</div><div class="v mono">centrovet.ru</div></div>
+  </div>
+</section>
+
+<section id="cv-brandbook">
+  <div class="sec-head">
+    <span class="sec-num">01 · Мини-брендбук</span>
+    <h2>Фирменный стиль «ЦентроВет»</h2>
+    <p>Все HEX сняты попиксельно с присланных клиентом скриншотов сайта.</p>
+  </div>
+  <div class="swatches">
+    <div class="swatch" style="background:#42599E;color:#EEF1F5;border-color:#42599E"><div class="role">Акцентный</div><div class="name">Фирменный синий</div><div class="hex">#42599E</div></div>
+    <div class="swatch" style="background:#DAF6F7;color:#13120A;border-color:#DAF6F7"><div class="role">Декоративный</div><div class="name">Мятно-голубой</div><div class="hex">#DAF6F7</div></div>
+    <div class="swatch" style="background:#2F383E;color:#EEF1F5;border-color:#2F383E"><div class="role">Фоновый (футер)</div><div class="name">Графитовый</div><div class="hex">#2F383E</div></div>
+    <div class="swatch" style="background:#838D93;color:#13120A;border-color:#838D93"><div class="role">Второстепенный текст</div><div class="name">Серый</div><div class="hex">#838D93</div></div>
+    <div class="swatch" style="background:#FFFFFF;color:#13120A;border-color:#FFFFFF"><div class="role">Основной фон</div><div class="name">Белый</div><div class="hex">#FFFFFF</div></div>
+    <div class="swatch" style="background:#000000;color:#EEF1F5;border-color:#3a3a3a"><div class="role">Основной текст</div><div class="name">Чёрный</div><div class="hex">#000000</div></div>
+  </div>
+</section>
+
+<section id="cv-cycle">
+  <div class="sec-head">
+    <span class="sec-num">02 · Логика цикла</span>
+    <h2>Последовательность тем этапа</h2>
+    <p>Этапы 1–3 закрыли знакомство, базовый уход (стационар, аптека, диагностика, профилактика) и первые два узких направления — стоматологию и офтальмологию. Этап 4 продолжает линию узкой специализации.</p>
+  </div>
+  <div class="cycle">
+    <div class="cycle-row"><div class="tag">Тема 1</div><p>Онкология — диагностика новообразований кожи у собак и кошек. Направление подтверждено разделом «Услуги» сайта и отдельной категорией спроса на справочниках Красноярска.</p></div>
+    <div class="cycle-row"><div class="tag">Тема 2</div><p>Дерматология — новая услуга клиники (экспресс-тест на дерматофитии, результат за 72 часа), отодектоз, демодекоз. Завершает линию узких направлений, начатую стоматологией и офтальмологией в этапе 3. Пересечений по ключевым словам с темами 1–16 нет.</p></div>
+  </div>
+</section>
+
+<section id="cv-news">
+  <div class="sec-head">
+    <span class="sec-num">03 · Новости</span>
+    <h2>Темы для новостных публикаций</h2>
+    <p>2 темы с обложкой (сокращённый объём этапа 4). Публикация — карточка компании «ЦентроВет» на Яндекс Картах и 2ГИС.</p>
+  </div>
+  <div class="tone-banner"><b>Тон текстов:</b> обращение на «вы», спокойный и экспертный тон — «мы не стремимся объять необъятное, каждый развивает специализацию» (дословно с сайта). Факты в тезисах приведены дословно по источнику, указанному у каждого тезиса. В тексте нет телефона и e-mail, превосходных степеней, сравнений с другими клиниками.</div>
+
+  <div class="period"><h3>Этап 4</h3><span class="pmeta">2 новости · актуальный</span></div>
+
+  <div class="card">
+    <div class="card-top"><div><span class="num">Новость 1 · онкология</span><h3>Онкология в ЦентроВет: своевременная диагностика новообразований у собак и кошек</h3></div><span class="purpose">Экспертный</span></div>
+    <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Любое изменение на коже у питомца — повод для осмотра, а не повод ждать: в «ЦентроВет» к этому относятся внимательно.</div>
+    <span class="thesis-lbl">Тезисы</span>
+    <ul class="thesis">
+      <li>Любая шишка, узелок или уплотнение у питомца — повод записаться на осмотр, а не повод ждать.<span class="src">сайт</span></li>
+      <li>Гистиоцитома — одно из самых частых новообразований кожи у молодых собак; в клинике её диагностируют у пациентов от 6 месяцев до 2 лет.<span class="src">сайт</span></li>
+      <li>Новообразование может выглядеть как плоская бляшка или «кнопка», часто без шерсти на поверхности.<span class="src">сайт</span></li>
+      <li>Диагностика совмещена с собственной лабораторией, УЗИ и рентгеном клиники — без направления в сторонние центры.<span class="src">сайт</span></li>
+      <li>Своевременное обращение при любых изменениях на коже — основа благоприятного прогноза.<span class="src">сайт</span></li>
+    </ul>
+    <div class="seo-box"><span class="lbl">SEO-блок</span>
+      <div class="meta-row"><span><b>H1 · </b>Онкология в ЦентроВет: диагностика новообразований у собак и кошек в Красноярске</span></div>
+      <div class="meta-row"><span><b>Title · </b>Ветеринарная онкология в Красноярске — диагностика новообразований | ЦентроВет</span></div>
+      <div class="meta-row"><span><b>Description · </b>Ветеринарная онкология в Красноярске — диагностика новообразований кожи у собак и кошек. Клиника ЦентроВет, ул. Копылова, 44.</span></div>
+      <div class="chips"><span class="chip-kw">ветеринарная онкология красноярск</span><span class="chip-kw">онколог для животных красноярск</span><span class="chip-kw">ветеринарный онколог красноярск</span><span class="chip-kw">новообразование у собаки красноярск</span><span class="chip-kw">новообразование у кошки красноярск</span><span class="chip-kw">гистиоцитома у собак лечение</span><span class="chip-kw">опухоль у собаки красноярск</span><span class="chip-kw">шишка у собаки на коже</span><span class="chip-kw">диагностика новообразований у животных красноярск</span><span class="chip-kw">узи и рентген для животных красноярск</span></div>
     </div>
-  </section>
-
-  <section id="cycle">
-    <span class="eyebrow">03 · Логика цикла</span>
-    <h2>От диагностики и профилактики — к узким направлениям</h2>
-    <p class="lede">Этапы 1–2 познакомили с клиникой, врачами, стационаром, аптекой, диагностикой и профилактикой. Этап 3 раскрывает ещё два узких направления — стоматологию и офтальмологию, продолжая принцип клиники «один врач — одна специализация».</p>
-
-    <details class="history">
-      <summary>Пройдено — этапы 1–2, знакомство и базовый уход (6 шагов)</summary>
-      <div class="history-body">
-        <div class="cycle">
-          <div class="step"><div class="num">01</div><h4>Кто мы</h4><p>Клиника + аптека, режим, рейтинг</p></div>
-          <div class="step"><div class="num">02</div><h4>Врачи и специализации</h4><p>Узкие специалисты по направлениям</p></div>
-          <div class="step"><div class="num">03</div><h4>Стационар 24/7</h4><p>Оборудование для критических состояний</p></div>
-          <div class="step"><div class="num">04</div><h4>Ветаптека при клинике</h4><p>Препараты, консультация, удобство</p></div>
-          <div class="step"><div class="num">05</div><h4>Диагностика</h4><p>УЗИ, рентген, экспресс-анализы, своя лаборатория</p></div>
-          <div class="step"><div class="num">06</div><h4>Профилактика</h4><p>Вакцинация, чипирование, кастрация/стерилизация</p></div>
-        </div>
-      </div>
-    </details>
-
-    <div class="cycle" style="margin-top:28px;">
-      <div class="step new"><div class="num">07 <span class="new-badge">новое</span></div><h4>Стоматология</h4><p>Чистка зубного камня, лечение дёсен, удаление зубов</p></div>
-      <div class="step new"><div class="num">08 <span class="new-badge">новое</span></div><h4>Офтальмология</h4><p>Диагностика и лечение заболеваний глаз, неотложная помощь</p></div>
+    <p class="cta-line"><b>CTA:</b> записывайся на осмотр при подозрении на новообразование.</p>
+    <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+      <div class="thesis-cover">«Любое изменение на коже — повод прийти»</div>
+      <p>Композиция: белый фон, синяя иконка-плашка со стилизованным значком лупы/осмотра, заголовок чёрным жирным гротеском. Лапка-водяной знак декоративно в углу.</p>
+      <p>Цвета: плашка #42599E, заголовок #000000 на белом #FFFFFF, водяной знак #DAF6F7.</p>
     </div>
-  </section>
+  </div>
 
-  <section id="news">
-    <span class="eyebrow">04 · Новости</span>
-    <h2>2 темы для новостей + ТЗ на обложку</h2>
-    <p class="lede">Каждая тема — с тезисами, SEO-ключами, мета-описанием, CTA и отдельным ТЗ на обложку. Максимальная локальная SEO-оптимизация под Красноярск.</p>
-
-    <div class="news-grid">
-
-      <article class="news-card">
-        <div class="news-head">
-          <div><div class="idx">Тема 07 / 08 · стоматология</div><h3>Ветеринарная стоматология в ЦентроВет: чистка зубов, лечение дёсен и удаление по показаниям</h3></div>
-          <span class="angle-tag">Экспертная</span>
-        </div>
-        <div class="news-body">
-          <div>
-            <h5>Тезисы</h5>
-            <ul class="thesis">
-              <li>Ультразвуковая чистка зубного камня проводится под контролем анестезиолога</li>
-              <li>Лечение воспалений дёсен — гингивита и пародонтита — у кошек и собак</li>
-              <li>Удаление проблемных зубов при показаниях врача</li>
-              <li>Стоматологические проблемы часто остаются незамеченными — нужен регулярный осмотр</li>
-              <li>При необходимости стоматологический приём совмещается с диагностикой клиники</li>
-            </ul>
-          </div>
-          <div>
-            <div class="seo-box">
-              <h5>SEO-ключи</h5>
-              <div class="kw"><span>ветеринарная стоматология красноярск</span><span>чистка зубов собаке красноярск</span><span>зубной камень у кота красноярск</span><span>лечение дёсен животным красноярск</span></div>
-              <div class="meta-line">Meta: Ветеринарная стоматология в Красноярске — чистка зубного камня, лечение дёсен и удаление зубов по показаниям. Клиника ЦентроВет, ул. Копылова, 44.</div>
-            </div>
-            <div class="cta-line">CTA: <b>«Записаться на осмотр к стоматологу»</b> → сайт / телефон</div>
-          </div>
-        </div>
-        <div style="padding:0 24px 24px;">
-          <div class="cover-box">
-            <h5>ТЗ на обложку</h5>
-            <div class="headline">«Здоровые зубы — без боли»</div>
-            <p>Белый фон, синяя иконка-плашка #42599E с силуэтом зуба или щётки, заголовок чёрным жирным гротеском. Лапка-водяной знак #DAF6F7 декоративно в углу.</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="news-card">
-        <div class="news-head">
-          <div><div class="idx">Тема 08 / 08 · офтальмология</div><h3>Офтальмология в ЦентроВет: диагностика и лечение заболеваний глаз у животных</h3></div>
-          <span class="angle-tag">Экспертная</span>
-        </div>
-        <div class="news-body">
-          <div>
-            <h5>Тезисы</h5>
-            <ul class="thesis">
-              <li>Диагностика конъюнктивита, травм и воспалений глаз</li>
-              <li>Лечение катаракты и других возрастных заболеваний глаз</li>
-              <li>Неотложная помощь при травмах глаза</li>
-              <li>Офтальмология — отдельное направление среди узких специалистов клиники</li>
-              <li>Своевременное обращение снижает риск потери зрения у питомца</li>
-            </ul>
-          </div>
-          <div>
-            <div class="seo-box">
-              <h5>SEO-ключи</h5>
-              <div class="kw"><span>ветеринарный офтальмолог красноярск</span><span>лечение глаз у животных красноярск</span><span>конъюнктивит у кота красноярск</span><span>катаракта у собаки красноярск</span></div>
-              <div class="meta-line">Meta: Ветеринарная офтальмология в Красноярске — диагностика и лечение болезней глаз у кошек и собак. Клиника ЦентроВет, ул. Копылова, 44.</div>
-            </div>
-            <div class="cta-line">CTA: <b>«Записаться к офтальмологу»</b> → сайт / телефон</div>
-          </div>
-        </div>
-        <div style="padding:0 24px 24px;">
-          <div class="cover-box">
-            <h5>ТЗ на обложку</h5>
-            <div class="headline">«Зрение питомца — под контролем»</div>
-            <p>Белый фон, синяя плашка #42599E сбоку с простой иконкой глаза, заголовок чёрным жирным гротеском. Реальное фото питомца на приёме (тёплый свет, стиль фото сайта).</p>
-          </div>
-        </div>
-      </article>
-
+  <div class="card">
+    <div class="card-top"><div><span class="num">Новость 2 · дерматология</span><h3>Экспресс-диагностика кожных заболеваний в ЦентроВет: результат за 72 часа</h3></div><span class="purpose">Сервисный</span></div>
+    <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Лишай, зуд, выпадение шерсти — не мелочь: теперь в «ЦентроВет» можно получить результат экспресс-теста за 72 часа.</div>
+    <span class="thesis-lbl">Тезисы</span>
+    <ul class="thesis">
+      <li>Новая услуга клиники — экспресс-исследование на дерматофитии (грибковые заболевания кожи и лишай).<span class="src">сайт</span></li>
+      <li>Результат экспресс-теста готов в течение 72 часов.<span class="src">сайт</span></li>
+      <li>В клинике также диагностируют отодектоз (ушной клещ) и демодекоз у собак и кошек.<span class="src">сайт</span></li>
+      <li>Покраснения, зуд и выпадение шерсти — типичные жалобы, с которыми стоит обратиться к дерматологу.<span class="src">сайт</span></li>
+      <li>Препараты для кожи и шерсти подбираются по результатам диагностики, а не наугад.<span class="src">сайт</span></li>
+    </ul>
+    <div class="seo-box"><span class="lbl">SEO-блок</span>
+      <div class="meta-row"><span><b>H1 · </b>Дерматология в ЦентроВет: экспресс-диагностика кожных заболеваний за 72 часа</span></div>
+      <div class="meta-row"><span><b>Title · </b>Дерматология животных в Красноярске — экспресс-тест на лишай за 72 часа | ЦентроВет</span></div>
+      <div class="meta-row"><span><b>Description · </b>Дерматология для животных в Красноярске — экспресс-диагностика лишая за 72 часа, лечение отодектоза и демодекоза. Клиника ЦентроВет, ул. Копылова, 44.</span></div>
+      <div class="chips"><span class="chip-kw">дерматология животных красноярск</span><span class="chip-kw">ветеринарный дерматолог красноярск</span><span class="chip-kw">лишай у кошки красноярск</span><span class="chip-kw">лишай у собаки красноярск</span><span class="chip-kw">отодектоз у собаки красноярск</span><span class="chip-kw">демодекоз у собаки лечение красноярск</span><span class="chip-kw">кожная аллергия у собаки красноярск</span><span class="chip-kw">зуд и выпадение шерсти у кошки</span><span class="chip-kw">анализ на лишай для животных красноярск</span><span class="chip-kw">экспресс тест на лишай животных</span></div>
     </div>
-  </section>
-
-  <section id="stories">
-    <span class="eyebrow">05 · Сторис</span>
-    <h2>2 темы для сторис — 1 слайд</h2>
-    <p class="lede">Формат — один слайд на тему. Только сухие тезисы, зеркалят новости 1:1, без развёрнутых текстов.</p>
-
-    <div class="story-grid">
-
-      <article class="story-card">
-        <div class="story-card-title">Сторис 07 — Стоматология</div>
-        <div class="story-body">
-          <h4>Чистка и лечение зубов</h4>
-          <ul>
-            <li>Ультразвуковая чистка зубного камня</li>
-            <li>Лечение гингивита и пародонтита</li>
-            <li>Удаление проблемных зубов при показаниях</li>
-            <li>Приём совмещается с диагностикой клиники</li>
-          </ul>
-          <div class="story-design"><b>Дизайн слайда</b><br>Белый фон, синяя иконка-плашка #42599E (зуб/щётка), заголовок чёрным жирным гротеском, лапка-водяной знак #DAF6F7 декоративно.</div>
-        </div>
-      </article>
-
-      <article class="story-card">
-        <div class="story-card-title">Сторис 08 — Офтальмология</div>
-        <div class="story-body">
-          <h4>Диагностика и лечение глаз</h4>
-          <ul>
-            <li>Конъюнктивит, травмы, воспаления глаз</li>
-            <li>Лечение катаракты</li>
-            <li>Неотложная помощь при травмах глаза</li>
-            <li>Отдельное направление среди узких специалистов</li>
-          </ul>
-          <div class="story-design"><b>Дизайн слайда</b><br>Белый фон, синяя плашка #42599E сбоку с иконкой глаза, заголовок чёрным жирным гротеском, реальное фото питомца на приёме.</div>
-        </div>
-      </article>
-
+    <p class="cta-line"><b>CTA:</b> записывайся на дерматологический осмотр.</p>
+    <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+      <div class="thesis-cover">«Результат за 72 часа»</div>
+      <p>Композиция: белый фон, синяя плашка сбоку с акцентом на цифре «72 часа», заголовок чёрным жирным гротеском. Реальное фото питомца на приёме, тёплый свет, стиль фото сайта.</p>
+      <p>Цвета: плашка #42599E, заголовок #000000 на белом #FFFFFF.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="map">
-    <span class="eyebrow">06 · Карта тем</span>
-    <h2>Этап 3 — актуальный список <span class="current-badge">актуальный</span></h2>
-    <p class="lede">Служебная сводка. При следующем этапе сюда добавятся новые строки, этап 3 свернётся в архив.</p>
+<section id="cv-stories">
+  <div class="sec-head">
+    <span class="sec-num">04 · Сторис</span>
+    <h2>Темы для сторис</h2>
+    <p>2 темы, формат презентации. Один слайд — тезис, сухие факты и заметка по дизайну слайда, зеркалит новость 1:1, без обложки (постоянное правило клиента).</p>
+  </div>
+  <div class="period"><h3>Этап 4</h3><span class="pmeta">2 сторис · актуальный</span></div>
+  <div class="story-grid">
+    <div class="story-card"><div class="story-top"><div class="story-thesis">Диагностика новообразований</div><span class="slide-no">Сторис 1</span></div>
+      <div class="facts-line"><span class="fact-pill">Шишка, узелок, уплотнение — повод для осмотра</span><span class="fact-pill">Гистиоцитома у молодых собак</span><span class="fact-pill">Диагностика с лабораторией и УЗИ</span><span class="fact-pill">Своевременное обращение — основа прогноза</span></div>
+      <div class="design-note"><b>Дизайн слайда:</b> белый фон, синяя иконка-плашка (значок осмотра/лупы), заголовок чёрным жирным гротеском, лапка-водяной знак декоративно.</div></div>
+    <div class="story-card"><div class="story-top"><div class="story-thesis">Кожа и шерсть под контролем</div><span class="slide-no">Сторис 2</span></div>
+      <div class="facts-line"><span class="fact-pill">Экспресс-тест на лишай — 72 часа</span><span class="fact-pill">Диагностика отодектоза и демодекоза</span><span class="fact-pill">Лечение кожных аллергий</span><span class="fact-pill">Препараты по результатам диагностики</span></div>
+      <div class="design-note"><b>Дизайн слайда:</b> белый фон, синяя плашка сбоку с акцентом «72 часа», заголовок чёрным жирным гротеском, реальное фото питомца на приёме.</div></div>
+  </div>
+</section>
 
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>№</th><th>Формат</th><th>Тема</th><th>Угол</th></tr></thead>
-        <tbody>
-          <tr><td>13</td><td class="fmt">Новость</td><td>Стоматология: чистка зубов, лечение дёсен и удаление по показаниям</td><td>Экспертная</td></tr>
-          <tr><td>14</td><td class="fmt">Новость</td><td>Офтальмология: диагностика и лечение заболеваний глаз</td><td>Экспертная</td></tr>
-          <tr><td>15</td><td class="fmt">Сторис</td><td>Стоматология</td><td>Зеркалит №13</td></tr>
-          <tr><td>16</td><td class="fmt">Сторис</td><td>Офтальмология</td><td>Зеркалит №14</td></tr>
-        </tbody>
-      </table>
+<section id="cv-map">
+  <div class="sec-head"><span class="sec-num">05 · Карта тем</span><h2>Дорожная карта этапов</h2></div>
+
+  <details class="stage">
+    <summary>Этап 1 — знакомство, узкие специалисты, стационар, аптека</summary>
+    <div class="stage-body">
+      <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>ЦентроВет: узкие специалисты, стационар 24/7 и своя ветаптека</b>Имиджевая</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Кто мы</b>Зеркалит новость 1</span></div>
+      <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Хирург-ортопед, кардиолог, дерматолог и онколог — узкие специалисты</b>Экспертная</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Врачи</b>Зеркалит новость 2</span></div>
+      <div class="stage-item"><span class="fmt">Новость 3</span><span class="txt"><b>Стационар для животных: помощь в критическом состоянии круглосуточно</b>Экспертная</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 3</span><span class="txt"><b>Стационар</b>Зеркалит новость 3</span></div>
+      <div class="stage-item"><span class="fmt">Новость 4</span><span class="txt"><b>Ветеринарная аптека при клинике: препараты с учётом назначений врача</b>Сервисная</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 4</span><span class="txt"><b>Ветаптека</b>Зеркалит новость 4</span></div>
     </div>
+  </details>
 
-    <details class="history">
-      <summary>Пройденные этапы (1–2)</summary>
-      <div class="history-body tbl-plain">
-        <table>
-          <thead><tr><th>№</th><th>Формат</th><th>Тема</th><th>Угол</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td class="fmt">Новость</td><td>ЦентроВет: узкие специалисты, стационар 24/7 и своя ветаптека</td><td>Имиджевая</td></tr>
-            <tr><td>2</td><td class="fmt">Новость</td><td>Хирург-ортопед, кардиолог, дерматолог и онколог — узкие специалисты</td><td>Экспертная</td></tr>
-            <tr><td>3</td><td class="fmt">Новость</td><td>Стационар для животных: помощь в критическом состоянии круглосуточно</td><td>Экспертная</td></tr>
-            <tr><td>4</td><td class="fmt">Новость</td><td>Ветеринарная аптека при клинике: препараты с учётом назначений врача</td><td>Сервисная</td></tr>
-            <tr><td>5</td><td class="fmt">Сторис</td><td>Кто мы</td><td>Зеркалит №1</td></tr>
-            <tr><td>6</td><td class="fmt">Сторис</td><td>Врачи</td><td>Зеркалит №2</td></tr>
-            <tr><td>7</td><td class="fmt">Сторис</td><td>Стационар</td><td>Зеркалит №3</td></tr>
-            <tr><td>8</td><td class="fmt">Сторис</td><td>Ветаптека</td><td>Зеркалит №4</td></tr>
-            <tr><td>9</td><td class="fmt">Новость</td><td>Диагностика: УЗИ, рентген и экспресс-анализы в день обращения</td><td>Экспертная</td></tr>
-            <tr><td>10</td><td class="fmt">Новость</td><td>Профилактика: вакцинация, чипирование и стерилизация</td><td>Сервисная</td></tr>
-            <tr><td>11</td><td class="fmt">Сторис</td><td>Диагностика</td><td>Зеркалит №9</td></tr>
-            <tr><td>12</td><td class="fmt">Сторис</td><td>Профилактика</td><td>Зеркалит №10</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </details>
-  </section>
+  <details class="stage">
+    <summary>Этап 2 — диагностика и профилактика</summary>
+    <div class="stage-body">
+      <div class="stage-item"><span class="fmt">Новость 5</span><span class="txt"><b>Диагностика: УЗИ, рентген и экспресс-анализы в день обращения</b>Экспертная</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 5</span><span class="txt"><b>Диагностика</b>Зеркалит новость 5</span></div>
+      <div class="stage-item"><span class="fmt">Новость 6</span><span class="txt"><b>Профилактика: вакцинация, чипирование и стерилизация</b>Сервисная</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 6</span><span class="txt"><b>Профилактика</b>Зеркалит новость 6</span></div>
+    </div>
+  </details>
+
+  <details class="stage">
+    <summary>Этап 3 — стоматология и офтальмология</summary>
+    <div class="stage-body">
+      <div class="stage-item"><span class="fmt">Новость 7</span><span class="txt"><b>Стоматология: чистка зубов, лечение дёсен и удаление по показаниям</b>Экспертная</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 7</span><span class="txt"><b>Стоматология</b>Зеркалит новость 7</span></div>
+      <div class="stage-item"><span class="fmt">Новость 8</span><span class="txt"><b>Офтальмология: диагностика и лечение заболеваний глаз</b>Экспертная</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 8</span><span class="txt"><b>Офтальмология</b>Зеркалит новость 8</span></div>
+    </div>
+  </details>
+
+  <details class="stage" open>
+    <summary>Этап 4 — онкология и дерматология <span class="badge actual">Актуальный</span></summary>
+    <div class="stage-body">
+      <div class="stage-item"><span class="fmt">Новость 9</span><span class="txt"><b>Онкология: своевременная диагностика новообразований у собак и кошек</b>Экспертная</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 9</span><span class="txt"><b>Диагностика новообразований</b>Зеркалит новость 9</span></div>
+      <div class="stage-item"><span class="fmt">Новость 10</span><span class="txt"><b>Дерматология: экспресс-диагностика кожных заболеваний за 72 часа</b>Сервисная</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 10</span><span class="txt"><b>Кожа и шерсть под контролем</b>Зеркалит новость 10</span></div>
+    </div>
+  </details>
+</section>
+</div></div>
 
 </main>
-<footer>
-  <div>ЦентроВет · Красноярск</div>
-  <div class="src-links"><a href="https://centrovet.ru/">centrovet.ru</a> · <a href="https://2gis.ru/krasnoyarsk/firm/985690700643172">2ГИС</a> · <a href="https://krasnoyarsk.zoon.ru/vet/veterinarnaya_klinika_tsentrovet_na_ulitse_kopylova_44/">Zoon</a> · скриншоты сайта, предоставленные компанией</div>
-</footer>
-
+<script>
+const NAV={
+ analytics:[['summary','Итог'],['coverage','Услуги vs темы'],['why','Причины'],['demand','Спрос'],['market','Рынок'],['strategy','Стратегия'],['method','Методика']],
+ content:[['company','Компания'],['brandbook','Брендбук'],['cycle','Логика цикла'],['news','Новости'],['stories','Сторис'],['map','Карта тем']]};
+const sub=document.getElementById('subnav');let st={co:'cv',view:'analytics'};
+function show(co,view,scroll){
+  if(co!=='cv')co='cv'; if(!NAV[view])view='analytics'; st={co,view};
+  document.querySelectorAll('.view').forEach(el=>{el.hidden=!(el.dataset.co===co&&el.dataset.view===view)});
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.go===view?'true':'false'));
+  sub.innerHTML=NAV[view].map(([id,t])=>`<button type="button" data-to="${co}-${id}">${t}</button>`).join('');
+  const h=co+'-'+view; if(location.hash.slice(1)!==h){try{history.replaceState(null,'','#'+h)}catch(e){}}
+  if(scroll)window.scrollTo({top:0});
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){show(st.co,g.dataset.go,true);return}
+  const t=e.target.closest('[data-to]');if(t){const el=document.getElementById(t.dataset.to);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});sub.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))}
+});
+function fromHash(s){const [co,view]=location.hash.slice(1).split('-');show(co,view,s)}
+window.addEventListener('hashchange',()=>fromHash(true));
+fromHash(false);
+</script>
 </body>
 </html>
