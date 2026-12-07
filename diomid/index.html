@@ -1,483 +1,484 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Проект «Диомид»</title>
+<title>Диомид — ТЗ, этапы 2–3</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* HDR Group project site: navy deck, gold hairlines, one sticky bar with view tabs + section chips; two views (Аналитика / Контент-план) */
 :root{
   color-scheme:dark;
   --bg:#0F1B2D; --panel:#16263E; --panel-2:#1B2E4A; --sunk:#0C1626;
   --ink:#EEF1F5; --ink-2:#B8C2CF; --ink-3:#8794A6;
   --line:rgba(152,161,172,.20); --gold-line:rgba(227,192,138,.30);
   --gold:#E3C08A; --gold-2:#D9B870; --bronze:#B89A5A; --gold-soft:rgba(227,192,138,.10);
-  --crit:#F08A7E; --crit-soft:rgba(240,138,126,.13); --warn:#E8B65F; --warn-soft:rgba(232,182,95,.13); --good:#7FCBA4; --good-soft:rgba(127,203,164,.13);
+  --crit:#F08A7E; --crit-soft:rgba(240,138,126,.13); --good:#7FCBA4; --good-soft:rgba(127,203,164,.13); --warn:#E8B65F; --warn-soft:rgba(232,182,95,.13);
   --f-mark:'EB Garamond',Georgia,serif; --f-display:'Montserrat',system-ui,sans-serif; --f-body:'Manrope',system-ui,-apple-system,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--sunk)}
 h1,h2,h3{margin:0;text-wrap:balance}
 h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em}
 a{color:var(--gold)}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.mono{font-family:var(--f-mono)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,22,38,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold-line)}
-.bar-in,.subnav-in,.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding-block:12px}
-.id{display:flex;align-items:center;gap:14px;min-width:0}
+.bar-in,.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{display:flex;align-items:center;gap:18px;padding-block:12px;min-width:0}
+.id{display:flex;align-items:center;gap:14px;flex-shrink:0}
 .mark{font-family:var(--f-mark);font-weight:600;color:var(--gold);font-size:17px;letter-spacing:.32em;white-space:nowrap}
 .mark i{font-style:normal;color:var(--bronze);margin:0 .05em}
 .mark small{font-size:12.5px;letter-spacing:.42em;color:var(--ink-2);margin-left:.4em}
 .id .sep{width:1px;height:22px;background:var(--gold-line)}
-.co{font:600 14px var(--f-display);color:var(--gold);border:1px solid var(--gold-line);background:var(--gold-soft);border-radius:8px;padding:6px 12px;white-space:nowrap}
-.tabs{display:flex;gap:4px;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:4px}
-.tabs button{font:600 13.5px var(--f-body);color:var(--ink-2);background:none;border:0;border-radius:7px;padding:7px 14px;cursor:pointer;white-space:nowrap}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected="true"]{background:var(--gold);color:#16263E}
-.subnav{border-top:1px solid var(--line)}
-.subnav-in{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
-.subnav-in::-webkit-scrollbar{display:none}
-.subnav button{font:500 12.5px var(--f-mono);color:var(--ink-3);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap}
-.subnav button:hover,.subnav button.on{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
-@media(max-width:640px){.bar-in{gap:10px}.tabs{width:100%}.tabs button{flex:1;padding:7px 6px}.id .sep{display:none}.id{width:100%;justify-content:space-between}}
-@media(max-width:380px){.mark{font-size:15px;letter-spacing:.24em}.mark small{display:none}}
-main section,main header.top,main .hero{scroll-margin-top:150px}
-main section{padding-block:48px;border-bottom:1px solid var(--line)}
+.id b{font-family:var(--f-display);font-weight:600;font-size:14.5px;white-space:nowrap}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font:500 12.5px var(--f-mono);color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap;text-decoration:none}
+.nav a:hover{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
+@media(max-width:640px){.bar-in{flex-wrap:wrap;gap:10px}.id .sep,.id b{display:none}.nav{width:100%}}
+main section{padding-block:48px;border-bottom:1px solid var(--line);scroll-margin-top:72px}
 main section:last-of-type{border-bottom:0}
+.hero{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);display:block;margin-bottom:12px}
-.vc .hero{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
-.vc .hero h1{font-size:clamp(26px,4vw,40px);line-height:1.12;max-width:22ch}
-.vc .lead{margin:14px 0 0;max-width:62ch;color:var(--ink-2);font-size:16.5px}
-.vc .factgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:30px}
-.vc .fact{background:var(--panel);padding:16px 18px;min-width:0}
-.vc .fact .k{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
-.vc .fact .v{margin-top:6px;font:700 15.5px var(--f-display)}
-.vc .fact .v small{display:block;font:500 13px var(--f-body);color:var(--ink-2);margin-top:3px}
-.vc .sec-head{margin-bottom:26px;display:grid;gap:6px;max-width:70ch}
-.vc .sec-num{font-family:var(--f-mono);font-size:12px;color:var(--gold);font-weight:600}
-.vc .sec-head h2{font-size:clamp(22px,3vw,28px)}
-.vc .sec-head p{margin:0;color:var(--ink-2)}
-.vc .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.vc .swatch{border-radius:12px;padding:18px 16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line)}
-.vc .swatch .role{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
-.vc .swatch .name{font-weight:700;font-size:14.5px;margin-top:5px}
-.vc .swatch .hex{font-family:var(--f-mono);font-size:12.5px;margin-top:3px;opacity:.85}
-.vc .cycle{display:grid;gap:12px}
-.vc .cycle-row{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.vc .cycle-row .tag{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--gold);white-space:nowrap;padding-top:3px;min-width:60px}
-.vc .cycle-row p{margin:0;font-size:15px;min-width:0}
-.vc .tone-banner{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:10px;padding:13px 16px;font-size:14px;color:var(--ink-2)}
-.vc .tone-banner b{color:var(--ink)}
-.vc .period{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:30px;padding-bottom:10px;border-bottom:1px solid var(--gold-line)}
-.vc .period h3{font:700 19px var(--f-display);color:var(--gold)}
-.vc .pmeta{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
-.vc .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:18px}
-.vc .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.vc .card-top>div{min-width:0}
-.vc .num{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.vc .card h3{font:700 20px/1.3 var(--f-display);max-width:46ch;margin-top:6px}
-.vc .purpose{font-family:var(--f-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:5px 11px;white-space:nowrap}
-.vc .intro{margin-top:16px;font-size:15px;padding:14px 16px;background:var(--sunk);border-radius:10px;border-left:3px solid var(--gold)}
-.vc .intro .lbl,.vc .thesis-lbl,.vc .seo-box .lbl,.vc .cover-box .lbl{display:block;font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:8px}
-.vc .intro .lbl{color:var(--gold)}
-.vc .thesis-lbl{color:var(--ink-3);margin-top:18px}
-.vc .thesis{margin:0;padding:0;list-style:none;display:grid;gap:9px}
-.vc .thesis li{position:relative;padding-left:20px;font-size:15px}
-.vc .thesis li::before{content:"";position:absolute;left:2px;top:.65em;width:8px;height:1px;background:var(--gold)}
-.vc .src{display:inline-block;margin-left:8px;font-family:var(--f-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:1px 6px;vertical-align:1px;white-space:nowrap}
-.vc .seo-box{margin-top:18px;padding:14px 16px;background:var(--sunk);border:1px solid var(--line);border-radius:10px}
-.vc .seo-box .lbl{color:var(--ink-3)}
-.vc .meta-row{display:grid;margin-bottom:8px;font-size:14px;color:var(--ink-2)}
-.vc .meta-row b{color:var(--gold-2);font-weight:600;font-size:12px}
-.vc .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.vc .chip-kw{font-family:var(--f-mono);font-size:11.5px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--ink-2)}
-.vc .cta-line{margin:14px 0 0;font-size:14px;color:var(--ink-2)}
-.vc .cta-line b{color:var(--ink)}
-.vc .cover-box{margin-top:16px;padding:16px 18px;border-radius:10px;border:1px dashed var(--gold-line)}
-.vc .cover-box .lbl{color:var(--gold)}
-.vc .thesis-cover{font:700 17px var(--f-display);margin-bottom:8px}
-.vc .cover-box p{margin:0 0 6px;font-size:14px;color:var(--ink-2)}
-.vc .cover-box p:last-child{margin-bottom:0}
-.vc .story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
-.vc .story-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;min-width:0;display:flex;flex-direction:column;gap:14px}
-.vc .story-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
-.vc .story-thesis{font:700 18px/1.25 var(--f-display);min-width:0}
-.vc .slide-no{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);white-space:nowrap;padding-top:3px}
-.vc .facts-line{display:flex;flex-wrap:wrap;gap:8px}
-.vc .fact-pill{font-family:var(--f-mono);font-size:12px;background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
-.vc .design-note{margin-top:auto;padding:12px 14px;background:var(--sunk);border-radius:9px;font-size:14px;color:var(--ink-2)}
-.vc .design-note b{color:var(--gold-2);font-weight:600}
-.vc details.stage{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:14px;overflow:hidden}
-.vc details.stage[open]{border-color:var(--gold-line)}
-.vc details.stage summary{cursor:pointer;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font:700 15.5px var(--f-display)}
-.vc details.stage summary::-webkit-details-marker{display:none}
-.vc .badge{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
-.vc .badge.actual{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
-.vc .stage-body{padding:4px 20px 20px;display:grid;border-left:1px solid var(--gold-line);margin-left:28px}
-.vc .stage-item{font-size:14px;color:var(--ink-2);display:flex;gap:12px;padding:8px 0}
-.vc .stage-item .fmt{font-family:var(--f-mono);font-size:10.5px;color:var(--gold);font-weight:600;white-space:nowrap;padding-top:2px;min-width:78px}
-.vc .stage-item .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.vc .stage-item .txt b{color:var(--ink);font-weight:600}
-@media(max-width:640px){.vc .card{padding:20px 18px}.vc .story-grid{grid-template-columns:1fr}.vc .cycle-row{flex-direction:column;gap:6px}.vc .stage-body{margin-left:12px}.vc .stage-item{flex-direction:column;gap:2px}}
-.va header.top{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
-.va header.top h1{font-size:clamp(26px,4vw,40px);line-height:1.15;max-width:24ch}
-.va header.top p{max-width:66ch;color:var(--ink-2);margin:14px 0 0}
-.va .sh{display:grid;gap:8px;margin-bottom:24px;max-width:72ch}
-.va .sh h2{font-size:clamp(20px,2.6vw,26px);line-height:1.25}
-.va .sh p{margin:0;color:var(--ink-2)}
-.va h3{font:700 17px var(--f-display);margin:30px 0 12px}
-.va .num{font-variant-numeric:tabular-nums}
-.va .verdicts{display:grid;gap:10px}
-.va .v{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.va .v p{margin:0;min-width:0;color:var(--ink-2)}
-.va .v p b{display:block;margin-bottom:2px;color:var(--ink)}
-@media(max-width:520px){.va .v{grid-template-columns:1fr;gap:8px}.va .v .pill{justify-self:start}}
-.va .pill{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
-.va .pill.crit{color:var(--crit);background:var(--crit-soft)} .va .pill.warn{color:var(--warn);background:var(--warn-soft)} .va .pill.good{color:var(--good);background:var(--good-soft)} .va .pill.info{color:var(--ink-2);background:var(--line)}
-.va .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--gold-line);border:1px solid var(--gold-line);border-radius:12px;overflow:hidden;margin-top:28px}
-.va .kpi{background:var(--panel);padding:16px 18px;min-width:0}
-.va .kpi .k{font-size:12.5px;color:var(--ink-3)}
-.va .kpi .n{font:700 26px var(--f-display);margin-top:4px;font-variant-numeric:tabular-nums;color:var(--gold)}
-.va .kpi .s{font-size:13px;color:var(--ink-2)}
-.va .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.va table{border-collapse:collapse;width:100%;font-size:14.5px}
-.va th,.va td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-.va th{font:600 11.5px var(--f-mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;background:var(--sunk);white-space:nowrap}
-.va tr:last-child td{border-bottom:0}
-.va td.r,.va th.r{text-align:right}
-.va td.me{background:var(--gold-soft);color:var(--gold);font-weight:600}
-.va td .sub{font-size:13px;color:var(--ink-3)}
-.va td.nw{white-space:nowrap}
-.va .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
-@media(max-width:400px){.va .two{grid-template-columns:1fr}}
-.va .note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
-.va .note h3{margin:0 0 8px;font-size:15.5px}
-.va .note ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--ink-2)}
-.va .note li b{color:var(--ink)}
-.va .small{font-size:14px;color:var(--ink-2);max-width:78ch}
-.va .src{display:grid;gap:6px;font-size:14px}
+.hero h1{font-size:clamp(26px,4vw,40px);line-height:1.12;max-width:24ch}
+.lead{margin:14px 0 0;max-width:64ch;color:var(--ink-2);font-size:16.5px}
+.factgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:30px}
+.fact{background:var(--panel);padding:16px 18px;min-width:0}
+.fact .k{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.fact .v{margin-top:6px;font:700 15.5px var(--f-display)}
+.fact .v small{display:block;font:500 13px var(--f-body);color:var(--ink-2);margin-top:3px}
+.sec-head{margin-bottom:26px;display:grid;gap:6px;max-width:72ch}
+.sec-num{font-family:var(--f-mono);font-size:12px;color:var(--gold);font-weight:600}
+.sec-head h2{font-size:clamp(22px,3vw,28px)}
+.sec-head p{margin:0;color:var(--ink-2)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11.5px var(--f-mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;background:var(--sunk);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td .sub2{display:block;font-size:13px;color:var(--ink-3)}
+.pill{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill.good{color:var(--good);background:var(--good-soft)} .pill.crit{color:var(--crit);background:var(--crit-soft)} .pill.info{color:var(--ink-2);background:var(--line)} .pill.warn{color:var(--warn);background:var(--warn-soft)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--gold-line);border:1px solid var(--gold-line);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.kpi{background:var(--panel);padding:16px 18px;min-width:0}
+.kpi .k{font-size:12.5px;color:var(--ink-3)}
+.kpi .n{font:700 24px var(--f-display);margin-top:4px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.kpi .n s{color:var(--ink-3);font-weight:600;font-size:17px;text-decoration:none;margin-right:6px}
+.small{font-size:14px;color:var(--ink-2);max-width:78ch;margin:12px 0 0}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.swatch{border-radius:12px;padding:18px 16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line)}
+.swatch .role{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.swatch .name{font-weight:700;font-size:14.5px;margin-top:5px}
+.swatch .hex{font-family:var(--f-mono);font-size:12.5px;margin-top:3px;opacity:.85}
+.cycle{display:grid;gap:12px}
+.cycle-row{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.cycle-row .tag{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--gold);white-space:nowrap;padding-top:3px;min-width:64px}
+.cycle-row p{margin:0;font-size:15px;min-width:0}
+details.prev{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:14px}
+details.prev summary{cursor:pointer;padding:14px 18px;list-style:none;font:700 15px var(--f-display);color:var(--ink-2)}
+details.prev summary::-webkit-details-marker{display:none}
+details.prev .cycle{padding:0 18px 18px}
+details.prev .cycle-row{background:var(--sunk)}
+.tone-banner{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:10px;padding:13px 16px;font-size:14px;color:var(--ink-2)}
+.tone-banner b{color:var(--ink)}
+.period{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:30px;padding-bottom:10px;border-bottom:1px solid var(--gold-line)}
+.period h3{font:700 19px var(--f-display);color:var(--gold)}
+.pmeta{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:18px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.card-top>div{min-width:0}
+.num{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.card h3{font:700 20px/1.3 var(--f-display);max-width:46ch;margin-top:6px}
+.purpose{font-family:var(--f-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.intro{margin-top:16px;font-size:15px;padding:14px 16px;background:var(--sunk);border-radius:10px;border-left:3px solid var(--gold)}
+.lbl{display:block;font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:8px;color:var(--ink-3)}
+.intro .lbl,.cover-box .lbl{color:var(--gold)}
+.thesis-lbl{margin-top:18px}
+.thesis{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.thesis li{position:relative;padding-left:20px;font-size:15px}
+.thesis li::before{content:"";position:absolute;left:2px;top:.65em;width:8px;height:1px;background:var(--gold)}
+.src{display:inline-block;margin-left:8px;font-family:var(--f-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:1px 6px;vertical-align:1px;white-space:nowrap}
+.seo-box{margin-top:18px;padding:14px 16px;background:var(--sunk);border:1px solid var(--line);border-radius:10px}
+.meta-row{margin-bottom:8px;font-size:14px;color:var(--ink-2)}
+.meta-row b{color:var(--gold-2);font-weight:600;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip-kw{font-family:var(--f-mono);font-size:11.5px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--ink-2)}
+.cta-line{margin:14px 0 0;font-size:14.5px;color:var(--ink-2);padding:12px 14px;border:1px solid var(--gold-line);border-radius:10px}
+.cta-line b{color:var(--gold)}
+.legal{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--good-soft);font-size:13.5px;color:var(--ink-2)}
+.legal .lbl{color:var(--good)}
+.legal ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.link-box{margin-top:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.link-box b{color:var(--ink)}
+.qline{display:block;margin-top:8px;font-family:var(--f-mono);font-size:12px;color:var(--gold-2)}
+.cover-box{margin-top:16px;padding:16px 18px;border-radius:10px;border:1px dashed var(--gold-line)}
+.thesis-cover{font:700 17px var(--f-display);margin-bottom:8px}
+.cover-box p{margin:0 0 6px;font-size:14px;color:var(--ink-2)}
+.cover-box p:last-child{margin-bottom:0}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.story-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.story-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.story-thesis{font:700 18px/1.25 var(--f-display);min-width:0}
+.slide-no{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);white-space:nowrap;padding-top:3px}
+.facts-line{display:flex;flex-wrap:wrap;gap:8px}
+.fact-pill{font-family:var(--f-mono);font-size:12px;background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.story-cta{font-size:14px;color:var(--ink)}
+.story-cta b{color:var(--gold);font-weight:600}
+.design-note{margin-top:auto;padding:12px 14px;background:var(--sunk);border-radius:9px;font-size:14px;color:var(--ink-2)}
+.design-note b{color:var(--gold-2);font-weight:600}
+details.stage{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:14px;overflow:hidden}
+details.stage[open]{border-color:var(--gold-line)}
+details.stage summary{cursor:pointer;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font:700 15.5px var(--f-display)}
+details.stage summary::-webkit-details-marker{display:none}
+.badge{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.badge.actual{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
+.badge.next{background:var(--line);color:var(--ink-2)}
+.badge.done{background:var(--good-soft);color:var(--good)}
+.stage-body{padding:4px 20px 20px;display:grid;border-left:1px solid var(--gold-line);margin-left:28px}
+.stage-item{font-size:14px;color:var(--ink-2);display:flex;gap:12px;padding:8px 0}
+.stage-item .fmt{font-family:var(--f-mono);font-size:10.5px;color:var(--gold);font-weight:600;white-space:nowrap;padding-top:2px;min-width:78px}
+.stage-item .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.stage-item .txt b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.card{padding:20px 18px}.story-grid{grid-template-columns:1fr}.cycle-row{flex-direction:column;gap:6px}.stage-body{margin-left:12px}.stage-item{flex-direction:column;gap:2px}}
 </style>
 </head>
 <body>
 <div class="bar">
   <div class="bar-in">
-    <div class="id"><span class="mark">H<i>|</i>D<i>|</i>R<small>GROUP</small></span><span class="sep"></span><span class="co">Диомид</span></div>
-    <div class="tabs" role="tablist" aria-label="Разделы проекта">
-      <button type="button" role="tab" data-go="analytics">Аналитика</button>
-      <button type="button" role="tab" data-go="content">Контент-план</button>
-    </div>
+    <div class="id"><span class="mark">H<i>|</i>D<i>|</i>R<small>GROUP</small></span><span class="sep"></span><b>Диомид · Пермь</b></div>
+    <nav class="nav" aria-label="Разделы ТЗ">
+      <a href="#company">Компания</a><a href="#positions">Позиции</a><a href="#brandbook">Брендбук</a><a href="#cycle">Логика цикла</a><a href="#news">Новости</a><a href="#stories">Сторис</a><a href="#map">Карта тем</a>
+    </nav>
   </div>
-  <div class="subnav"><div class="subnav-in" id="subnav"></div></div>
 </div>
-<main>
-<div class="view va" id="v-analytics" data-view="analytics" hidden><div class="wrap">
-<header class="top" id="a-top">
-  <span class="eyebrow">Пермь · стоматология · ул. Попова, 23 · замер 05.11.2026</span>
-  <h1>Где «Диомид» не видно на Картах и кто стоит выше</h1>
-  <p>Карточка стоматологии «Диомид» на ул. Попова, 23. Позиции на Яндекс Картах по 7 целевым запросам и соседи по выдаче в центре Перми.</p>
-</header>
 
-<section id="a-summary">
-  <div class="sh"><h2>Коротко</h2></div>
-  <div class="verdicts">
-    <div class="v"><span class="pill crit">нет в выдаче</span><p><b>Ни одного попадания в первую пятёрку из 7 запросов</b>«стоматология», «лечение зубов», «имплантация зубов», «протезирование зубов», «брекеты», «детская стоматология», «профессиональная чистка зубов» — карточки «Диомида» на Попова, 23 нет в первой пятёрке ни по одному.</p></div>
-    <div class="v"><span class="pill warn">слабо</span><p><b>Оценок в 7–10 раз меньше, чем у лидеров выдачи</b>У «Диомида» на Попова 133 оценки. У «Дельты» — 1 422, у «Стоматологии АС» — 1 440, у «Практики» — 922, у «Софии-Денты» на Советской — 712.</p></div>
-    <div class="v"><span class="pill info">выдача</span><p><b>Лидеры показывают акцию прямо в выдаче</b>«Дельта» — бесплатная консультация с планом лечения и снимком, «Практика» — гигиена «3=4», «Стоматология АС» — имплантация челюсти «под ключ». Эти предложения видны в списке ещё до открытия карточки.</p></div>
-    <div class="v"><span class="pill good">есть основа</span><p><b>У «Диомида» те же поводы, но они не названы в новостях</b>На сайте действуют бесплатная диагностика с 3D-снимком, гигиена AirFlow за 5 900 ₽, бесплатная консультация хирурга-имплантолога и ортопеда. Отдельных новостей под эти запросы на карточке нет.</p></div>
-  </div>
-  <div class="kpis">
-    <div class="kpi"><div class="k">Рейтинг, ул. Попова, 23</div><div class="n">4,8</div><div class="s">133 оценки · 80 отзывов</div></div>
-    <div class="kpi"><div class="k">Запросов в первой пятёрке</div><div class="n">0 из 7</div><div class="s">поиск по Перми</div></div>
-    <div class="kpi"><div class="k">Новостей на карточке</div><div class="n">83</div><div class="s">последние — 29 октября 2026</div></div>
-    <div class="kpi"><div class="k">Оценок у лидера выдачи</div><div class="n">1 422</div><div class="s">«Дельта», Петропавловская, 63</div></div>
-  </div>
-</section>
-
-<section id="a-maps">
-  <div class="sh"><h2>Позиции на Яндекс Картах</h2><p>Поиск по Перми без геолокации, 05.11.2026. Показана первая пятёрка выдачи.</p></div>
-  <div class="tbl"><table>
-    <thead><tr><th>Запрос</th><th class="r">Диомид</th><th>Первая пятёрка</th></tr></thead>
-    <tbody>
-      <tr><td>стоматология</td><td class="r">нет</td><td>Дельта, Практика, Стоматология АС, Стоматологический центр «Мама», Моя стоматология</td></tr>
-      <tr><td>лечение зубов</td><td class="r">нет</td><td>Дельта, Практика, София-Дента, Ваш Доктор, Костамед</td></tr>
-      <tr><td>имплантация зубов</td><td class="r">нет</td><td>Дельта, Практика, СтоматЦентр, Мир улыбок, София-Дента</td></tr>
-      <tr><td>протезирование зубов</td><td class="r">нет</td><td>Дельта, Практика, София-Дента, Стоматология АС, София-Дента (ш. Космонавтов)</td></tr>
-      <tr><td>брекеты</td><td class="r">нет</td><td>Дельта, Практика, Серебренников, СтоматЦентр, София-Дента</td></tr>
-      <tr><td>детская стоматология</td><td class="r">нет</td><td>Практика, София-Дента, София-Дента (ш. Космонавтов), Дельта, City Dental Clinic</td></tr>
-      <tr><td>профессиональная чистка зубов</td><td class="r">нет</td><td>Дельта, Практика, София-Дента, София-Дента (ш. Космонавтов), Эстет</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>Соседи по выдаче в центре Перми</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Карточка</th><th class="r">Рейтинг</th><th class="r">Оценки</th><th>Адрес</th><th>Что видно в выдаче</th></tr></thead>
-    <tbody>
-      <tr><td><b>Диомид</b></td><td class="r num me">4,8</td><td class="r num me">133</td><td>ул. Попова, 23</td><td><span class="sub">в первой пятёрке не показывается</span></td></tr>
-      <tr><td>Дельта</td><td class="r num">5,0</td><td class="r num">1 422</td><td>ул. Петропавловская, 63</td><td><span class="sub">консультация + план лечения + снимок = 0 ₽</span></td></tr>
-      <tr><td>Стоматология АС</td><td class="r num">5,0</td><td class="r num">1 440</td><td>Комсомольский пр-т, 38А</td><td><span class="sub">имплантация челюсти «под ключ»</span></td></tr>
-      <tr><td>Практика</td><td class="r num">5,0</td><td class="r num">922</td><td>Комсомольский пр-т, 28А</td><td><span class="sub">гигиена «3=4»</span></td></tr>
-      <tr><td>София-Дента</td><td class="r num">5,0</td><td class="r num">712</td><td>ул. Советская, 39</td><td><span class="sub">круглосуточно</span></td></tr>
-      <tr><td>Мир улыбок</td><td class="r num">5,0</td><td class="r num">310</td><td>ул. Екатерининская, 165</td><td><span class="sub">—</span></td></tr>
-      <tr><td>Стоматологический центр «Мама»</td><td class="r num">4,4</td><td class="r num">243</td><td>ул. Екатерининская, 141</td><td><span class="sub">цена услуги в выдаче</span></td></tr>
-      <tr><td>Серебренников</td><td class="r num">4,9</td><td class="r num">105</td><td>ул. Ленина, 65</td><td><span class="sub">цена брекетов в выдаче</span></td></tr>
-      <tr><td>City Dental Clinic</td><td class="r num">4,7</td><td class="r num">1 247</td><td>ул. Газеты Звезда, 14</td><td><span class="sub">—</span></td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="two">
-    <div class="note"><h3>Почему соседи выше</h3><ul>
-      <li><b>Оценки.</b> У четырёх лидеров от 712 до 1 440 оценок против 133 на Попова.</li>
-      <li><b>Предложение в выдаче.</b> Бесплатная консультация, гигиена, имплантация «под ключ» видны в списке.</li>
-      <li><b>Услуга названа словами.</b> У «Практики», «Серебренникова» и «Мамы» в выдаче подтягивается конкретная услуга с ценой.</li>
-    </ul></div>
-    <div class="note"><h3>Что это значит для текстов</h3><ul>
-      <li>Отдельная новость под каждый запрос: гигиена, имплантация, лечение под микроскопом, брекеты.</li>
-      <li>В первом абзаце — «стоматология», «Пермь», «ул. Попова» и название услуги так, как его ищут.</li>
-      <li>Акции сайта называть числом и сроком: 5 900 ₽, 0 ₽, до 30.11.2026.</li>
-    </ul></div>
-  </div>
-</section>
-
-<section id="a-method">
-  <div class="sh"><h2>Как мерили</h2></div>
-  <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:6px">
-    <li>Яндекс Карты: поиск по Перми 05.11.2026 без геолокации, первая пятёрка выдачи; рейтинги и оценки — из выдачи.</li>
-  </ul>
-  <h3>Источники</h3>
-  <div class="src">
-    <a href="https://yandex.ru/maps/-/CXr2jDOd" target="_blank" rel="noopener">«Диомид», ул. Попова, 23 — Яндекс Карты</a>
-    <a href="https://стоматолог-пермь.рф/" target="_blank" rel="noopener">стоматолог-пермь.рф</a>
-  </div>
-</section>
-</div></div>
-
-<div class="view vc" id="v-content" data-view="content" hidden><div class="wrap">
-<section class="hero" id="c-company">
-  <span class="eyebrow">Стоматология · Пермь · ул. Попова, 23</span>
-  <h1>«Диомид» — ТЗ на контент, этап 1</h1>
-  <p class="lead">4 новости с обложкой и 4 сторис в формате презентации, один слайд. Публикация — карточка компании «Диомид» на Яндекс Картах (ул. Попова, 23) и в 2ГИС.</p>
-  <div class="factgrid">
-    <div class="fact"><div class="k">Компания</div><div class="v">Сеть стоматологических клиник «Диомид»</div></div>
-    <div class="fact"><div class="k">Филиалы</div><div class="v">5 стоматологий в Перми <small>Газеты Звезда, 1905 года, Попова, Адмирала Ушакова, Уинская</small></div></div>
-    <div class="fact"><div class="k">Карточка</div><div class="v">ул. Попова, 23</div></div>
-    <div class="fact"><div class="k">Режим работы</div><div class="v">Пн–сб 08:30–20:30 <small>вс 10:00–16:00</small></div></div>
-    <div class="fact"><div class="k">Опыт</div><div class="v">30 лет лечения пациентов <small>1996 – 2026</small></div></div>
-    <div class="fact"><div class="k">Направления</div><div class="v">Терапия, хирургия, имплантация <small>ортодонтия, эндодонтия, эстетика</small></div></div>
-    <div class="fact"><div class="k">Имплантаты</div><div class="v">Straumann (Швейцария) <small>Medentika (Германия)</small></div></div>
-    <div class="fact"><div class="k">Сайт</div><div class="v mono">стоматолог-пермь.рф</div></div>
-  </div>
-</section>
-
-<section id="c-brandbook">
-  <div class="sec-head">
-    <span class="sec-num">01 · Мини-брендбук</span>
-    <h2>Фирменный стиль «Диомида» на Попова</h2>
-    <p>Цвета обложек и слайдов взяты из интерьера филиала на ул. Попова после ремонта: графитовый, серый, белый и чёрный.</p>
-  </div>
-  <div class="swatches">
-    <div class="swatch" style="background:#3A3D42;color:#FFFFFF;border-color:#3A3D42"><div class="role">Основной</div><div class="name">Графитовый</div><div class="hex">#3A3D42</div></div>
-    <div class="swatch" style="background:#A7AAAE;color:#111111;border-color:#A7AAAE"><div class="role">Второстепенный</div><div class="name">Серый</div><div class="hex">#A7AAAE</div></div>
-    <div class="swatch" style="background:#FFFFFF;color:#111111;border-color:#FFFFFF"><div class="role">Фоновый</div><div class="name">Белый</div><div class="hex">#FFFFFF</div></div>
-    <div class="swatch" style="background:#111111;color:#FFFFFF;border-color:#3a3a3a"><div class="role">Текстовый</div><div class="name">Чёрный</div><div class="hex">#111111</div></div>
-  </div>
-</section>
-
-<section id="c-cycle">
-  <div class="sec-head">
-    <span class="sec-num">02 · Логика цикла</span>
-    <h2>Последовательность тем этапа</h2>
-    <p>Этап закрывает запросы, по которым карточки нет в первой пятёрке. Гигиена и имплантация идут первыми, пока действуют акции до 30 ноября.</p>
-  </div>
-  <div class="cycle">
-    <div class="cycle-row"><div class="tag">12.11</div><p>Профессиональная гигиена AirFlow за 5 900 ₽ и абонемент на гигиену.</p></div>
-    <div class="cycle-row"><div class="tag">19.11</div><p>Имплантация на Straumann (Швейцария) и Medentika (Германия), бесплатная консультация хирурга-имплантолога и ортопеда со снимком.</p></div>
-    <div class="cycle-row"><div class="tag">26.11</div><p>Лечение зубов под микроскопом: эндодонтия, сложные каналы, повторное лечение.</p></div>
-    <div class="cycle-row"><div class="tag">03.12</div><p>Брекеты, элайнеры, капы и ритейнеры.</p></div>
-  </div>
-</section>
-
-<section id="c-news">
-  <div class="sec-head">
-    <span class="sec-num">03 · Новости</span>
-    <h2>Темы для новостных публикаций</h2>
-    <p>4 темы с обложкой. Публикация — карточка компании «Диомид» на Яндекс Картах и 2ГИС.</p>
-  </div>
-  <div class="tone-banner"><b>Тон текстов:</b> обращение на «вы», как на сайте компании. Вступление от лица компании, дальше факты по теме. Факты в тезисах приведены дословно по источнику, указанному у каждого тезиса. В тексте нет телефона, e-mail, ссылок, превосходных степеней и обещаний результата лечения. Последняя строка — «Имеются противопоказания, необходима консультация специалиста». Объём — до 3 000 знаков с пробелами.</div>
-
-  <div class="period"><h3>Этап 1</h3><span class="pmeta">4 новости · актуальный</span></div>
-
-  <div class="card">
-    <div class="card-top"><div><span class="num">Новость 1 · 12 ноября</span><h3>Профессиональная чистка зубов AirFlow в Перми: 5 900 ₽ до 30 ноября и абонемент на гигиену</h3></div><span class="purpose">Продающий</span></div>
-    <div class="intro"><span class="lbl">Вступление (тон и голос)</span>До 30 ноября профессиональная гигиена AirFlow в «Диомиде» стоит 5 900 ₽ вместо 6 500 ₽.</div>
-    <span class="thesis-lbl">Тезисы</span>
-    <ul class="thesis">
-      <li>Профессиональная гигиена AirFlow. Было: 6 500 ₽. Сейчас: 5 900 ₽. Акция действует до 30.11.2026.<span class="src">сайт</span></li>
-      <li>В акцию входит: бесплатная консультация врача-стоматолога; гигиена: снятие зубного камня (по показаниям); чистка AirFlow.<span class="src">сайт</span></li>
-      <li>Абонемент на гигиену: 2 процедуры – 10 000 руб, 4 процедуры – 20 000 руб.<span class="src">сайт</span></li>
-      <li>Абонементы можно приобрести в филиалах. Воспользоваться можно в течении 24 месяцев (2 года), в любое время.<span class="src">сайт</span></li>
-      <li>На ул. Попова принимают врачи со специализацией «Гигиенист».<span class="src">сайт, раздел «Врачи»</span></li>
-      <li>Пермь, ул. Попова, 23. Пн-сб: с 08:30 до 20:30, Вс: с 10:00 до 16:00.<span class="src">сайт</span></li>
-    </ul>
-    <div class="seo-box"><span class="lbl">SEO-блок</span>
-      <div class="meta-row"><span><b>H1 · </b>Профессиональная чистка зубов AirFlow в Перми — стоматология «Диомид»</span></div>
-      <div class="meta-row"><span><b>Title · </b>Чистка зубов AirFlow за 5 900 ₽ до 30 ноября, ул. Попова | Диомид</span></div>
-      <div class="meta-row"><span><b>Description · </b>Профессиональная гигиена AirFlow в стоматологии «Диомид» в Перми: консультация, снятие зубного камня по показаниям и чистка AirFlow — 5 900 ₽ до 30.11.2026. Абонемент на 2 или 4 процедуры.</span></div>
-      <div class="chips"><span class="chip-kw">профессиональная чистка зубов</span><span class="chip-kw">чистка зубов airflow</span><span class="chip-kw">профессиональная гигиена полости рта</span><span class="chip-kw">чистка зубов пермь</span><span class="chip-kw">снятие зубного камня</span><span class="chip-kw">профгигиена зубов</span><span class="chip-kw">чистка зубов цена</span><span class="chip-kw">стоматология пермь</span><span class="chip-kw">стоматология на попова</span><span class="chip-kw">диомид</span></div>
+<main><div class="wrap">
+  <section class="hero" id="company">
+    <span class="eyebrow">Сеть стоматологических клиник · Пермь · ул. Попова, 23</span>
+    <h1>«Диомид» — ТЗ на контент, этапы 2 и 3</h1>
+    <p class="lead">Два рабочих периода вперёд: в каждом 2 новости с обложкой и 2 сторис в формате презентации, один слайд. Этап 1 рассказал о гигиене, имплантации, лечении под микроскопом и ортодонтии. Этап 2 продолжает путь зуба после лечения каналов: восстановление коронкой и удаление, когда зуб сохранить нельзя. Этап 3 возвращается к гигиене: лечение дёсен и отбеливание. Публикация — карточка компании «Диомид» на Яндекс Картах (ул. Попова, 23) и в 2ГИС.</p>
+    <div class="factgrid">
+      <div class="fact"><div class="k">Направления этапов</div><div class="v">Ортопедия · Хирургия <small>этап 3 — пародонтология и отбеливание</small></div></div>
+      <div class="fact"><div class="k">Врачи на Попова</div><div class="v">Ортопеды, хирург, пародонтолог <small>Горячев П. С., Кувыркина Д. А., Сайдазимов Б. Ш., Мацель А. Ю.</small></div></div>
+      <div class="fact"><div class="k">Лаборатория</div><div class="v">Собственная зуботехническая <small>рубрика карточки и страница «Коронки» на сайте</small></div></div>
+      <div class="fact"><div class="k">Режим работы</div><div class="v">Пн–сб 08:30–20:30 <small>вс 10:00–16:00</small></div></div>
+      <div class="fact"><div class="k">Опыт</div><div class="v">30 лет лечения пациентов <small>1996 – 2026</small></div></div>
+      <div class="fact"><div class="k">Сайт</div><div class="v">стоматолог-пермь.рф</div></div>
     </div>
-    <p class="cta-line"><b>CTA:</b> записывайтесь на гигиену AirFlow до 30 ноября.</p>
-    <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
-      <div class="thesis-cover">«AirFlow — 5 900 ₽»</div>
-      <p>Композиция: врач-гигиенист за чисткой AirFlow, кадр с сайта компании, без «до/после». Тезис на плашке в верхней трети, строка «до 30 ноября» ниже. Текст и логотип не больше 20% площади.</p>
-      <p>Цвета: плашка — графитовый #3A3D42, тезис — белый #FFFFFF, строка срока — на серой плашке #A7AAAE чёрным #111111.</p>
-    </div>
-  </div>
+  </section>
 
-  <div class="card">
-    <div class="card-top"><div><span class="num">Новость 2 · 19 ноября</span><h3>Имплантация зубов в Перми на Straumann (Швейцария) и Medentika (Германия): консультация имплантолога и снимок бесплатно</h3></div><span class="purpose">Продающий</span></div>
-    <div class="intro"><span class="lbl">Вступление (тон и голос)</span>В «Диомиде» ставим имплантаты Straumann из Швейцарии и Medentika из Германии, а первичная консультация хирурга-имплантолога и ортопеда до 30 ноября бесплатна.</div>
-    <span class="thesis-lbl">Тезисы</span>
-    <ul class="thesis">
-      <li>Имплантаты Straumann — производство Швейцария, Medentika — производство Германия.<span class="src">компания</span></li>
-      <li>Тотальная имплантация «все на 4-х» — на имплантатах Medentika (Германия).<span class="src">компания</span></li>
-      <li>Бесплатная первичная консультация хирурга-имплантолога и ортопеда + снимок бесплатно. Акция действует до 30.11.2026.<span class="src">сайт</span></li>
-      <li>Если зуб отсутствует или разрушен: имплантация зубов, имплантация 2–3 зубов, тотальная имплантация зубов «все на 4-х», имплантация зуба Штрауман.<span class="src">сайт</span></li>
-      <li>Протезирование зубов, коронки на зубы, протезирование съёмными протезами.<span class="src">сайт</span></li>
-      <li>На ул. Попова принимают врачи со специализациями «Имплантолог», «Хирург» и «Ортопед».<span class="src">сайт, раздел «Врачи»</span></li>
-    </ul>
-    <div class="seo-box"><span class="lbl">SEO-блок</span>
-      <div class="meta-row"><span><b>H1 · </b>Имплантация зубов Straumann и Medentika в Перми — стоматология «Диомид»</span></div>
-      <div class="meta-row"><span><b>Title · </b>Имплантация Straumann (Швейцария) и Medentika (Германия), «все на 4-х» | Диомид</span></div>
-      <div class="meta-row"><span><b>Description · </b>Имплантаты Straumann (Швейцария) и Medentika (Германия) в «Диомиде» на ул. Попова. «Все на 4-х» на Medentika. Бесплатная консультация хирурга-имплантолога и ортопеда со снимком до 30.11.2026.</span></div>
-      <div class="chips"><span class="chip-kw">имплантация зубов</span><span class="chip-kw">имплантация зубов пермь</span><span class="chip-kw">имплант штрауман</span><span class="chip-kw">straumann</span><span class="chip-kw">medentika</span><span class="chip-kw">все на 4</span><span class="chip-kw">консультация имплантолога бесплатно</span><span class="chip-kw">протезирование зубов</span><span class="chip-kw">стоматология пермь</span><span class="chip-kw">диомид</span></div>
+  <section id="positions">
+    <div class="sec-head">
+      <span class="sec-num">00 · Позиции на Яндекс Картах</span>
+      <h2>Было → стало после этапа 1</h2>
+      <p>Поиск по Перми без геолокации, первая пятёрка выдачи — так же, как на замере этапа 1.</p>
     </div>
-    <p class="cta-line"><b>CTA:</b> записывайтесь на бесплатную консультацию имплантолога.</p>
-    <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
-      <div class="thesis-cover">«Straumann и Medentika»</div>
-      <p>Композиция: хирург-имплантолог и ортопед в кабинете, фото врачей с сайта компании. Тезис на плашке в нижней трети, строка «Швейцария · Германия».</p>
-      <p>Цвета: плашка — графитовый #3A3D42, тезис — белый #FFFFFF, строка — серый #A7AAAE.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Рейтинг</div><div class="n"><s>4,8</s>4,8</div></div>
+      <div class="kpi"><div class="k">Оценок</div><div class="n"><s>133</s>133</div></div>
+      <div class="kpi"><div class="k">Отзывов</div><div class="n"><s>80</s>80</div></div>
+      <div class="kpi"><div class="k">Новостей на карточке</div><div class="n"><s>83</s>92</div></div>
     </div>
-  </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Запрос</th><th class="r">05.11.2026</th><th class="r">07.12.2026</th><th>Итог</th></tr></thead>
+      <tbody>
+        <tr><td>профессиональная чистка зубов<span class="sub2">тема новости 1 этапа 1</span></td><td class="r">нет в топ-5</td><td class="r">нет в топ-5</td><td><span class="pill warn">без изменений</span></td></tr>
+        <tr><td>имплантация зубов<span class="sub2">тема новости 2 этапа 1</span></td><td class="r">нет в топ-5</td><td class="r">нет в топ-5</td><td><span class="pill warn">без изменений</span></td></tr>
+        <tr><td>протезирование зубов<span class="sub2">тема новости 2 этапа 1</span></td><td class="r">нет в топ-5</td><td class="r">нет в топ-5</td><td><span class="pill warn">без изменений</span></td></tr>
+        <tr><td>лечение зубов<span class="sub2">тема новости 3 этапа 1</span></td><td class="r">нет в топ-5</td><td class="r">нет в топ-5</td><td><span class="pill warn">без изменений</span></td></tr>
+        <tr><td>брекеты<span class="sub2">тема новости 4 этапа 1</span></td><td class="r">нет в топ-5</td><td class="r">нет в топ-5</td><td><span class="pill warn">без изменений</span></td></tr>
+        <tr><td>коронка на зуб<span class="sub2">цель этапа 2</span></td><td class="r">—</td><td class="r">нет в топ-5</td><td><span class="pill crit">нет в выдаче</span></td></tr>
+        <tr><td>удаление зуба<span class="sub2">цель этапа 2</span></td><td class="r">—</td><td class="r">нет в топ-5</td><td><span class="pill crit">нет в выдаче</span></td></tr>
+        <tr><td>удаление зуба мудрости<span class="sub2">цель этапа 2</span></td><td class="r">—</td><td class="r">нет в топ-5</td><td><span class="pill crit">нет в выдаче</span></td></tr>
+        <tr><td>лечение десен<span class="sub2">цель этапа 3</span></td><td class="r">—</td><td class="r">нет в топ-5</td><td><span class="pill crit">нет в выдаче</span></td></tr>
+        <tr><td>отбеливание зубов<span class="sub2">цель этапа 3</span></td><td class="r">—</td><td class="r">нет в топ-5</td><td><span class="pill crit">нет в выдаче</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Последняя тема этапа 1 — брекеты и элайнеры — вышла на карточке 1 декабря 2026, поэтому влияние этапа на выдачу по городу ещё не проявилось. По пяти запросам этапа 1 первую пятёрку по Перми держат одни и те же клиники с большим числом оценок. Темы этапов 2 и 3 выбраны по поисковым подсказкам Яндекса для Перми: по удалению зуба, протезированию и отбеливанию подсказки показывают спрос на цену и срочность («удаление зуба пермь цена», «удаление зуба мудрости пермь», «протезирование зубов в перми цены», «отбеливание зубов пермь цена»), по пародонтологу — запрос на профильного врача.</p>
+  </section>
 
-  <div class="card">
-    <div class="card-top"><div><span class="num">Новость 3 · 26 ноября</span><h3>Лечение зубов под микроскопом в Перми: сложные каналы и повторное лечение в «Диомиде» на Попова</h3></div><span class="purpose">Экспертный</span></div>
-    <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Сложные каналы и повторное лечение мы проводим под стоматологическим операционным микроскопом.</div>
-    <span class="thesis-lbl">Тезисы</span>
-    <ul class="thesis">
-      <li>Микроскоп применяют при сложном лечении каналов, повторной терапии, удалении инструментов из каналов, поиске скрытых анатомических ответвлений.<span class="src">сайт</span></li>
-      <li>Стоматологические операционные микроскопы с многократным увеличением и холодной подсветкой.<span class="src">сайт</span></li>
-      <li>Показания: повторное воспаление после предыдущего лечения; наличие сломанного инструмента в канале; сложная форма или искривление корневых каналов; подготовка зуба под ортопедическую конструкцию.<span class="src">сайт</span></li>
-      <li>Этапы: осмотр и диагностика, планирование лечения, анестезия, обработка каналов под микроскопом, восстановление формы зуба, контроль результата.<span class="src">сайт</span></li>
-      <li>На ул. Попова принимает врач со специализацией «Эндодонтист».<span class="src">сайт, раздел «Врачи»</span></li>
-    </ul>
-    <div class="seo-box"><span class="lbl">SEO-блок</span>
-      <div class="meta-row"><span><b>H1 · </b>Лечение зубов под микроскопом в Перми — стоматология «Диомид» на Попова</span></div>
-      <div class="meta-row"><span><b>Title · </b>Лечение каналов под микроскопом, эндодонтия, ул. Попова | Диомид</span></div>
-      <div class="meta-row"><span><b>Description · </b>Лечение зубов под микроскопом в «Диомиде»: сложные и искривлённые каналы, повторное лечение, удаление инструментов из каналов. Эндодонтист на ул. Попова, 23.</span></div>
-      <div class="chips"><span class="chip-kw">лечение зубов под микроскопом</span><span class="chip-kw">лечение каналов под микроскопом</span><span class="chip-kw">эндодонтия</span><span class="chip-kw">эндодонтист пермь</span><span class="chip-kw">перелечивание каналов</span><span class="chip-kw">лечение пульпита</span><span class="chip-kw">лечение периодонтита</span><span class="chip-kw">лечение зубов пермь</span><span class="chip-kw">стоматология на попова</span><span class="chip-kw">диомид</span></div>
+  <section id="brandbook">
+    <div class="sec-head">
+      <span class="sec-num">01 · Мини-брендбук</span>
+      <h2>Цвета для обложек и слайдов</h2>
+      <p>Палитра — та же, что на этапе 1: цвета интерьера филиала на ул. Попова после ремонта.</p>
     </div>
-    <p class="cta-line"><b>CTA:</b> записывайтесь на диагностику к эндодонтисту.</p>
-    <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
-      <div class="thesis-cover">«Лечение под микроскопом»</div>
-      <p>Композиция: стоматологический операционный микроскоп в кабинете филиала на Попова, без пациента в кадре. Тезис на плашке в верхней трети, строка «сложные каналы · повторное лечение».</p>
-      <p>Цвета: фон — белый #FFFFFF, плашка — чёрный #111111, тезис — белый #FFFFFF, строка — графитовый #3A3D42.</p>
+    <div class="swatches">
+      <div class="swatch" style="background:#3A3D42;color:#FFFFFF;border-color:#3A3D42"><div class="role">Основной</div><div class="name">Графитовый</div><div class="hex">#3A3D42</div></div>
+      <div class="swatch" style="background:#A7AAAE;color:#111111;border-color:#A7AAAE"><div class="role">Второстепенный</div><div class="name">Серый</div><div class="hex">#A7AAAE</div></div>
+      <div class="swatch" style="background:#FFFFFF;color:#111111;border-color:#FFFFFF"><div class="role">Фоновый</div><div class="name">Белый</div><div class="hex">#FFFFFF</div></div>
+      <div class="swatch" style="background:#111111;color:#FFFFFF;border-color:#3a3a3a"><div class="role">Текстовый</div><div class="name">Чёрный</div><div class="hex">#111111</div></div>
     </div>
-  </div>
+  </section>
 
-  <div class="card">
-    <div class="card-top"><div><span class="num">Новость 4 · 3 декабря</span><h3>Брекеты и элайнеры в Перми: исправление прикуса в «Диомиде» на Попова</h3></div><span class="purpose">Продающий</span></div>
-    <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Выровнять зубы в «Диомиде» можно брекетами или элайнерами, а результат закрепляем ритейнерами.</div>
-    <span class="thesis-lbl">Тезисы</span>
-    <ul class="thesis">
-      <li>Сделать зубы ровными: брекеты, элайнеры, капы при стираемости, капы для удержания зубов (ритейнеры).<span class="src">сайт</span></li>
-      <li>Консультации и обследования: консультация ортодонта, 3D-томография.<span class="src">сайт</span></li>
-      <li>На ул. Попова принимают врачи со специализацией «Ортодонт».<span class="src">сайт, раздел «Врачи»</span></li>
-      <li>Терапия, хирургия, имплантация, ортодонтия и эстетика по мировым стандартам лечения.<span class="src">сайт</span></li>
-      <li>Полный цикл лечения в одной сети.<span class="src">сайт</span></li>
-    </ul>
-    <div class="seo-box"><span class="lbl">SEO-блок</span>
-      <div class="meta-row"><span><b>H1 · </b>Брекеты и элайнеры в Перми — ортодонтия в стоматологии «Диомид»</span></div>
-      <div class="meta-row"><span><b>Title · </b>Брекеты, элайнеры, ритейнеры, исправление прикуса | Диомид, Пермь</span></div>
-      <div class="meta-row"><span><b>Description · </b>Ортодонтия «Диомида» на ул. Попова: брекеты, элайнеры, капы и ритейнеры. Консультация ортодонта и 3D-томография.</span></div>
-      <div class="chips"><span class="chip-kw">брекеты</span><span class="chip-kw">брекеты пермь</span><span class="chip-kw">элайнеры</span><span class="chip-kw">исправление прикуса</span><span class="chip-kw">консультация ортодонта</span><span class="chip-kw">ортодонт пермь</span><span class="chip-kw">ритейнеры</span><span class="chip-kw">капы для зубов</span><span class="chip-kw">выравнивание зубов</span><span class="chip-kw">диомид</span></div>
+  <section id="cycle">
+    <div class="sec-head">
+      <span class="sec-num">02 · Логика цикла</span>
+      <h2>Последовательность тем</h2>
+      <p>На карточке после этапа 1 вышли материалы о лечении каналов под микроскопом, о том, как служит зуб после лечения каналов, и о пломбе, которая мешает прикусу. Этап 2 отвечает на следующий вопрос — чем восстановить зуб после лечения и что делать, если сохранить его нельзя. Удаление ведёт к имплантации из этапа 1. Этап 3 продолжает гигиену AirFlow из этапа 1: здоровые дёсны, затем отбеливание.</p>
     </div>
-    <p class="cta-line"><b>CTA:</b> записывайтесь на консультацию ортодонта.</p>
-    <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
-      <div class="thesis-cover">«Брекеты и элайнеры»</div>
-      <p>Композиция: элайнеры или брекет-система крупным планом на белом фоне, без «до/после». Тезис на плашке в нижней трети, строка «ритейнеры · капы».</p>
-      <p>Цвета: плашка — серый #A7AAAE, тезис — чёрный #111111, строка — белый #FFFFFF на графитовом #3A3D42.</p>
+    <details class="prev">
+      <summary>Этап 1 — гигиена, имплантация, лечение под микроскопом, ортодонтия</summary>
+      <div class="cycle">
+        <div class="cycle-row"><div class="tag">Тема 1</div><p>Профессиональная гигиена AirFlow и абонемент на гигиену.</p></div>
+        <div class="cycle-row"><div class="tag">Тема 2</div><p>Имплантация на Straumann (Швейцария) и Medentika (Германия), бесплатная консультация имплантолога и ортопеда.</p></div>
+        <div class="cycle-row"><div class="tag">Тема 3</div><p>Лечение зубов под микроскопом: сложные каналы, повторное лечение.</p></div>
+        <div class="cycle-row"><div class="tag">Тема 4</div><p>Брекеты, элайнеры, капы и ритейнеры.</p></div>
+      </div>
+    </details>
+    <div class="period"><h3>Этап 2</h3><span class="pmeta">первый период продления</span></div>
+    <div class="cycle" style="margin-top:14px">
+      <div class="cycle-row"><div class="tag">Тема 1</div><p>Коронки на зубы: керамика, цирконий, металлокерамика; ортопеды на Попова и собственная зуботехническая лаборатория. CTA: запишитесь на консультацию стоматолога-ортопеда.<span class="qline">Запросы: коронка на зуб пермь · коронка на зуб пермь цены · протезирование зубов пермь · протезирование зубов в перми цены</span></p></div>
+      <div class="cycle-row"><div class="tag">Тема 2</div><p>Удаление зуба и зуба мудрости: показания, этапы, цены; стоматолог-хирург на Попова. CTA: запишитесь на консультацию хирурга.<span class="qline">Запросы: удаление зуба пермь · удаление зуба пермь цена · удаление зуба мудрости пермь · удаление зуба мудрости пермь цена</span></p></div>
     </div>
-  </div>
-</section>
+    <div class="period"><h3>Этап 3</h3><span class="pmeta">второй период продления</span></div>
+    <div class="cycle" style="margin-top:14px">
+      <div class="cycle-row"><div class="tag">Тема 1</div><p>Лечение дёсен и пародонта: признаки, этапы лечения, пародонтолог на Попова. CTA: запишитесь на приём к пародонтологу.<span class="qline">Запросы: пародонтолог пермь · врач пародонтолог пермь · стоматолог пародонтолог пермь · лечение десен</span></p></div>
+      <div class="cycle-row"><div class="tag">Тема 2</div><p>Отбеливание зубов: фотоотбеливание, этапы процедуры, подготовка гигиеной. CTA: запишитесь на консультацию перед отбеливанием.<span class="qline">Запросы: отбеливание зубов пермь · отбеливание зубов пермь цена · сколько стоит отбеливание зубов в перми · отбелить зубы пермь</span></p></div>
+    </div>
+  </section>
 
-<section id="c-stories">
-  <div class="sec-head">
-    <span class="sec-num">04 · Сторис</span>
-    <h2>Темы для сторис</h2>
-    <p>4 темы, формат презентации. Один слайд — тезис, факты и заметка по дизайну слайда. Публикация — карточка компании на Яндекс Картах и 2ГИС, в день выхода парной новости.</p>
-  </div>
-  <div class="period"><h3>Этап 1</h3><span class="pmeta">4 сторис · актуальный</span></div>
-  <div class="story-grid">
-    <div class="story-card"><div class="story-top"><div class="story-thesis">AirFlow — 5 900 ₽</div><span class="slide-no">Сторис 1 · 12 ноября</span></div>
-      <div class="facts-line"><span class="fact-pill">Было 6 500 ₽</span><span class="fact-pill">До 30.11.2026</span><span class="fact-pill">Консультация + снятие камня + AirFlow</span><span class="fact-pill">Абонемент 2 / 4 процедуры</span></div>
-      <div class="design-note"><b>Дизайн слайда:</b> фон графитовый #3A3D42, цена крупно белым #FFFFFF, факты на белых плашках #FFFFFF текстом #111111, срок акции на серой плашке #A7AAAE. Логотип в верхнем левом углу.</div></div>
-    <div class="story-card"><div class="story-top"><div class="story-thesis">Швейцария и Германия</div><span class="slide-no">Сторис 2 · 19 ноября</span></div>
-      <div class="facts-line"><span class="fact-pill">Straumann — Швейцария</span><span class="fact-pill">Medentika — Германия</span><span class="fact-pill">«Все на 4-х» — Medentika</span><span class="fact-pill">Консультация имплантолога и ортопеда — 0 ₽</span><span class="fact-pill">Снимок бесплатно</span></div>
-      <div class="design-note"><b>Дизайн слайда:</b> фон чёрный #111111, две колонки «Straumann / Medentika» белым #FFFFFF, страны серым #A7AAAE, строка про бесплатную консультацию на графитовой плашке #3A3D42.</div></div>
-    <div class="story-card"><div class="story-top"><div class="story-thesis">Каналы под микроскопом</div><span class="slide-no">Сторис 3 · 26 ноября</span></div>
-      <div class="facts-line"><span class="fact-pill">Сложные каналы</span><span class="fact-pill">Повторное лечение</span><span class="fact-pill">Удаление инструментов из каналов</span><span class="fact-pill">Эндодонтист на Попова</span></div>
-      <div class="design-note"><b>Дизайн слайда:</b> фон белый #FFFFFF, заголовок чёрным #111111, факты на графитовых плашках #3A3D42 белым текстом.</div></div>
-    <div class="story-card"><div class="story-top"><div class="story-thesis">Ровные зубы</div><span class="slide-no">Сторис 4 · 3 декабря</span></div>
-      <div class="facts-line"><span class="fact-pill">Брекеты</span><span class="fact-pill">Элайнеры</span><span class="fact-pill">Ритейнеры</span><span class="fact-pill">Консультация ортодонта</span></div>
-      <div class="design-note"><b>Дизайн слайда:</b> фон серый #A7AAAE, заголовок чёрным #111111, четыре факта на белых плашках #FFFFFF с графитовой точкой #3A3D42.</div></div>
-  </div>
-</section>
-
-<section id="c-map">
-  <div class="sec-head"><span class="sec-num">05 · Карта тем</span><h2>Дорожная карта этапов</h2></div>
-  <details class="stage" open>
-    <summary>Этап 1 — гигиена, имплантация, лечение под микроскопом, ортодонтия <span class="badge actual">Актуальный</span></summary>
-    <div class="stage-body">
-      <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Чистка зубов AirFlow за 5 900 ₽ и абонемент</b>12.11 · акция до 30.11, запрос «профессиональная чистка зубов»</span></div>
-      <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>AirFlow — 5 900 ₽</b>12.11 · цена, состав, срок</span></div>
-      <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Имплантация Straumann и Medentika</b>19.11 · запросы «имплантация зубов», «протезирование зубов»</span></div>
-      <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Швейцария и Германия</b>19.11 · системы имплантатов и бесплатная консультация</span></div>
-      <div class="stage-item"><span class="fmt">Новость 3</span><span class="txt"><b>Лечение зубов под микроскопом</b>26.11 · запрос «лечение зубов»</span></div>
-      <div class="stage-item"><span class="fmt">Сторис 3</span><span class="txt"><b>Каналы под микроскопом</b>26.11 · показания и эндодонтист на Попова</span></div>
-      <div class="stage-item"><span class="fmt">Новость 4</span><span class="txt"><b>Брекеты, элайнеры, исправление прикуса</b>03.12 · запрос «брекеты»</span></div>
-      <div class="stage-item"><span class="fmt">Сторис 4</span><span class="txt"><b>Ровные зубы</b>03.12 · способы выравнивания</span></div>
+  <section id="news">
+    <div class="sec-head">
+      <span class="sec-num">03 · Новости</span>
+      <h2>Темы для новостных публикаций</h2>
+      <p>4 темы с обложкой, по 2 на этап. Публикация — карточка компании «Диомид» на Яндекс Картах и 2ГИС.</p>
     </div>
-  </details>
-</section>
-</div></div>
-</main>
-<script>
-const NAV={
- analytics:[['top','Итог'],['summary','Коротко'],['maps','Позиции и соседи'],['method','Методика']],
- content:[['company','Компания'],['brandbook','Брендбук'],['cycle','Логика цикла'],['news','Новости'],['stories','Сторис'],['map','Карта тем']]};
-const P={analytics:'a',content:'c'};
-const sub=document.getElementById('subnav');let cur='analytics';
-function show(view,scroll){
-  if(!NAV[view])view='analytics';cur=view;
-  document.querySelectorAll('.view').forEach(el=>{el.hidden=el.dataset.view!==view});
-  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.go===view?'true':'false'));
-  sub.innerHTML=NAV[view].map(([id,t])=>`<button type="button" data-to="${P[view]}-${id}">${t}</button>`).join('');
-  if(location.hash.slice(1)!==view){try{history.replaceState(null,'','#'+view)}catch(e){}}
-  if(scroll)window.scrollTo({top:0});
-}
-document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]');if(g){show(g.dataset.go,true);return}
-  const t=e.target.closest('[data-to]');if(t){const el=document.getElementById(t.dataset.to);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});sub.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))}
-});
-window.addEventListener('hashchange',()=>show(location.hash.slice(1),true));
-show(location.hash.slice(1),false);
-</script>
+    <div class="tone-banner"><b>Тон текстов:</b> обращение на «вы», как на сайте компании. Вступление от лица компании, дальше факты по теме. Факты в тезисах приведены дословно по источнику, указанному у каждого тезиса. «Пермь», «стоматология» и главный ключ темы — в первом абзаце, остальные ключи вплетаются органично, без повторов подряд. Медицинская сфера: без слов «безопасно», «безболезненно», «эффективно», без гарантий результата, без торговых марок материалов и медизделий, без случаев из практики. В конце текста — «Имеются противопоказания. Необходима консультация специалиста». В тексте нет телефона и e-mail, превосходных степеней и упоминаний других клиник. Каждая новость заканчивается CTA. Объём — до 3 000 знаков с пробелами.</div>
+
+    <div class="period"><h3>Этап 2</h3><span class="pmeta">2 новости</span></div>
+
+    <div class="card">
+      <div class="card-top"><div><span class="num">Этап 2 · Новость 1</span><h3>Коронки на зубы в Перми: керамика, цирконий и металлокерамика от ортопедов «Диомида» на ул. Попова</h3></div><span class="purpose">Продающий</span></div>
+      <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Если зуб сильно разрушен и пломба его уже не восстановит, мы ставим коронку. Коронки в «Диомиде» изготавливаем вместе с собственной зуботехнической лабораторией.</div>
+      <div class="link-box"><b>Связь с циклом.</b> Продолжает новость 3 этапа 1 про лечение каналов под микроскопом и публикацию карточки о том, сколько служит зуб после лечения каналов: следующий шаг — восстановить зуб. Коронки на имплантах уже были в новости 2 этапа 1, поэтому здесь коронка — на свой зуб.</div>
+      <span class="lbl thesis-lbl">Тезисы</span>
+      <ul class="thesis">
+        <li>Показания: зуб сильно разрушен и не может быть восстановлен обычной пломбой; неудачная предыдущая коронка или пломба; эстетическое восстановление улыбки.<span class="src">сайт</span></li>
+        <li>Использование современных материалов: керамика, цирконий, металлокерамика. Металлокерамика — напыление керамического покрытия на металлический каркас.<span class="src">сайт</span></li>
+        <li>Этапы: осмотр и оценка состояния; планирование конструкции — выбор материала, формы и цвета; подготовка зуба; слепки или цифровое сканирование; установка и проверка прикуса; контроль и уход.<span class="src">сайт</span></li>
+        <li>Работу выполняют совместно с собственной зуботехнической лабораторией.<span class="src">сайт · рубрика карточки</span></li>
+        <li>На ул. Попова принимают стоматологи-ортопеды: Горячев Павел Сергеевич, стаж 10 лет; Кувыркина Дарья Алексеевна.<span class="src">сайт</span></li>
+        <li>Пермь, ул. Попова, 23. Пн-сб: с 08:30 до 20:30, Вс: с 10:00 до 16:00.<span class="src">сайт</span></li>
+      </ul>
+      <div class="seo-box"><span class="lbl">SEO-блок</span>
+        <div class="meta-row"><b>H1 · </b>Коронки на зубы в Перми — стоматология «Диомид» на ул. Попова</div>
+        <div class="meta-row"><b>Title · </b>Коронка на зуб в Перми: керамика, цирконий, металлокерамика | Диомид</div>
+        <div class="meta-row"><b>Description · </b>Коронки на зубы в стоматологии «Диомид» на ул. Попова: керамика, цирконий, металлокерамика. Стоматологи-ортопеды и собственная зуботехническая лаборатория.</div>
+        <div class="chips">
+          <span class="chip-kw">коронка на зуб пермь</span><span class="chip-kw">коронка на зуб пермь цены</span><span class="chip-kw">стоимость коронки на зуб пермь</span>
+          <span class="chip-kw">протезирование зубов пермь</span><span class="chip-kw">протезирование зубов в перми цены</span><span class="chip-kw">керамическая коронка</span>
+          <span class="chip-kw">коронка из циркония</span><span class="chip-kw">металлокерамическая коронка</span><span class="chip-kw">стоматолог ортопед пермь</span>
+          <span class="chip-kw">стоматология пермь</span><span class="chip-kw">стоматология на попова</span><span class="chip-kw">диомид</span>
+        </div>
+      </div>
+      <p class="cta-line"><b>CTA:</b> Запишитесь на консультацию стоматолога-ортопеда в «Диомиде» на ул. Попова.</p>
+      <div class="legal"><span class="lbl">Проверено · мед-юр часть</span><ul>
+        <li>Услуга есть на сайте (раздел «Коронки на зубы») и в прайсе карточки на Яндекс Картах; ортопеды принимают на ул. Попова.</li>
+        <li>Материалы названы без торговых марок: «керамика», «цирконий», «металлокерамика».</li>
+        <li>Без гарантий, без срока службы, без слов «безопасно», «безболезненно», «эффективно».</li>
+        <li>«Имеются противопоказания. Необходима консультация специалиста» — в тексте, на обложке не менее 5% площади.</li>
+      </ul></div>
+      <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+        <div class="thesis-cover">«Коронки на зубы»</div>
+        <p>Композиция: ортопедический кабинет филиала на Попова, на столе врача модель челюсти и образцы коронок, без людей крупным планом и без фото «до/после». Тезис на плашке в нижней трети, строка «керамика · цирконий · металлокерамика», логотип в верхнем левом углу. Внизу — «Имеются противопоказания. Необходима консультация специалиста» не менее 5% площади. Текст и логотип, кроме предупреждения, — не больше 20% площади.</p>
+        <p>Цвета: плашка — графитовый #3A3D42, тезис — белый #FFFFFF, строка — серый #A7AAAE, предупреждение — чёрный #111111 на белой полосе #FFFFFF.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><div><span class="num">Этап 2 · Новость 2</span><h3>Удаление зуба и зуба мудрости в Перми: показания, этапы и цены у стоматолога-хирурга «Диомида»</h3></div><span class="purpose">Продающий</span></div>
+      <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Если зуб нельзя сохранить лечением, его удаляет стоматолог-хирург. Перед удалением подбираем обезболивание и при необходимости делаем снимок.</div>
+      <div class="link-box"><b>Связь с циклом.</b> Продолжает новость 1 этапа 2: когда зуб не восстановить коронкой, его удаляют. Дальше человек возвращается к имплантации из новости 2 этапа 1, поэтому в тексте есть позиция «удаление при одномоментной имплантации», без пересказа имплантации.</div>
+      <span class="lbl thesis-lbl">Тезисы</span>
+      <ul class="thesis">
+        <li>Показания: сильное разрушение зуба без возможности восстановления; постоянная боль, не поддающаяся лечению; гнойные воспалительные процессы в области корня; подвижность зуба; перелом корня или трещина; подготовка к ортодонтическому лечению.<span class="src">сайт</span></li>
+        <li>Этапы: осмотр и диагностика — при необходимости прицельный снимок или КТ; планирование процедуры; анестезия и подготовка; удаление зуба; обработка лунки; контроль и рекомендации.<span class="src">сайт</span></li>
+        <li>Удаление зуба — от 3 800 ₽. Сложное удаление зуба — от 7 250 ₽. Удаление зуба мудрости — от 11 800 ₽. Удаление зуба при одномоментной имплантации — 4 700 ₽.<span class="src">сайт</span></li>
+        <li>Подробные инструкции на период восстановления, контроль заживления и сопровождение после процедуры.<span class="src">сайт</span></li>
+        <li>На ул. Попова принимает Сайдазимов Бехруз Шосаидович — стоматолог-хирург, имплантолог, стаж 8 лет.<span class="src">сайт</span></li>
+      </ul>
+      <div class="seo-box"><span class="lbl">SEO-блок</span>
+        <div class="meta-row"><b>H1 · </b>Удаление зуба в Перми — стоматолог-хирург «Диомида» на ул. Попова</div>
+        <div class="meta-row"><b>Title · </b>Удаление зуба и зуба мудрости в Перми: цена от 3 800 ₽ | Диомид</div>
+        <div class="meta-row"><b>Description · </b>Удаление зуба у стоматолога-хирурга на ул. Попова: удаление — от 3 800 ₽, сложное — от 7 250 ₽, зуб мудрости — от 11 800 ₽. Снимок по показаниям, рекомендации после удаления.</div>
+        <div class="chips">
+          <span class="chip-kw">удаление зуба пермь</span><span class="chip-kw">удаление зуба пермь цена</span><span class="chip-kw">удаление зуба мудрости пермь</span>
+          <span class="chip-kw">удаление зуба мудрости пермь цена</span><span class="chip-kw">сложное удаление зуба</span><span class="chip-kw">стоматолог хирург пермь</span>
+          <span class="chip-kw">удалить зуб</span><span class="chip-kw">хирургическая стоматология</span><span class="chip-kw">стоматология пермь</span>
+          <span class="chip-kw">стоматология на попова</span><span class="chip-kw">диомид</span>
+        </div>
+      </div>
+      <p class="cta-line"><b>CTA:</b> Запишитесь на консультацию стоматолога-хирурга в «Диомиде» на ул. Попова.</p>
+      <div class="legal"><span class="lbl">Проверено · мед-юр часть</span><ul>
+        <li>Услуга есть на сайте (раздел «Удаление зубов взрослым») и в прайсе карточки на Яндекс Картах; хирург принимает на ул. Попова.</li>
+        <li>Тема только для взрослых: удаление зубов детям на Попова не проводится.</li>
+        <li>Без слов «безболезненно», «безопасно», без гарантий заживления.</li>
+        <li>«Имеются противопоказания. Необходима консультация специалиста» — в тексте, на обложке не менее 5% площади.</li>
+      </ul></div>
+      <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+        <div class="thesis-cover">«Удаление зуба — от 3 800 ₽»</div>
+        <p>Композиция: хирургический кабинет филиала на Попова, кресло и рабочее место врача при дневном свете, без инструментов в фокусе и без людей крупным планом. Тезис на плашке в верхней трети, строка «зуб мудрости — от 11 800 ₽», логотип в верхнем левом углу. Внизу — «Имеются противопоказания. Необходима консультация специалиста» не менее 5% площади.</p>
+        <p>Цвета: фон — белый #FFFFFF, плашка — чёрный #111111, тезис — белый #FFFFFF, строка — графитовый #3A3D42, предупреждение — серый #A7AAAE.</p>
+      </div>
+    </div>
+
+    <div class="period"><h3>Этап 3</h3><span class="pmeta">2 новости</span></div>
+
+    <div class="card">
+      <div class="card-top"><div><span class="num">Этап 3 · Новость 1</span><h3>Лечение дёсен и пародонта в Перми: пародонтолог «Диомида» на ул. Попова</h3></div><span class="purpose">Экспертный</span></div>
+      <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Если дёсны кровоточат при чистке зубов, мы проводим диагностику и лечение у узкого специалиста — пародонтолога.</div>
+      <div class="link-box"><b>Связь с циклом.</b> Продолжает новость 1 этапа 1 про гигиену AirFlow: удаление отложений — часть лечения дёсен. Подвижность зуба есть и в показаниях к удалению из новости 2 этапа 2, поэтому здесь акцент на том, чтобы сохранить зубы лечением дёсен.</div>
+      <span class="lbl thesis-lbl">Тезисы</span>
+      <ul class="thesis">
+        <li>Диагностика и лечение гингивита, пародонтита и пародонтоза с узким специалистом.<span class="src">сайт</span></li>
+        <li>Признаки: дёсны кровоточат при чистке зубов; покраснение или отёк десны; зубы стали подвижными или появилась щель между зубами; неприятный запах изо рта, особенно по утрам.<span class="src">сайт</span></li>
+        <li>Этапы: осмотр, снимки, зондирование десневых карманов; выбор метода, сроков и стоимости; удаление налёта, камня, обработка поддесневых участков; санация тканей; открытый или закрытый кюретаж, коррекция десны — если требуется; регулярные осмотры, гигиена, контроль динамики.<span class="src">сайт</span></li>
+        <li>Ультразвуковые и воздушно-абразивные аппараты, антисептики местного применения.<span class="src">сайт</span></li>
+        <li>На ул. Попова принимает Мацель Анна Юрьевна — ведущий стоматолог-терапевт, пародонтолог, стаж 22 года.<span class="src">сайт</span></li>
+      </ul>
+      <div class="seo-box"><span class="lbl">SEO-блок</span>
+        <div class="meta-row"><b>H1 · </b>Лечение дёсен и пародонта в Перми — пародонтолог «Диомида»</div>
+        <div class="meta-row"><b>Title · </b>Пародонтолог в Перми: лечение дёсен, гингивит, пародонтит | Диомид</div>
+        <div class="meta-row"><b>Description · </b>Лечение дёсен у пародонтолога на ул. Попова: диагностика гингивита, пародонтита и пародонтоза, удаление отложений, обработка поддесневых участков, кюретаж по показаниям.</div>
+        <div class="chips">
+          <span class="chip-kw">пародонтолог пермь</span><span class="chip-kw">врач пародонтолог пермь</span><span class="chip-kw">стоматолог пародонтолог пермь</span>
+          <span class="chip-kw">лечение десен</span><span class="chip-kw">лечение десен пермь</span><span class="chip-kw">кровоточат десны</span>
+          <span class="chip-kw">лечение пародонтита</span><span class="chip-kw">лечение гингивита</span><span class="chip-kw">кюретаж десен</span>
+          <span class="chip-kw">стоматология пермь</span><span class="chip-kw">стоматология на попова</span><span class="chip-kw">диомид</span>
+        </div>
+      </div>
+      <p class="cta-line"><b>CTA:</b> Запишитесь на приём к пародонтологу в «Диомиде» на ул. Попова.</p>
+      <div class="legal"><span class="lbl">Проверено · мед-юр часть</span><ul>
+        <li>Услуга есть на сайте (раздел «Лечение десен и пародонта»); пародонтолог принимает на ул. Попова.</li>
+        <li>Признаки поданы как перечень с сайта, без утверждений о наличии заболевания у читателя.</li>
+        <li>Без гарантий результата, без названий препаратов.</li>
+        <li>«Имеются противопоказания. Необходима консультация специалиста» — в тексте, на обложке не менее 5% площади.</li>
+      </ul></div>
+      <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+        <div class="thesis-cover">«Лечение дёсен»</div>
+        <p>Композиция: терапевтический кабинет филиала на Попова, светлый кадр, без фото дёсен и без «до/после». Тезис на плашке в нижней трети, строка «гингивит · пародонтит · пародонтоз», логотип в верхнем левом углу. Внизу — «Имеются противопоказания. Необходима консультация специалиста» не менее 5% площади.</p>
+        <p>Цвета: плашка — серый #A7AAAE, тезис — чёрный #111111, строка — белый #FFFFFF на графитовом #3A3D42.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><div><span class="num">Этап 3 · Новость 2</span><h3>Отбеливание зубов в Перми: фотоотбеливание в «Диомиде» после профессиональной гигиены</h3></div><span class="purpose">Продающий</span></div>
+      <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Отбеливание мы начинаем с осмотра и оценки цвета, а при необходимости — с профессиональной чистки.</div>
+      <div class="link-box"><b>Связь с циклом.</b> Завершает линию гигиены: AirFlow из этапа 1, лечение дёсен из новости 1 этапа 3, затем отбеливание. Цены даны общей строкой «от», без названий систем отбеливания.</div>
+      <span class="lbl thesis-lbl">Тезисы</span>
+      <ul class="thesis">
+        <li>Фотоотбеливание: гель с перекисью активируется светом лампы.<span class="src">сайт</span></li>
+        <li>Показание: цвет зубов потемнел от кофе, чая, вина или курения.<span class="src">сайт</span></li>
+        <li>Этапы: осмотр и подготовка — оценка цвета, при необходимости профессиональная чистка; защита дёсен и слизистой; нанесение отбеливающего геля; активация лампой; завершение и нанесение реминерализующего состава; рекомендации и фотофиксация.<span class="src">сайт</span></li>
+        <li>После процедуры — рекомендации по уходу и профессиональная гигиена.<span class="src">сайт</span></li>
+        <li>Отбеливание зубов — от 22 000 ₽.<span class="src">сайт · прайс карточки</span></li>
+        <li>Пермь, ул. Попова, 23. Пн-сб: с 08:30 до 20:30, Вс: с 10:00 до 16:00.<span class="src">сайт</span></li>
+      </ul>
+      <div class="seo-box"><span class="lbl">SEO-блок</span>
+        <div class="meta-row"><b>H1 · </b>Отбеливание зубов в Перми — стоматология «Диомид» на ул. Попова</div>
+        <div class="meta-row"><b>Title · </b>Отбеливание зубов в Перми: цена от 22 000 ₽, фотоотбеливание | Диомид</div>
+        <div class="meta-row"><b>Description · </b>Фотоотбеливание зубов в «Диомиде»: осмотр и оценка цвета, защита дёсен, отбеливающий гель, реминерализующий состав и рекомендации по уходу. От 22 000 ₽.</div>
+        <div class="chips">
+          <span class="chip-kw">отбеливание зубов пермь</span><span class="chip-kw">отбеливание зубов пермь цена</span><span class="chip-kw">сколько стоит отбеливание зубов в перми</span>
+          <span class="chip-kw">отбелить зубы пермь</span><span class="chip-kw">фотоотбеливание зубов</span><span class="chip-kw">отбеливание зубов в перми</span>
+          <span class="chip-kw">профессиональное отбеливание зубов</span><span class="chip-kw">стоматология пермь</span><span class="chip-kw">стоматология на попова</span>
+          <span class="chip-kw">диомид</span>
+        </div>
+      </div>
+      <p class="cta-line"><b>CTA:</b> Запишитесь на консультацию перед отбеливанием в «Диомиде» на ул. Попова.</p>
+      <div class="legal"><span class="lbl">Проверено · мед-юр часть</span><ul>
+        <li>Услуга есть на сайте (раздел «Отбеливание», ул. Попова в списке филиалов) и в прайсе карточки на Яндекс Картах.</li>
+        <li>Без названий систем отбеливания и ламп — это медизделия; без обещаний «на сколько тонов» и сроков сохранения результата.</li>
+        <li>«Имеются противопоказания. Необходима консультация специалиста» — в тексте, на обложке не менее 5% площади.</li>
+      </ul></div>
+      <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+        <div class="thesis-cover">«Отбеливание — от 22 000 ₽»</div>
+        <p>Композиция: стоматологическое кресло и лампа в кабинете филиала на Попова, светлый кадр, без фото зубов и без «до/после». Тезис на плашке в верхней трети, строка «после профессиональной гигиены», логотип в верхнем левом углу. Внизу — «Имеются противопоказания. Необходима консультация специалиста» не менее 5% площади.</p>
+        <p>Цвета: фон — белый #FFFFFF, плашка — графитовый #3A3D42, тезис — белый #FFFFFF, строка — чёрный #111111, тонкая линия под тезисом — серый #A7AAAE.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="sec-head">
+      <span class="sec-num">04 · Сторис</span>
+      <h2>Темы для сторис</h2>
+      <p>4 темы, по 2 на этап, формат презентации. Один слайд — тезис, факты, CTA и заметка по дизайну слайда. Публикация — карточка компании на Яндекс Картах и 2ГИС, вместе с парной новостью.</p>
+    </div>
+    <div class="period"><h3>Этап 2</h3><span class="pmeta">2 сторис</span></div>
+    <div class="story-grid">
+      <div class="story-card">
+        <div class="story-top"><div class="story-thesis">Коронки на зубы</div><span class="slide-no">Этап 2 · Сторис 1</span></div>
+        <div class="facts-line"><span class="fact-pill">Керамика</span><span class="fact-pill">Цирконий</span><span class="fact-pill">Металлокерамика</span><span class="fact-pill">Своя зуботехническая лаборатория</span><span class="fact-pill">Ортопеды на Попова</span></div>
+        <div class="story-cta"><b>CTA на слайде:</b> Запишитесь к стоматологу-ортопеду</div>
+        <div class="design-note"><b>Дизайн слайда:</b> фон графитовый #3A3D42, заголовок белым #FFFFFF, три материала на белых плашках #FFFFFF текстом #111111, строка про лабораторию серым #A7AAAE, CTA на белой плашке #FFFFFF графитовым текстом. Внизу «Имеются противопоказания. Необходима консультация специалиста» серым #A7AAAE, не менее 5% площади. Логотип в верхнем левом углу.</div>
+      </div>
+      <div class="story-card">
+        <div class="story-top"><div class="story-thesis">Удаление зуба: цены</div><span class="slide-no">Этап 2 · Сторис 2</span></div>
+        <div class="facts-line"><span class="fact-pill">Удаление — от 3 800 ₽</span><span class="fact-pill">Сложное — от 7 250 ₽</span><span class="fact-pill">Зуб мудрости — от 11 800 ₽</span><span class="fact-pill">Снимок по показаниям</span><span class="fact-pill">Хирург на Попова</span></div>
+        <div class="story-cta"><b>CTA на слайде:</b> Запишитесь на консультацию хирурга</div>
+        <div class="design-note"><b>Дизайн слайда:</b> фон белый #FFFFFF, заголовок чёрным #111111, три вида удаления столбиком на серых плашках #A7AAAE с ценой справа графитовым #3A3D42, CTA на графитовой плашке #3A3D42 белым #FFFFFF. Внизу предупреждение чёрным #111111, не менее 5% площади. Логотип в верхнем левом углу.</div>
+      </div>
+    </div>
+    <div class="period"><h3>Этап 3</h3><span class="pmeta">2 сторис</span></div>
+    <div class="story-grid">
+      <div class="story-card">
+        <div class="story-top"><div class="story-thesis">Когда к пародонтологу</div><span class="slide-no">Этап 3 · Сторис 1</span></div>
+        <div class="facts-line"><span class="fact-pill">Дёсны кровоточат при чистке</span><span class="fact-pill">Покраснение или отёк</span><span class="fact-pill">Зубы стали подвижными</span><span class="fact-pill">Пародонтолог на Попова</span></div>
+        <div class="story-cta"><b>CTA на слайде:</b> Запишитесь к пародонтологу</div>
+        <div class="design-note"><b>Дизайн слайда:</b> фон серый #A7AAAE, заголовок чёрным #111111, признаки списком на белых плашках #FFFFFF с графитовой точкой #3A3D42, CTA на графитовой плашке #3A3D42 белым #FFFFFF. Внизу предупреждение чёрным #111111, не менее 5% площади. Логотип в верхнем левом углу.</div>
+      </div>
+      <div class="story-card">
+        <div class="story-top"><div class="story-thesis">Отбеливание по шагам</div><span class="slide-no">Этап 3 · Сторис 2</span></div>
+        <div class="facts-line"><span class="fact-pill">1 · Осмотр и оценка цвета</span><span class="fact-pill">2 · Защита дёсен</span><span class="fact-pill">3 · Гель и лампа</span><span class="fact-pill">4 · Реминерализующий состав</span><span class="fact-pill">От 22 000 ₽</span></div>
+        <div class="story-cta"><b>CTA на слайде:</b> Запишитесь на консультацию перед отбеливанием</div>
+        <div class="design-note"><b>Дизайн слайда:</b> фон чёрный #111111, заголовок белым #FFFFFF, четыре шага с номерами в серых кругах #A7AAAE, цена на графитовой плашке #3A3D42, CTA строкой белым #FFFFFF. Внизу предупреждение серым #A7AAAE, не менее 5% площади. Логотип в верхнем левом углу.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="map">
+    <div class="sec-head"><span class="sec-num">05 · Карта тем</span><h2>Дорожная карта этапов</h2></div>
+    <details class="stage">
+      <summary>Этап 1 — гигиена, имплантация, лечение под микроскопом, ортодонтия <span class="badge done">готово</span></summary>
+      <div class="stage-body">
+        <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Профессиональная чистка AirFlow и абонемент на гигиену</b>состав процедуры, абонемент на 2 или 4 процедуры</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>AirFlow</b>цена, состав</span></div>
+        <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Имплантация Straumann и Medentika</b>Швейцария и Германия, «все на 4-х»</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Швейцария и Германия</b>системы имплантатов</span></div>
+        <div class="stage-item"><span class="fmt">Новость 3</span><span class="txt"><b>Лечение зубов под микроскопом</b>сложные каналы, повторное лечение</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 3</span><span class="txt"><b>Каналы под микроскопом</b>показания, эндодонтист на Попова</span></div>
+        <div class="stage-item"><span class="fmt">Новость 4</span><span class="txt"><b>Брекеты, элайнеры, ритейнеры</b>консультация ортодонта</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 4</span><span class="txt"><b>Ровные зубы</b>способы выравнивания</span></div>
+      </div>
+    </details>
+    <details class="stage" open>
+      <summary>Этап 2 — ортопедия и хирургия <span class="badge actual">Актуальный</span></summary>
+      <div class="stage-body">
+        <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Коронки на зубы: керамика, цирконий, металлокерамика</b>ортопеды на Попова, своя лаборатория · CTA: запишитесь на консультацию стоматолога-ортопеда</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Коронки на зубы</b>материалы и лаборатория · CTA: запишитесь к стоматологу-ортопеду</span></div>
+        <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Удаление зуба и зуба мудрости</b>показания, этапы, цены · CTA: запишитесь на консультацию стоматолога-хирурга</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Удаление зуба: цены</b>три вида удаления · CTA: запишитесь на консультацию хирурга</span></div>
+      </div>
+    </details>
+    <details class="stage" open>
+      <summary>Этап 3 — дёсны и отбеливание <span class="badge next">следующий</span></summary>
+      <div class="stage-body">
+        <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Лечение дёсен и пародонта</b>признаки, этапы, пародонтолог на Попова · CTA: запишитесь на приём к пародонтологу</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Когда к пародонтологу</b>признаки · CTA: запишитесь к пародонтологу</span></div>
+        <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Отбеливание зубов после гигиены</b>этапы фотоотбеливания, от 22 000 ₽ · CTA: запишитесь на консультацию перед отбеливанием</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Отбеливание по шагам</b>четыре шага и цена · CTA: запишитесь на консультацию</span></div>
+      </div>
+    </details>
+  </section>
+</div></main>
+
 </body>
 </html>
