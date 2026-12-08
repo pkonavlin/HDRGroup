@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Редент — диагностика</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* HDR Group project site: navy deck, gold hairlines, one sticky bar with view tabs + section chips; three views (Проект / Аналитика / Контент-план) */
+:root{
+  color-scheme:dark;
+  --bg:#0F1B2D; --panel:#16263E; --panel-2:#1B2E4A; --sunk:#0C1626;
+  --ink:#EEF1F5; --ink-2:#B8C2CF; --ink-3:#8794A6;
+  --line:rgba(152,161,172,.20); --gold-line:rgba(227,192,138,.30);
+  --gold:#E3C08A; --gold-2:#D9B870; --bronze:#B89A5A; --gold-soft:rgba(227,192,138,.10);
+  --crit:#F08A7E; --crit-soft:rgba(240,138,126,.13); --warn:#E8B65F; --warn-soft:rgba(232,182,95,.13); --good:#7FCBA4; --good-soft:rgba(127,203,164,.13);
+  --f-mark:'EB Garamond',Georgia,serif; --f-display:'Montserrat',system-ui,sans-serif; --f-body:'Manrope',system-ui,-apple-system,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--sunk)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,22,38,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold-line)}
+.bar-in,.subnav-in,.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:12px}
+.id{display:flex;align-items:center;gap:14px;min-width:0}
+.mark{font-family:var(--f-mark);font-weight:600;color:var(--gold);font-size:17px;letter-spacing:.32em;white-space:nowrap}
+.mark i{font-style:normal;color:var(--bronze);margin:0 .05em}
+.mark small{font-size:12.5px;letter-spacing:.42em;color:var(--ink-2);margin-left:.4em}
+.id .sep{width:1px;height:22px;background:var(--gold-line)}
+.id b{font-family:var(--f-display);font-weight:600;font-size:14.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:4px;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:4px}
+.tabs button{font:600 13.5px var(--f-body);color:var(--ink-2);background:none;border:0;border-radius:7px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--gold);color:#16263E}
+.subnav{border-top:1px solid var(--line)}
+.subnav-in{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.subnav-in::-webkit-scrollbar{display:none}
+.subnav button{font:500 12.5px var(--f-mono);color:var(--ink-3);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.subnav button:hover,.subnav button.on{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
+@media(max-width:640px){.bar-in{gap:10px}.tabs{width:100%}.tabs button{flex:1;padding:7px 6px}.id .sep,.id b{display:none}}
+main section,main header.top,main .hero,main .p-sec{scroll-margin-top:128px}
+.p-hero{position:relative;overflow:hidden;border-bottom:1px solid var(--gold-line)}
+.wm{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;pointer-events:none;user-select:none}
+.wm span{font:800 clamp(64px,13vw,190px)/0.92 var(--f-display);color:var(--gold);opacity:.045;white-space:nowrap;letter-spacing:-.02em}
+.p-hero .wrap{position:relative;padding-block:64px 52px}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2)}
+.p-hero h1{font-size:clamp(30px,5vw,54px);line-height:1.08;margin-top:14px;max-width:16ch}
+.p-hero h1 em{font-style:normal;color:var(--gold)}
+.p-hero p{color:var(--ink-2);max-width:60ch;margin:18px 0 0;font-size:17px}
+.p-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px}
+.p-facts div{display:grid;gap:2px;min-width:0}
+.p-facts span{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.p-facts b{font-weight:600;font-size:15px}
+.p-sec{padding-block:48px;border-bottom:1px solid var(--line)}
+.p-sec:last-child{border-bottom:0}
+.p-h{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.p-h h2{font-size:clamp(20px,2.6vw,26px)}
+.p-h span{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--gold-line);border:1px solid var(--gold-line);border-radius:12px;overflow:hidden}
+.tile{background:var(--panel);padding:20px;display:grid;gap:6px;align-content:start;min-width:0}
+.tile .t-k{font-size:13px;color:var(--ink-3)}
+.tile .t-n{font:700 30px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.tile .t-n.c{color:var(--crit)} .tile .t-n.g{color:var(--good)} .tile .t-n.y{color:var(--gold)}
+.tile .t-s{font-size:13.5px;color:var(--ink-2)}
+.timeline{display:grid;border-left:1px solid var(--gold-line);margin-left:7px}
+.tl{position:relative;padding:0 0 24px 26px;display:grid;gap:4px}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:-7px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--ink-3)}
+.tl.done::before{background:var(--gold);border-color:var(--gold)}
+.tl.wait::before{border-color:var(--warn)}
+.tl-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tl-date{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.tl h3{font-size:16px;font-weight:700}
+.tl p{margin:0;color:var(--ink-2);max-width:68ch}
+.st{font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.st.done{color:var(--good);background:var(--good-soft)} .st.wait{color:var(--warn);background:var(--warn-soft)} .st.next{color:var(--ink-2);background:var(--line)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+@media(max-width:400px){.doors{grid-template-columns:1fr}}
+.door{background:var(--panel);border:1px solid var(--gold-line);border-radius:14px;padding:24px;display:grid;gap:12px;align-content:start;min-width:0}
+.door .kicker{font-size:11px}
+.door h3{font:700 21px/1.2 var(--f-display)}
+.door p{margin:0;color:var(--ink-2)}
+.door ul{margin:0;padding-left:18px;color:var(--ink-2);display:grid;gap:4px;font-size:15px}
+.door button{justify-self:start;margin-top:6px;font:600 14px var(--f-body);color:#16263E;background:var(--gold);border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+.door button:hover{background:var(--gold-2)}
+main section{padding-block:48px;border-bottom:1px solid var(--line)}
+main section:last-of-type{border-bottom:0}
+.vc .hero{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
+.vc .eyebrow,.va .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);display:block;margin-bottom:12px}
+.vc .hero h1{font-size:clamp(26px,4vw,40px);line-height:1.12;max-width:22ch}
+.vc .lead{margin:14px 0 0;max-width:62ch;color:var(--ink-2);font-size:16.5px}
+.vc .factgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:30px}
+.vc .fact{background:var(--panel);padding:16px 18px;min-width:0}
+.vc .fact .k{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.vc .fact .v{margin-top:6px;font:700 15.5px var(--f-display)}
+.vc .fact .v small{display:block;font:500 13px var(--f-body);color:var(--ink-2);margin-top:3px}
+.vc .sec-head{margin-bottom:26px;display:grid;gap:6px;max-width:70ch}
+.vc .sec-num{font-family:var(--f-mono);font-size:12px;color:var(--gold);font-weight:600}
+.vc .sec-head h2{font-size:clamp(22px,3vw,28px)}
+.vc .sec-head p{margin:0;color:var(--ink-2)}
+.vc .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.vc .swatch{border-radius:12px;padding:18px 16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line)}
+.vc .swatch .role{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.vc .swatch .name{font-weight:700;font-size:14.5px;margin-top:5px}
+.vc .swatch .hex{font-family:var(--f-mono);font-size:12.5px;margin-top:3px;opacity:.85}
+.vc .legal{margin-top:14px;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:13px 16px;font-size:14px;color:var(--ink-2)}
+.vc .legal b{color:var(--ink)}
+.vc .cycle{display:grid;gap:12px}
+.vc .cycle-row{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.vc .cycle-row .tag{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--gold);white-space:nowrap;padding-top:3px;min-width:60px}
+.vc .cycle-row p{margin:0;font-size:15px;min-width:0}
+.vc .tone-banner{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:10px;padding:13px 16px;font-size:14px;color:var(--ink-2)}
+.vc .tone-banner b{color:var(--ink)}
+.vc .period{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:30px;padding-bottom:10px;border-bottom:1px solid var(--gold-line)}
+.vc .period h3{font:700 19px var(--f-display);color:var(--gold)}
+.vc .pmeta{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.vc .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:18px}
+.vc .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.vc .card-top>div{min-width:0}
+.vc .num{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.vc .card h3{font:700 20px/1.3 var(--f-display);max-width:46ch;margin-top:6px}
+.vc .purpose{font-family:var(--f-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.vc .intro{margin-top:16px;font-size:15px;padding:14px 16px;background:var(--sunk);border-radius:10px;border-left:3px solid var(--gold)}
+.vc .intro .lbl,.vc .thesis-lbl,.vc .seo-box .lbl,.vc .cover-box .lbl{display:block;font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:8px}
+.vc .intro .lbl{color:var(--gold)}
+.vc .thesis-lbl{color:var(--ink-3);margin-top:18px}
+.vc .thesis{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.vc .thesis li{position:relative;padding-left:20px;font-size:15px}
+.vc .thesis li::before{content:"";position:absolute;left:2px;top:.65em;width:8px;height:1px;background:var(--gold)}
+.vc .src{display:inline-block;margin-left:8px;font-family:var(--f-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:1px 6px;vertical-align:1px;white-space:nowrap}
+.vc .seo-box{margin-top:18px;padding:14px 16px;background:var(--sunk);border:1px solid var(--line);border-radius:10px}
+.vc .seo-box .lbl{color:var(--ink-3)}
+.vc .meta-row{display:grid;margin-bottom:8px;font-size:14px;color:var(--ink-2)}
+.vc .meta-row b{color:var(--gold-2);font-weight:600;font-size:12px}
+.vc .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vc .chip-kw{font-family:var(--f-mono);font-size:11.5px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--ink-2)}
+.vc .cta-line{margin:14px 0 0;font-size:14px;color:var(--ink-2)}
+.vc .cta-line b{color:var(--ink)}
+.vc .cover-box{margin-top:16px;padding:16px 18px;border-radius:10px;border:1px dashed var(--gold-line)}
+.vc .cover-box .lbl{color:var(--gold)}
+.vc .thesis-cover{font:700 17px var(--f-display);margin-bottom:8px}
+.vc .cover-box p{margin:0 0 6px;font-size:14px;color:var(--ink-2)}
+.vc .cover-box p:last-child{margin-bottom:0}
+.vc .story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.vc .story-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.vc .story-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.vc .story-thesis{font:700 18px/1.25 var(--f-display);min-width:0}
+.vc .slide-no{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);white-space:nowrap;padding-top:3px}
+.vc .facts-line{display:flex;flex-wrap:wrap;gap:8px}
+.vc .fact-pill{font-family:var(--f-mono);font-size:12px;background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.vc .design-note{margin-top:auto;padding:12px 14px;background:var(--sunk);border-radius:9px;font-size:14px;color:var(--ink-2)}
+.vc .design-note b{color:var(--gold-2);font-weight:600}
+.vc details.stage{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:14px;overflow:hidden}
+.vc details.stage[open]{border-color:var(--gold-line)}
+.vc details.stage summary{cursor:pointer;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font:700 15.5px var(--f-display)}
+.vc details.stage summary::-webkit-details-marker{display:none}
+.vc .badge{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.vc .badge.actual{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
+.vc .stage-body{padding:4px 20px 20px;display:grid;border-left:1px solid var(--gold-line);margin-left:28px}
+.vc .stage-item{font-size:14px;color:var(--ink-2);display:flex;gap:12px;padding:8px 0}
+.vc .stage-item .fmt{font-family:var(--f-mono);font-size:10.5px;color:var(--gold);font-weight:600;white-space:nowrap;padding-top:2px;min-width:78px}
+.vc .stage-item .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vc .stage-item .txt b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.vc .card{padding:20px 18px}.vc .story-grid{grid-template-columns:1fr}.vc .cycle-row{flex-direction:column;gap:6px}.vc .stage-body{margin-left:12px}}
+.va header.top{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
+.va header.top h1{font-size:clamp(26px,4vw,40px);line-height:1.15;max-width:22ch}
+.va header.top p{max-width:66ch;color:var(--ink-2);margin:14px 0 0}
+.va .sh{display:grid;gap:8px;margin-bottom:24px;max-width:72ch}
+.va .sh h2{font-size:clamp(20px,2.6vw,26px);line-height:1.25}
+.va .sh p{margin:0;color:var(--ink-2)}
+.va h3{font:700 17px var(--f-display);margin:30px 0 12px}
+.va .num{font-variant-numeric:tabular-nums}
+.va .verdicts{display:grid;gap:10px}
+.va .v{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.va .v p{margin:0;min-width:0;color:var(--ink-2)}
+.va .v p b{display:block;margin-bottom:2px;color:var(--ink)}
+@media(max-width:520px){.va .v{grid-template-columns:1fr;gap:8px}.va .v .pill{justify-self:start}}
+.va .pill{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.va .pill.crit{color:var(--crit);background:var(--crit-soft)} .va .pill.warn{color:var(--warn);background:var(--warn-soft)} .va .pill.good{color:var(--good);background:var(--good-soft)} .va .pill.info{color:var(--ink-2);background:var(--line)}
+.va .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--gold-line);border:1px solid var(--gold-line);border-radius:12px;overflow:hidden;margin-top:28px}
+.va .kpi{background:var(--panel);padding:16px 18px;min-width:0}
+.va .kpi .k{font-size:12.5px;color:var(--ink-3)}
+.va .kpi .n{font:700 26px var(--f-display);margin-top:4px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.va .kpi .s{font-size:13px;color:var(--ink-2)}
+.va .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.va table{border-collapse:collapse;width:100%;font-size:14.5px}
+.va th,.va td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.va th{font:600 11.5px var(--f-mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;background:var(--sunk);white-space:nowrap}
+.va tr:last-child td{border-bottom:0}
+.va td.r,.va th.r{text-align:right}
+.va tr.me td{background:var(--gold-soft)}
+.va tr.me td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.va td .sub{font-size:13px;color:var(--ink-3)}
+.va .barcell{display:flex;align-items:center;gap:10px;min-width:150px}
+.va .barcell i{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--gold);min-width:2px}
+.va .barcell span{font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.va .causes{display:grid;gap:14px}
+.va .cause{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:8px}
+.va .cause-h{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.va .cause-h h3{margin:0;font-size:16.5px}
+.va .cause p{margin:0;color:var(--ink-2);max-width:76ch}
+.va .cause p b{color:var(--ink)}
+.va .cause .next{color:var(--ink);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:8px;padding:10px 12px}
+.va .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+@media(max-width:400px){.va .charts{grid-template-columns:1fr}}
+.va .chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 10px;min-width:0;position:relative}
+.va .chart h3{margin:0 0 2px;font-size:15px}
+.va .chart .cs{font-size:13px;color:var(--ink-3);margin-bottom:8px}
+.va .chart svg{display:block;width:100%;height:auto;overflow:visible}
+.va .chart svg text{fill:var(--ink-3);font-family:var(--f-mono);font-size:10px}
+.va .chart .grid{stroke:var(--line);stroke-width:1}
+.va .chart .ln{fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.va .chart .ar{fill:var(--gold-soft)}
+.va .chart .xh{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3}
+.va .chart .dot{fill:var(--gold);stroke:var(--panel);stroke-width:2}
+.va .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.va .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+@media(max-width:400px){.va .two{grid-template-columns:1fr}}
+.va .note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.va .note h3{margin:0 0 8px;font-size:15.5px}
+.va .note ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--ink-2)}
+.va .note li b{color:var(--ink)}
+.va .phases{display:grid;gap:16px}
+.va .phase{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.va .phase-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--gold-line);background:var(--panel-2)}
+.va .phase-h h3{margin:0;font-size:16.5px;color:var(--gold)}
+.va .phase-h .when{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.va .phase ol{margin:0;padding:14px 18px 16px 36px;display:grid;gap:12px}
+.va .phase li::marker{color:var(--gold);font-family:var(--f-mono)}
+.va .phase li b{display:block}
+.va .phase li span{color:var(--ink-2);font-size:15px}
+.va .small{font-size:14px;color:var(--ink-2);max-width:78ch}
+.va .src{display:grid;gap:6px;font-size:14px}
+.va .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.va .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.va .chart .b1{fill:var(--gold)} .va .chart .b2{fill:#6E9BD1} .va .chart .hl{fill:var(--crit-soft)}
+.va .chart .lbl{fill:var(--ink-2);font-size:10px}
+.va .steps{display:grid;gap:10px;counter-reset:s;margin:0;padding:0;list-style:none}
+.va .steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 54px;position:relative;color:var(--ink-2)}
+.va .steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold);font:600 12px/24px var(--f-mono);text-align:center}
+.va .steps li b{display:block;color:var(--ink)}
+.va .up{color:var(--good)} .va .down{color:var(--crit)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar-in">
+    <div class="id"><span class="mark">H<i>|</i>D<i>|</i>R<small>GROUP</small></span><span class="sep"></span><b>Редент · Воронеж · диагностика</b></div>
+  </div>
+  <div class="subnav"><div class="subnav-in" id="subnav">
+    <button type="button" data-to="summary">Итог</button>
+    <button type="button" data-to="cabinet">Кабинет ЯБ</button>
+    <button type="button" data-to="cliff">Обрыв 19 октября</button>
+    <button type="button" data-to="leads">Заявки и телефоны</button>
+    <button type="button" data-to="demand">Спрос</button>
+    <button type="button" data-to="rivals">Конкуренты</button>
+    <button type="button" data-to="queries">Как находят</button>
+    <button type="button" data-to="method">Методика</button>
+  </div></div>
+</div>
+<main class="va"><div class="wrap">
+
+<header class="top" id="summary">
+  <span class="eyebrow">Воронеж · стоматология · данные на 08.12.2026</span>
+  <h1>Что происходит с карточкой «Редент» в Яндексе</h1>
+  <p>Статистика кабинета Яндекс Бизнеса за 2026 год, заявки с формы, история изменений карточки, спрос по Вордстату и конкуренты в радиусе 1 км. Только цифры из кабинета и Вордстата.</p>
+  <div class="verdicts" style="margin-top:28px">
+    <div class="v"><span class="pill info">факт</span><p><b>Август — середина октября: в Яндекс Картах был всплеск</b>Открытий карточки в Картах — 14 140 в августе и 16 657 в сентябре. За январь–июль в среднем 3 274 в месяц. Нажатий «Позвонить» из Карт — 682 и 668 против 87 в среднем за январь–июль.</p></div>
+    <div class="v"><span class="pill crit">факт</span><p><b>С недели 19 октября всплеска нет</b>Нажатий «Позвонить» из Карт было 87–214 в неделю, стало 6–15. Маршрутов из Карт было 95–277 в неделю, стало 4–17.</p></div>
+    <div class="v"><span class="pill info">факт</span><p><b>Кабинет сравнивает ноябрь с периодом, где была часть всплеска</b>За 07.11–07.12 кабинет показывает −70% звонков и −78% маршрутов к 07.10–06.11. К январю–июлю: нажатий «Позвонить» в ноябре на 35% меньше, маршрутов — на 44%.</p></div>
+    <div class="v"><span class="pill crit">факт</span><p><b>Заявок с формы Яндекса нет с 26 сентября</b>Форма включена. С 5 июля по 26 сентября пришло 17 заявок, с 27 сентября по 8 декабря — ни одной.</p></div>
+    <div class="v"><span class="pill good">факт</span><p><b>Спрос в Воронеже вырос</b>«стоматология» — 70 581 запрос в ноябре 2026, на 14% больше, чем в ноябре 2025, и максимум за 2 года. Звонки из Яндекс Поиска весь год на одном уровне: 47–96 в месяц, в ноябре 59.</p></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="k">«Позвонить» из Карт, ноябрь</div><div class="n">39</div><div class="s">сентябрь — 668 · январь–июль в среднем — 87</div></div>
+    <div class="kpi"><div class="k">Открытий в Картах, ноябрь</div><div class="n">3 012</div><div class="s">сентябрь — 16 657 · январь–июль в среднем — 3 274</div></div>
+    <div class="kpi"><div class="k">«Позвонить» из Поиска, ноябрь</div><div class="n">59</div><div class="s">январь–июль в среднем — 61</div></div>
+    <div class="kpi"><div class="k">Заявок с формы после 26.09</div><div class="n">0</div><div class="s">июль — 7 · август — 5 · сентябрь — 5</div></div>
+  </div>
+</header>
+
+<section id="cabinet">
+  <div class="sh"><h2>Кабинет Яндекс Бизнеса: 2026 год по месяцам</h2><p>«Статистика → Профиль в Яндексе», выгрузка 08.12.2026. Декабрь — 1–7 число. Яндекс предупреждает, что данные последних дней могут дополняться.</p></div>
+  <div class="charts">
+    <div class="chart" id="ch-calls"><h3>Нажатия «Позвонить» по месяцам</h3><div class="cs">из Яндекс Карт и из Яндекс Поиска</div><div class="legend"><span><i style="background:var(--gold)"></i>Карты</span><span><i style="background:#6E9BD1"></i>Поиск</span></div></div>
+    <div class="chart" id="ch-views"><h3>Открытия карточки в Яндекс Картах</h3><div class="cs">по месяцам, тысяч</div></div>
+  </div>
+  <h3>Все показатели</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Месяц</th><th class="r">Открытий всего</th><th class="r">из Карт</th><th class="r">из Поиска</th><th class="r">«Позвонить»</th><th class="r">из Карт</th><th class="r">из Поиска</th><th class="r">Маршруты</th><th class="r">На сайт</th></tr></thead>
+    <tbody id="t-month"></tbody>
+  </table></div>
+  <p class="small" style="margin-top:12px">Открытий в Картах в ноябре почти столько же, сколько в среднем за январь–июль (3 012 и 3 274). Нажатий «Позвонить» на 100 открытий в Картах: январь–июль — 2,7, ноябрь — 1,3.</p>
+</section>
+
+<section id="cliff">
+  <div class="sh"><h2>Обрыв в неделю 19 октября</h2><p>Яндекс Карты по неделям, 07.09–07.12.2026.</p></div>
+  <div class="chart" id="ch-week"><h3>Нажатия «Позвонить» и маршруты из Яндекс Карт</h3><div class="cs">по неделям</div><div class="legend"><span><i style="background:var(--gold)"></i>«Позвонить»</span><span><i style="background:#6E9BD1"></i>Маршруты</span></div></div>
+  <h3>Что ещё было в период всплеска</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Показатель</th><th>Факт</th></tr></thead>
+    <tbody>
+      <tr><td>Реклама в Картах</td><td>В отчёте «Конкуренты» за 28.09–04.10 у «Редент» отметка «Отсутствует рекламное продвижение на Картах». У Дельты, Зубов за один день и ДентТайм — «Включено рекламное продвижение».</td></tr>
+      <tr><td>Дискавери-переходы</td><td>28.09–04.10: 2 981 переход в «Редент» за неделю — 42% всех переходов в 29 стоматологий в радиусе 1 км.</td></tr>
+      <tr><td>Переходы на сайт</td><td>Август — 130, сентябрь — 96. Январь — 278, январь–июль в среднем — 156.</td></tr>
+      <tr><td>Кто правил карточку</td><td>Август–сентябрь: аккаунты strategiya.rosta.technical и strategiya.rosta2019 — 25 записей в истории изменений. Последняя — в сентябре.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="leads">
+  <div class="sh"><h2>Заявки и телефоны</h2></div>
+  <h3>Заявки с формы Яндекс Бизнеса</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Месяц 2026</th><th class="r">Заявок</th><th>Даты</th></tr></thead>
+    <tbody>
+      <tr><td>июль</td><td class="r num">7</td><td>05, 07, 14, 18, 21, 22, 26</td></tr>
+      <tr><td>август</td><td class="r num">5</td><td>04, 04, 06, 19, 29</td></tr>
+      <tr><td>сентябрь</td><td class="r num">5</td><td>05, 11, 14, 15, 26</td></tr>
+      <tr class="me"><td>27.09 — 08.12</td><td class="r num">0</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:12px">Форма включена, кнопка — «Получить консультацию». Уведомления о заявках настроены на redent@inbox.ru и +7 900 952-58-89.</p>
+  <h3>Телефоны в карточке</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Дата</th><th>Кто</th><th>Стало в карточке</th></tr></thead>
+    <tbody>
+      <tr><td>30.05.2026</td><td>alferjev2019</td><td>+7 (473) 201-67-13, +7 (951) 870-60-99</td></tr>
+      <tr><td>01.06.2026</td><td>s.r.e.dent</td><td>+7 (966) 778-85-94 — один номер</td></tr>
+      <tr><td>18.08.2026</td><td>strategiya.rosta.technical</td><td>+7 (966) 778-85-94 с подписью «Записаться»</td></tr>
+      <tr class="me"><td>08.09.2026</td><td>alferjev2019</td><td>+7 (473) 201-67-13 «Записаться» — один номер, действует сейчас</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:12px">На сайте redent.pro указаны +7 (473) 201-67-13 и +7 (951) 870-60-99. Сайт открывается, на главной три формы записи и онлайн-чат.</p>
+</section>
+
+<section id="demand">
+  <div class="sh"><h2>Спрос в Воронеже</h2><p>Вордстат, регион «Воронеж», все устройства, запросов в месяц.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Запрос</th><th class="r">ноябрь 2025</th><th class="r">август 2026</th><th class="r">сентябрь 2026</th><th class="r">октябрь 2026</th><th class="r">ноябрь 2026</th></tr></thead>
+    <tbody id="t-demand"></tbody>
+  </table></div>
+  <p class="small" style="margin-top:12px">Общий запрос «стоматология» в ноябре вырос на 13% к октябрю. Запросы по услугам выросли сильнее: «имплантация зубов» — в 6 раз, «удаление зуба», «лечение зубов», «чистка зубов» — в 1,9–2,6 раза.</p>
+</section>
+
+<section id="rivals">
+  <div class="sh"><h2>Конкуренты в радиусе 1 км</h2><p>Отчёт «Конкуренты» кабинета. Последняя посчитанная Яндексом неделя — 28.09–04.10, позже отчёт не обновлялся.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th class="r">Место</th><th>Клиника</th><th class="r">Доля трафика</th><th class="r">Оценки</th><th class="r">Отзывы</th><th>Реклама в Картах</th><th>Акции</th><th class="r">Услуг</th></tr></thead>
+    <tbody>
+      <tr class="me"><td class="r">1</td><td>Редент</td><td class="r">46%</td><td class="r">268</td><td class="r">177</td><td>нет</td><td>нет</td><td class="r">29</td></tr>
+      <tr><td class="r">2</td><td>Дельта</td><td class="r">24%</td><td class="r">3 119</td><td class="r">2 839</td><td>есть</td><td>1</td><td class="r">44</td></tr>
+      <tr><td class="r">3</td><td>Зубы за один день</td><td class="r">18%</td><td class="r">532</td><td class="r">445</td><td>есть</td><td>1</td><td class="r">152</td></tr>
+      <tr><td class="r">4</td><td>Стоматология ДентТайм</td><td class="r">5%</td><td class="r">1 451</td><td class="r">1 123</td><td>есть</td><td>нет</td><td class="r">44</td></tr>
+      <tr><td class="r">5</td><td>Стоматологическая клиника ВГМУ им. Н. Н. Бурденко</td><td class="r">4%</td><td class="r">530</td><td class="r">183</td><td>нет</td><td>нет</td><td class="r">55</td></tr>
+      <tr><td class="r">6</td><td>Стоматоша</td><td class="r">1%</td><td class="r">359</td><td class="r">173</td><td>нет</td><td>нет</td><td class="r">43</td></tr>
+      <tr><td class="r">7</td><td>МистерДент</td><td class="r">&lt;1%</td><td class="r">157</td><td class="r">114</td><td>нет</td><td>нет</td><td class="r">24</td></tr>
+      <tr><td class="r">8</td><td>Практик</td><td class="r">&lt;1%</td><td class="r">99</td><td class="r">40</td><td>нет</td><td>нет</td><td class="r">0</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two" style="margin-top:20px">
+    <div class="note"><h3>Радиус в цифрах, 28.09–04.10</h3><ul>
+      <li><b>29 стоматологий</b> в радиусе 1 км от Кольцовской, 30.</li>
+      <li><b>7 075 дискавери-переходов</b> за неделю во все эти клиники, из них 2 981 — в «Редент».</li>
+      <li>Оценок у «Редент» сейчас 272: у Дельты — 3 119, у ДентТайм — 1 451.</li>
+    </ul></div>
+    <div class="note"><h3>Выдача Яндекс Карт, декабрь</h3><ul>
+      <li>У МигЛайн, Эры, Дентики, ДентТайм, «Стоматолог и Я» в выдаче значок <b>«Хорошее место 2026»</b> и подборка «Стоматологии в Воронеже: здоровье зубов от лауреатов Хорошего места 2026». У «Редент» значка нет.</li>
+      <li>В выдаче по стоматологиям появился фильтр «Хорошее место».</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="queries">
+  <div class="sh"><h2>Как находят карточку сейчас</h2><p>Раздел «Как вас находят»: последние 51 визит в карточку, 3–6 декабря.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Откуда пришли</th><th class="r">Визитов</th></tr></thead>
+    <tbody>
+      <tr><td>Поиск в Картах по общим запросам: «стоматология», «стоматологическая клиника», «стоматологическая поликлиника», «брекеты», «имплант», «чистка зубов…», «стоматолог терапевт»</td><td class="r num">25</td></tr>
+      <tr><td>Поиск по названию «Редент» / redent в Картах и Навигаторе</td><td class="r num">13</td></tr>
+      <tr><td>Переход по ссылке в Карты (с yandex.ru, google.com, по названию)</td><td class="r num">8</td></tr>
+      <tr><td>Клик по метке на карте</td><td class="r num">4</td></tr>
+      <tr><td>Дискавери-переход, «Размещение на похожих организациях»</td><td class="r num">1</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="method">
+  <div class="sh"><h2>Источники</h2></div>
+  <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:6px">
+    <li>Кабинет Яндекс Бизнеса, 08.12.2026: «Статистика → Профиль в Яндексе» за 01.01–07.12.2026 по месяцам и за 07.09–07.12.2026 по неделям с разбивкой Карты / Поиск / Навигатор; «Как вас находят»; «Форма заявки → Заявки» и «Настройки»; «Изменения»; «Конкуренты».</li>
+    <li>Вордстат: регион «Воронеж», все устройства, по месяцам, декабрь 2024 — ноябрь 2026.</li>
+    <li>Выдача Яндекс Карт по Воронежу и сайт redent.pro — 07.12.2026.</li>
+  </ul>
+</section>
+</div></main>
+<script>
+const MON=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек*'];
+const ROWS=[[94086,2745,91268,270,169,96,186,278],[36708,2677,33909,183,122,60,170,166],[27277,5272,21922,122,72,49,57,126],[30072,4649,25269,110,46,60,59,162],[19883,3291,16343,118,70,47,46,103],[22404,1183,21112,95,28,58,32,121],[63441,3099,60068,164,101,58,130,137],[47359,14140,32901,750,682,58,898,130],[75471,16657,58592,758,668,87,836,96],[50328,10432,39543,346,274,68,302,169],[32350,3012,29186,99,39,59,54,97],[6761,724,5969,28,15,13,18,33]];
+const fmt=n=>n.toLocaleString('ru-RU');
+document.getElementById('t-month').innerHTML=ROWS.map((r,i)=>`<tr${i>=7&&i<=9?' class="me"':''}><td>${MON[i]}</td><td class="r num">${fmt(r[0])}</td><td class="r num">${fmt(r[1])}</td><td class="r num">${fmt(r[2])}</td><td class="r num">${fmt(r[3])}</td><td class="r num">${fmt(r[4])}</td><td class="r num">${fmt(r[5])}</td><td class="r num">${fmt(r[6])}</td><td class="r num">${fmt(r[7])}</td></tr>`).join('');
+const DEM=[['стоматология',62159,61479,63406,62293,70581],['стоматология воронеж',35186,35215,35409,35765,41833],['стоматологическая клиника',1944,1774,1809,2171,2397],['удаление зуба',8271,7962,7818,7209,15408],['брекеты',7012,7543,7354,6778,6730],['лечение зубов',3009,2201,2575,2538,6545],['чистка зубов',2986,3286,3276,3177,6059],['имплантация зубов',1708,1121,1436,1510,9240]];
+document.getElementById('t-demand').innerHTML=DEM.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map((v,i)=>`<td class="r num"${i===4?' style="color:var(--gold);font-weight:600"':''}>${fmt(v)}</td>`).join('')}</tr>`).join('');
+function bars(id,labels,series,opt={}){
+  const box=document.getElementById(id),W=opt.W||560,H=opt.H||210,L=40,R=8,T=10,B=26,n=labels.length,k=series.length;
+  const mx=opt.max||Math.max(...series.flat())*1.08;const y=v=>T+(H-T-B)*(1-v/mx);const gw=(W-L-R)/n,bw=Math.min(18,(gw-6)/k);
+  let g='';for(let i=0;i<=4;i++){const v=mx*i/4,yy=y(v);g+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}"/><text x="${L-6}" y="${yy+3}" text-anchor="end">${opt.k?Math.round(v/1000)+'k':Math.round(v)}</text>`}
+  if(opt.hl)opt.hl.forEach(([a,b])=>{g=`<rect class="hl" x="${L+a*gw}" y="${T}" width="${(b-a+1)*gw}" height="${H-T-B}"/>`+g});
+  labels.forEach((lb,i)=>{const x0=L+i*gw+(gw-bw*k)/2;series.forEach((s,j)=>{const v=s[i];g+=`<rect class="b${j+1}" x="${x0+j*bw}" y="${y(v)}" width="${bw-1}" height="${Math.max(1,y(0)-y(v))}" rx="1"><title>${lb}: ${fmt(v)}</title></rect>`});g+=`<text x="${L+i*gw+gw/2}" y="${H-8}" text-anchor="middle">${lb}</text>`});
+  box.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${box.querySelector('h3').textContent}">${g}</svg>`);
+}
+bars('ch-calls',MON,[ROWS.map(r=>r[4]),ROWS.map(r=>r[5])],{hl:[[7,9]]});
+bars('ch-views',MON,[ROWS.map(r=>r[1])],{k:true,hl:[[7,9]]});
+const WK=['7.09','14.09','21.09','28.09','5.10','12.10','19.10','26.10','2.11','9.11','16.11','23.11','30.11','7.12*'];
+bars('ch-week',WK,[[154,214,199,87,132,99,12,12,15,10,7,6,13,3],[188,277,255,95,145,111,6,4,17,16,8,6,10,5]],{hl:[[6,6]],W:1040,H:240});
+const sub=document.getElementById('subnav');
+sub.addEventListener('click',e=>{const t=e.target.closest('[data-to]');if(!t)return;document.getElementById(t.dataset.to)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});sub.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))});
+</script>
+</body>
+</html>
