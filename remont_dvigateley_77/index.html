@@ -3,449 +3,405 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ремонт двигателей 77 — ТЗ</title>
+<title>Ремонт двигателей 77 — ТЗ, этап 4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout: single sticky top bar + one reading column; client palette lives only in swatches and design notes */
 :root{
-  --ocean:#0E3B47; --teal:#1B6B78; --ice:#F5F8F8; --roe:#C4572B;
-  --ink:#12262A; --ink-soft:#4C6066; --line:#DCE6E6; --card:#FFFFFF; --bg:#F5F8F8;
-  --mono:'IBM Plex Mono', ui-monospace, Menlo, monospace;
-  --disp:'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --body:'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  color-scheme:dark;
+  --bg:#0F1B2D; --panel:#16263E; --panel-2:#1B2E4A; --sunk:#0C1626;
+  --ink:#EEF1F5; --ink-2:#B8C2CF; --ink-3:#8794A6;
+  --line:rgba(152,161,172,.20); --gold-line:rgba(227,192,138,.30);
+  --gold:#E3C08A; --gold-2:#D9B870; --bronze:#B89A5A; --gold-soft:rgba(227,192,138,.10);
+  --crit:#F08A7E; --crit-soft:rgba(240,138,126,.13); --good:#7FCBA4; --good-soft:rgba(127,203,164,.13); --warn:#E8B65F; --warn-soft:rgba(232,182,95,.13);
+  --f-mark:'EB Garamond',Georgia,serif; --f-display:'Montserrat',system-ui,sans-serif; --f-body:'Manrope',system-ui,-apple-system,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ocean:#8FD5E3; --teal:#5FC2D0; --ice:#0B1E22; --roe:#E98A5C;
-    --ink:#EAF3F3; --ink-soft:#A9BEC2; --line:#22383D; --card:#102428; --bg:#0B1E22; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --ocean:#8FD5E3; --teal:#5FC2D0; --ice:#0B1E22; --roe:#E98A5C;
-  --ink:#EAF3F3; --ink-soft:#A9BEC2; --line:#22383D; --card:#102428; --bg:#0B1E22; color-scheme:dark;
-}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;font-size:15px}
-h1,h2,h3,h4{font-family:var(--disp);font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}
-a{color:var(--teal)}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--roe);outline-offset:3px;border-radius:4px}
-
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;
-  background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);padding:14px max(16px,calc((100% - 980px)/2 + 28px))}
-.topbar .brand{font-family:var(--disp);font-weight:700;font-size:17px;color:var(--ocean);margin-right:auto}
-.topbar nav{display:flex;gap:6px 18px;flex-wrap:wrap}
-.topbar nav a{font-size:13.5px;color:var(--ink-soft);text-decoration:none;font-weight:600}
-.topbar nav a:hover{color:var(--roe)}
-
-.wrap{max-width:980px;margin:0 auto;padding-inline:28px}
-@media (max-width:560px){.wrap{padding-inline:16px}}
-section{padding-block:56px;border-bottom:1px solid var(--line);scroll-margin-top:70px}
-section:last-of-type{border-bottom:none}
-.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--roe);margin-bottom:10px}
-h1.title{font-size:clamp(28px,5vw,40px);line-height:1.12}
-h2.title{font-size:clamp(23px,4vw,28px);line-height:1.2}
-.lede{color:var(--ink-soft);max-width:66ch;margin:10px 0 0;font-size:15px}
-
-.facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
-.fact{background:var(--card);padding:16px 18px;min-width:0}
-.fact .k{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
-.fact .v{font-size:14.5px;font-weight:600;margin-top:6px}
-
-.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:24px}
-.sw{border-radius:14px;min-height:132px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;border:1px solid var(--line)}
-.sw .role{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;opacity:.85}
-.sw .name{font-family:var(--disp);font-weight:600;font-size:15px;line-height:1.25}
-.sw .hex{font-family:var(--mono);font-size:13px;font-weight:600}
-.sw.light{color:#FFFFFF}
-.sw.dark{color:#15273B}
-
-.timeline{display:grid;gap:12px;margin-top:24px}
-.stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
-.stage summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--disp);font-weight:600;font-size:15.5px}
-.stage summary::-webkit-details-marker{display:none}
-.stage summary::before{content:"▸";color:var(--ink-soft);font-size:13px;transition:transform .15s}
-.stage[open] summary::before{transform:rotate(90deg)}
-.stage .when{font-family:var(--mono);font-size:11px;color:var(--ink-soft);font-weight:400}
-.badge{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--roe) 15%,transparent);color:var(--roe)}
-.stage-body{margin-top:14px}
-.stage-body p{margin:0;color:var(--ink-soft);font-size:14px;max-width:70ch}
-.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-.flow span{font-size:13px;background:var(--ice);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-.flow i{font-style:normal;color:var(--ink-soft)}
-
-.tone-banner{margin-top:22px;background:color-mix(in srgb,var(--teal) 9%,var(--card));border:1px solid color-mix(in srgb,var(--teal) 30%,var(--line));border-radius:12px;padding:14px 18px;font-size:14px}
-.tone-banner b{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--teal);display:block;margin-bottom:4px}
-
-.theme-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-top:20px}
-@media (max-width:560px){.theme-card{padding:20px 18px}}
-.theme-head{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;align-items:flex-start}
-.theme-head .num{font-family:var(--mono);font-size:11px;color:var(--roe);letter-spacing:.06em;text-transform:uppercase;width:100%}
-.theme-head h3{font-size:19px;line-height:1.3;max-width:600px;flex:1 1 300px;min-width:0}
-.tag{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal);border-radius:999px;padding:5px 11px;white-space:nowrap}
-.why{font-size:14px;color:var(--ink-soft);margin-top:10px;max-width:70ch}
-.blk{margin-top:18px}
-.blk-h{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);margin-bottom:6px}
-.voice{border-left:3px solid var(--roe);padding:4px 0 4px 14px;font-size:15px;max-width:70ch}
-ul.thesis{margin:0;padding-left:18px;font-size:14.5px;max-width:72ch}
-ul.thesis li{margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font-family:var(--mono);font-size:11.5px;background:var(--ice);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--ink-soft)}
-.meta{font-size:13.5px;color:var(--ink-soft);max-width:72ch}
-.cta{font-size:14.5px;font-weight:600;color:var(--roe)}
-.cover-box{margin-top:18px;background:var(--ice);border:1px dashed color-mix(in srgb,var(--ink-soft) 40%,var(--line));border-radius:12px;padding:14px 16px;font-size:14px}
-.cover-box .blk-h{color:var(--roe)}
-.cover-box dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}
-.cover-box dt{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
-.cover-box dd{margin:0;min-width:0}
-@media (max-width:520px){.cover-box dl{grid-template-columns:1fr}.cover-box dd{margin-bottom:6px}}
-
-.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
-.story-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
-.story-card .slide-tag{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--roe);letter-spacing:.06em;display:block;margin-bottom:8px}
-.story-card h4{font-size:16.5px}
-.story-card .lead{font-size:13.5px;color:var(--ink-soft);margin:6px 0 0}
-.story-card ul{margin:12px 0 0;padding-left:17px;font-size:14px}
-.story-card ul li{margin-bottom:4px}
-.story-card .chips{margin-top:12px}
-.design-note{margin-top:14px;background:var(--ice);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--ink-soft)}
-.design-note b{color:var(--ink)}
-
-.road{list-style:none;margin:14px 0 0;padding:0;position:relative}
-.road::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.road li{position:relative;padding:0 0 14px 28px}
-.road li:last-child{padding-bottom:0}
-.road li::before{content:"";position:absolute;left:1px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--card);border:2px solid var(--teal)}
-.road li.st::before{border-color:var(--roe)}
-.road .fmt{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
-.road li.st .fmt{color:var(--roe)}
-.road .t{font-weight:600;font-size:14.5px;display:block;margin-top:1px}
-.road .d{font-size:13.5px;color:var(--ink-soft);display:block}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--sunk)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em}
+a{color:var(--gold)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,22,38,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold-line)}
+.bar-in,.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{display:flex;align-items:center;gap:18px;padding-block:12px}
+.id{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.mark{font-family:var(--f-mark);font-weight:600;color:var(--gold);font-size:17px;letter-spacing:.32em;white-space:nowrap}
+.mark i{font-style:normal;color:var(--bronze);margin:0 .05em}
+.mark small{font-size:12.5px;letter-spacing:.42em;color:var(--ink-2);margin-left:.4em}
+.id .sep{width:1px;height:22px;background:var(--gold-line)}
+.id b{font-family:var(--f-display);font-weight:600;font-size:14.5px;white-space:nowrap}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font:500 12.5px var(--f-mono);color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap;text-decoration:none}
+.nav a:hover{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
+@media(max-width:640px){.bar-in{flex-wrap:wrap;gap:10px}.id .sep,.id b{display:none}.nav{width:100%}}
+main section{padding-block:48px;border-bottom:1px solid var(--line);scroll-margin-top:72px}
+main section:last-of-type{border-bottom:0}
+.hero{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);display:block;margin-bottom:12px}
+.hero h1{font-size:clamp(26px,4vw,40px);line-height:1.12;max-width:24ch}
+.lead{margin:14px 0 0;max-width:64ch;color:var(--ink-2);font-size:16.5px}
+.factgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:30px}
+.fact{background:var(--panel);padding:16px 18px}
+.fact .k{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.fact .v{margin-top:6px;font:700 15.5px var(--f-display)}
+.fact .v small{display:block;font:500 13px var(--f-body);color:var(--ink-2);margin-top:3px}
+.sec-head{margin-bottom:26px;display:grid;gap:6px;max-width:72ch}
+.sec-num{font-family:var(--f-mono);font-size:12px;color:var(--gold);font-weight:600}
+.sec-head h2{font-size:clamp(22px,3vw,28px)}
+.sec-head p{margin:0;color:var(--ink-2)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11.5px var(--f-mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;background:var(--sunk);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td .sub2{display:block;font-size:13px;color:var(--ink-3)}
+.pill{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill.good{color:var(--good);background:var(--good-soft)} .pill.crit{color:var(--crit);background:var(--crit-soft)} .pill.info{color:var(--ink-2);background:var(--line)} .pill.warn{color:var(--warn);background:var(--warn-soft)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--gold-line);border:1px solid var(--gold-line);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.kpi{background:var(--panel);padding:16px 18px}
+.kpi .k{font-size:12.5px;color:var(--ink-3)}
+.kpi .n{font:700 24px var(--f-display);margin-top:4px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.kpi .n s{color:var(--ink-3);font-weight:600;font-size:17px;text-decoration:none;margin-right:6px}
+.small{font-size:14px;color:var(--ink-2);max-width:78ch;margin:12px 0 0}
+h3.tsub{font:700 17px var(--f-display);margin:30px 0 12px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.swatch{border-radius:12px;padding:18px 16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line)}
+.swatch .role{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.swatch .name{font-weight:700;font-size:14.5px;margin-top:5px}
+.swatch .hex{font-family:var(--f-mono);font-size:12.5px;margin-top:3px;opacity:.85}
+.cycle{display:grid;gap:12px}
+.cycle-row{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.cycle-row .tag{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--gold);white-space:nowrap;padding-top:3px;min-width:64px}
+.cycle-row p{margin:0;font-size:15px}
+.qline{display:block;margin-top:8px;font-family:var(--f-mono);font-size:12px;color:var(--gold-2)}
+details.prev{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:14px}
+details.prev summary{cursor:pointer;padding:14px 18px;list-style:none;font:700 15px var(--f-display);color:var(--ink-2)}
+details.prev summary::-webkit-details-marker{display:none}
+details.prev .cycle{padding:0 18px 18px}
+details.prev .cycle-row{background:var(--sunk)}
+.tone-banner{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:10px;padding:13px 16px;font-size:14px;color:var(--ink-2)}
+.tone-banner b{color:var(--ink)}
+.period{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:30px;padding-bottom:10px;border-bottom:1px solid var(--gold-line)}
+.period h3{font:700 19px var(--f-display);color:var(--gold)}
+.pmeta{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:18px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.num{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.card h3{font:700 20px/1.3 var(--f-display);max-width:46ch;margin-top:6px}
+.purpose{font-family:var(--f-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.intro{margin-top:16px;font-size:15px;padding:14px 16px;background:var(--sunk);border-radius:10px;border-left:3px solid var(--gold)}
+.lbl{display:block;font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:8px;color:var(--ink-3)}
+.intro .lbl,.cover-box .lbl{color:var(--gold)}
+.link-box{margin-top:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.link-box b{color:var(--ink)}
+.thesis-lbl{margin-top:18px}
+.thesis{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.thesis li{position:relative;padding-left:20px;font-size:15px}
+.thesis li::before{content:"";position:absolute;left:2px;top:.65em;width:8px;height:1px;background:var(--gold)}
+.src{display:inline-block;margin-left:8px;font-family:var(--f-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:1px 6px;vertical-align:1px;white-space:nowrap}
+.seo-box{margin-top:18px;padding:14px 16px;background:var(--sunk);border:1px solid var(--line);border-radius:10px}
+.meta-row{margin-bottom:8px;font-size:14px;color:var(--ink-2)}
+.meta-row b{color:var(--gold-2);font-weight:600;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip-kw{font-family:var(--f-mono);font-size:11.5px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--ink-2)}
+.cta-line{margin:14px 0 0;font-size:14.5px;color:var(--ink-2);padding:12px 14px;border:1px solid var(--gold-line);border-radius:10px}
+.cta-line b{color:var(--gold)}
+.cover-box{margin-top:16px;padding:16px 18px;border-radius:10px;border:1px dashed var(--gold-line)}
+.thesis-cover{font:700 17px var(--f-display);margin-bottom:8px}
+.cover-box p{margin:0 0 6px;font-size:14px;color:var(--ink-2)}
+.cover-box p:last-child{margin-bottom:0}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.story-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.story-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.story-thesis{font:700 18px/1.25 var(--f-display)}
+.slide-no{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);white-space:nowrap;padding-top:3px}
+.facts-line{display:flex;flex-wrap:wrap;gap:8px}
+.fact-pill{font-family:var(--f-mono);font-size:12px;background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.story-cta{font-size:14px;color:var(--ink)}
+.story-cta b{color:var(--gold);font-weight:600}
+.design-note{margin-top:auto;padding:12px 14px;background:var(--sunk);border-radius:9px;font-size:14px;color:var(--ink-2)}
+.design-note b{color:var(--gold-2);font-weight:600}
+details.stage{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:14px;overflow:hidden}
+details.stage[open]{border-color:var(--gold-line)}
+details.stage summary{cursor:pointer;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font:700 15.5px var(--f-display)}
+details.stage summary::-webkit-details-marker{display:none}
+.badge{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.badge.actual{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
+.badge.done{background:var(--good-soft);color:var(--good)}
+.stage-body{padding:4px 20px 20px;display:grid;border-left:1px solid var(--gold-line);margin-left:28px}
+.stage-item{font-size:14px;color:var(--ink-2);display:flex;gap:12px;padding:8px 0}
+.stage-item .fmt{font-family:var(--f-mono);font-size:10.5px;color:var(--gold);font-weight:600;white-space:nowrap;padding-top:2px;min-width:78px}
+.stage-item .txt{display:flex;flex-direction:column;gap:2px}
+.stage-item .txt b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.card{padding:20px 18px}.story-grid{grid-template-columns:1fr}.cycle-row{flex-direction:column;gap:6px}.stage-body{margin-left:12px}.stage-item{flex-direction:column;gap:2px}table{font-size:13px}}
 </style>
 </head>
 <body>
-<style>
-.stage-h{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin:40px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.stage-h:first-of-type{margin-top:28px}
-.badge.next{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
-</style>
+<div class="bar">
+  <div class="bar-in">
+    <div class="id"><span class="mark">H<i>|</i>D<i>|</i>R<small>GROUP</small></span><span class="sep"></span><b>«Ремонт двигателей 77» · Москва</b></div>
+    <nav class="nav" aria-label="Разделы ТЗ">
+      <a href="#company">Компания</a><a href="#positions">Позиции</a><a href="#brandbook">Брендбук</a><a href="#cycle">Логика цикла</a><a href="#news">Новости</a><a href="#stories">Сторис</a><a href="#map">Карта тем</a>
+    </nav>
+  </div>
+</div>
 
-<header class="topbar">
-  <div class="brand">«Ремонт двигателей 77»</div>
-  <nav aria-label="Разделы">
-    <a href="#company">Компания</a>
-    <a href="#brandbook">Брендбук</a>
-    <a href="#cycle">Логика цикла</a>
-    <a href="#news">Новости</a>
-    <a href="#stories">Сторис</a>
-    <a href="#map">Карта тем</a>
-  </nav>
-</header>
-
-<main class="wrap">
-
-  <section id="company">
-    <div class="eyebrow">01 · Компания</div>
-    <h1 class="title">«Ремонт двигателей 77», Москва</h1>
-    <p class="lede">Автосервис занимается профессиональным ремонтом двигателей и не только, так же большой склад с наличием новых и бу двигателей. Публикация новостей и сторис — карточка компании на Яндекс Картах и в 2ГИС.</p>
-    <div class="facts-grid">
-      <div class="fact"><div class="k">Наименование</div><div class="v">Ремонт двигателей 77</div></div>
-      <div class="fact"><div class="k">Рубрики</div><div class="v">Автосервис, автотехцентр · ремонт двигателей · кузовной ремонт</div></div>
-      <div class="fact"><div class="k">Адрес</div><div class="v">Москва, Автомобильный проезд, 8, стр. 21</div></div>
+<main><div class="wrap">
+  <section class="hero" id="company">
+    <span class="eyebrow">Автосервис, автотехцентр · ремонт двигателей · Москва, Автомобильный проезд, 8, стр. 21</span>
+    <h1>«Ремонт двигателей 77» — ТЗ на контент, этап 4</h1>
+    <p class="lead">2 новости с обложкой и 2 сторис в формате презентации, один слайд. Этапы 1–3 рассказали о ремонте и продаже двигателей, капитальном ремонте, замене двигателя и кузовном ремонте. Этап 4 идёт внутрь двигателя: с чего начинается ремонт — диагностика, эндоскопия и дефектовка, — и плановая работа, которую делают чаще всего, — замена цепи и ремня ГРМ. Публикация — карточка компании «Ремонт двигателей 77» на Яндекс Картах и 2ГИС.</p>
+    <div class="factgrid">
+      <div class="fact"><div class="k">Компания</div><div class="v">«Ремонт двигателей 77» <small>Автосервис занимается профессиональным ремонтом двигателей и не только</small></div></div>
+      <div class="fact"><div class="k">Адрес</div><div class="v">Москва, Автомобильный проезд, 8, стр. 21 <small>остановка «Пекуновский тупик» — 510 м</small></div></div>
       <div class="fact"><div class="k">Режим работы</div><div class="v">Ежедневно с 9-21</div></div>
-      <div class="fact"><div class="k">Телефон</div><div class="v">+79260303977</div></div>
-      <div class="fact"><div class="k">Основные услуги</div><div class="v">Ремонт двигателя · Техобслуживание авто · Продажа двигателей новых и бу · Ремонт ходовой части · Ремонт тормозной системы · Автоэлектрик · Кузовной ремонт</div></div>
-      <div class="fact"><div class="k">Преимущества</div><div class="v">Быстрый, качественный и недорогой ремонт двигателей · Продажа новых и бу двигателей из наличия с собственного склада · При установке двигателя в нашем автосервисе действует расширенная гарантия</div></div>
-      <div class="fact"><div class="k">Приоритет продвижения</div><div class="v">Ремонт и продажа двигателей новых и бу</div></div>
-      <div class="fact"><div class="k">Обращение и стиль</div><div class="v">На «вы» · деловой стиль</div></div>
-      <div class="fact"><div class="k">Стоимость в публикациях</div><div class="v">Без указания цен</div></div>
+      <div class="fact"><div class="k">Свой цех и склад</div><div class="v">Снятие, дефектовка и сборка в своём цеху <small>новые и б/у двигатели на собственном складе</small></div></div>
+      <div class="fact"><div class="k">Цены</div><div class="v">Без указания цен <small>в текстах и на обложках цены не пишем</small></div></div>
     </div>
   </section>
 
+  <section id="positions">
+    <div class="sec-head">
+      <span class="sec-num">00 · Позиции на Яндекс Картах</span>
+      <h2>Было → стало после этапов 2–3</h2>
+      <p>Карта вокруг Автомобильного проезда, 8, стр. 21, радиус около 2 км, место в списке слева. 03.11.2026 — замер при старте этапов 2–3, 08.12.2026 — сегодня.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Рейтинг</div><div class="n"><s>4,4</s>4,6</div></div>
+      <div class="kpi"><div class="k">Оценок</div><div class="n"><s>7</s>11</div></div>
+      <div class="kpi"><div class="k">Отзывов</div><div class="n"><s>7</s>11</div></div>
+      <div class="kpi"><div class="k">Новостей</div><div class="n"><s>4</s>8</div></div>
+      <div class="kpi"><div class="k">Сторис</div><div class="n"><s>4</s>9</div></div>
+      <div class="kpi"><div class="k">Фото</div><div class="n"><s>64</s>69</div></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Запрос</th><th class="r">03.11 · рядом</th><th class="r">08.12 · рядом</th><th>Итог</th></tr></thead>
+      <tbody>
+        <tr><td>ремонт двигателей<span class="sub2">темы этапов 1–2</span></td><td class="r">нет в 5</td><td class="r">4</td><td><span class="pill good">в пятёрке</span></td></tr>
+        <tr><td>капитальный ремонт двигателя<span class="sub2">тема новости 2 этапа 2</span></td><td class="r">—</td><td class="r">4</td><td><span class="pill good">в пятёрке</span></td></tr>
+        <tr><td>замена двигателя<span class="sub2">тема новости 2 этапа 3</span></td><td class="r">—</td><td class="r">3</td><td><span class="pill good">в пятёрке</span></td></tr>
+        <tr><td>ремонт гбц · ремонт головки блока цилиндров<span class="sub2">прайс карточки и страница на сайте</span></td><td class="r">—</td><td class="r">2</td><td><span class="pill good">в пятёрке</span></td></tr>
+        <tr><td>кузовной ремонт<span class="sub2">тема новости 1 этапа 3</span></td><td class="r">—</td><td class="r">нет в 20</td><td><span class="pill crit">нет в выдаче</span></td></tr>
+        <tr><td>двигатель б у<span class="sub2">тема новости 2 этапа 3</span></td><td class="r">—</td><td class="r">нет в 8</td><td><span class="pill crit">нет в выдаче</span></td></tr>
+        <tr><td>автосервис</td><td class="r">—</td><td class="r">нет в 16</td><td><span class="pill crit">нет в выдаче</span></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="tsub">Запросы этапа 4</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Запрос</th><th class="r">08.12 · рядом</th><th>Итог</th></tr></thead>
+      <tbody>
+        <tr><td>диагностика двигателя<span class="sub2">тема новости 1</span></td><td class="r">нет в 11</td><td><span class="pill crit">нет в выдаче</span></td></tr>
+        <tr><td>эндоскопия двигателя<span class="sub2">тема новости 1, сторис 1</span></td><td class="r">нет в 10</td><td><span class="pill crit">нет в выдаче</span></td></tr>
+        <tr><td>замена цепи грм<span class="sub2">тема новости 2, сторис 2</span></td><td class="r">нет в 16</td><td><span class="pill crit">нет в выдаче</span></td></tr>
+        <tr><td>замена ремня грм<span class="sub2">тема новости 2</span></td><td class="r">нет в 15</td><td><span class="pill crit">нет в выдаче</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Все 4 новости и 4 сторис этапов 2–3 вышли на карточке. По запросам, которые стояли в их ключах, карточка вошла в пятёрку рядом с сервисом: «ремонт двигателей» — 4-е место, «капитальный ремонт двигателя» — 4-е, «замена двигателя» — 3-е. По «кузовному ремонту» и «двигатель б у» первые места держат дилерские центры и крупные сервисы с сотнями оценок. По диагностике, эндоскопии и ГРМ карточки рядом нет — эти услуги есть на сайте, в видах работ и в прайсе карточки, но публикаций о них ещё не было. В подсказках Яндекса по Москве: «диагностика двигателя москва», «диагностика двигателя цена в москве», «эндоскопия двигателя что показывает», «эндоскопия двигателя цена в москве», «замена ремня грм цена москва».</p>
+  </section>
+
   <section id="brandbook">
-    <div class="eyebrow">02 · Мини-брендбук</div>
-    <h2 class="title">Фирменные цвета</h2>
-    <p class="lede">После анализа ресурсов компании определены фирменные цвета: синий и серый. Тёмно-синий — кольцо и надписи логотипа, синий — поршни и верхняя шестерня, графитовый серый — нижняя шестерня и ключи, светлая сталь — цифры «77», светло-серый — фон логотипа.</p>
+    <div class="sec-head">
+      <span class="sec-num">01 · Мини-брендбук</span>
+      <h2>Цвета для обложек и слайдов</h2>
+      <p>Палитра та же, что на этапах 1–3: синий и серый с логотипа компании.</p>
+    </div>
     <div class="swatches">
-      <div class="sw light" style="background:#15273B"><span class="role">Основной</span><span class="name">Тёмно-синий</span><span class="hex">#15273B</span></div>
-      <div class="sw light" style="background:#24425C"><span class="role">Акцентный</span><span class="name">Синий</span><span class="hex">#24425C</span></div>
-      <div class="sw light" style="background:#6B6F73"><span class="role">Второстепенный</span><span class="name">Графитовый серый</span><span class="hex">#6B6F73</span></div>
-      <div class="sw dark" style="background:#B5B9BA"><span class="role">Дополнительный</span><span class="name">Светлая сталь</span><span class="hex">#B5B9BA</span></div>
-      <div class="sw dark" style="background:#ECEFF2"><span class="role">Фоновый</span><span class="name">Светло-серый</span><span class="hex">#ECEFF2</span></div>
+      <div class="swatch" style="background:#15273B;color:#FFFFFF;border-color:#15273B"><div class="role">Основной</div><div class="name">Тёмно-синий</div><div class="hex">#15273B</div></div>
+      <div class="swatch" style="background:#24425C;color:#FFFFFF;border-color:#24425C"><div class="role">Акцентный</div><div class="name">Синий</div><div class="hex">#24425C</div></div>
+      <div class="swatch" style="background:#6B6F73;color:#FFFFFF;border-color:#6B6F73"><div class="role">Второстепенный</div><div class="name">Графитовый серый</div><div class="hex">#6B6F73</div></div>
+      <div class="swatch" style="background:#B5B9BA;color:#15273B;border-color:#B5B9BA"><div class="role">Дополнительный</div><div class="name">Светлая сталь</div><div class="hex">#B5B9BA</div></div>
+      <div class="swatch" style="background:#ECEFF2;color:#15273B;border-color:#ECEFF2"><div class="role">Фоновый</div><div class="name">Светло-серый</div><div class="hex">#ECEFF2</div></div>
     </div>
   </section>
 
   <section id="cycle">
-    <div class="eyebrow">03 · Логика цикла</div>
-    <h2 class="title">Новый адрес, глубже в ремонт двигателя, затем кузов и выбор двигателя</h2>
-    <div class="timeline">
-      <details class="stage">
-        <summary>Этап 1 — двигатели и услуги автосервиса</summary>
-        <div class="stage-body">
-          <p>Ремонт двигателей, склад новых и бу двигателей, остальные услуги автосервиса, установка двигателя с расширенной гарантией. Сторис — кузовной ремонт.</p>
-          <div class="flow"><span>Ремонт двигателей</span><i>→</i><span>Склад новых и бу двигателей</span><i>→</i><span>Услуги автосервиса</span><i>→</i><span>Установка с расширенной гарантией</span></div>
-        </div>
-      </details>
-      <details class="stage" open>
-        <summary>Этап 2 — новый адрес и капитальный ремонт двигателя <span class="badge">актуальный</span></summary>
-        <div class="stage-body">
-          <p>Автосервис работает по новому адресу на Автомобильном проезде. Этап закрепляет новый адрес в поиске по району и углубляет главное направление: от ремонта двигателей в целом к капитальному ремонту двигателя.</p>
-          <div class="flow"><span>Новый адрес: Автомобильный проезд</span><i>→</i><span>Капитальный ремонт двигателя</span></div>
-        </div>
-      </details>
-      <details class="stage" open>
-        <summary>Этап 3 — кузовной ремонт и выбор двигателя <span class="badge next">следующий</span></summary>
-        <div class="stage-body">
-          <p>Кузовной ремонт получает собственную новость, второе направление компании. Затем цикл возвращается к двигателям: ремонт, новый или бу двигатель со склада и установка с расширенной гарантией как три решения для одного автомобиля.</p>
-          <div class="flow"><span>Кузовной ремонт</span><i>→</i><span>Ремонт тормозной системы</span><i>→</i><span>Ремонт, новый или бу двигатель</span></div>
-        </div>
-      </details>
+    <div class="sec-head">
+      <span class="sec-num">02 · Логика цикла</span>
+      <h2>Последовательность тем</h2>
+      <p>Последняя новость на карточке — о трёх решениях для двигателя: ремонт, новый или б/у двигатель со склада. Этап 4 отвечает на вопрос, как понять, что нужно двигателю: тема 1 — диагностика, эндоскопия без разборки и дефектовка до начала ремонта. Тема 2 — замена цепи и ремня ГРМ, плановая работа по двигателю; на сайте компании прямо сказано, что перескочившая цепь — это уже ремонт головки.</p>
+    </div>
+    <details class="prev">
+      <summary>Этап 1 — двигатели и услуги автосервиса</summary>
+      <div class="cycle">
+        <div class="cycle-row"><div class="tag">Тема 1</div><p>Ремонт двигателей: быстро, качественно и недорого.</p></div>
+        <div class="cycle-row"><div class="tag">Тема 2</div><p>Новые и б/у двигатели на собственном складе.</p></div>
+        <div class="cycle-row"><div class="tag">Тема 3</div><p>Техобслуживание, ходовая, тормоза, автоэлектрик.</p></div>
+        <div class="cycle-row"><div class="tag">Тема 4</div><p>Установка двигателя с расширенной гарантией.</p></div>
+      </div>
+    </details>
+    <details class="prev">
+      <summary>Этап 2 — новый адрес и капитальный ремонт</summary>
+      <div class="cycle">
+        <div class="cycle-row"><div class="tag">Тема 1</div><p>Автосервис по новому адресу на Автомобильном проезде.</p></div>
+        <div class="cycle-row"><div class="tag">Тема 2</div><p>Капитальный ремонт двигателя.</p></div>
+      </div>
+    </details>
+    <details class="prev">
+      <summary>Этап 3 — кузовной ремонт и выбор двигателя</summary>
+      <div class="cycle">
+        <div class="cycle-row"><div class="tag">Тема 1</div><p>Кузовной ремонт на Автомобильном проезде.</p></div>
+        <div class="cycle-row"><div class="tag">Тема 2</div><p>Ремонт, новый или б/у двигатель: три решения.</p></div>
+      </div>
+    </details>
+    <div class="period"><h3>Этап 4</h3><span class="pmeta">актуальный</span></div>
+    <div class="cycle" style="margin-top:14px">
+      <div class="cycle-row"><div class="tag">Тема 1</div><p>Диагностика и эндоскопия двигателя без разборки, дефектовка и смета до начала ремонта. CTA: запишитесь на диагностику двигателя.<span class="qline">Запросы: диагностика двигателя москва · эндоскопия двигателя · эндоскопия двигателя что показывает · дефектовка двигателя</span></p></div>
+      <div class="cycle-row"><div class="tag">Тема 2</div><p>Замена цепи и ремня ГРМ: признаки, состав работ, проверка после сборки. CTA: запишитесь на проверку и замену ГРМ.<span class="qline">Запросы: замена цепи грм · замена ремня грм москва · замена грм · цепь грм</span></p></div>
     </div>
   </section>
 
   <section id="news">
-    <div class="eyebrow">04 · Новости</div>
-    <h2 class="title">Новости этапов 2 и 3</h2>
-    <p class="lede">Публикация — карточка компании «Ремонт двигателей 77» на Яндекс Картах и в 2ГИС. Тексты до 3000 знаков с пробелами, гео-ключи «Москва», «Автомобильный проезд» в первом абзаце и далее по тексту. Телефон и адрес в тексте не указываются: они находятся в полях карточки. Цены в текстах не указываются.</p>
-    <div class="tone-banner"><b>Тон текстов</b>Деловой стиль, обращение на «вы». Каждый текст начинается от лица компании («мы») и раскрывает одну тему, без перечисления всех услуг автосервиса подряд. Факты берутся только из анкеты компании. SEO-ключи вплетаются в предложения, без списков и повторов подряд.</div>
+    <div class="sec-head">
+      <span class="sec-num">03 · Новости</span>
+      <h2>Темы для новостных публикаций</h2>
+      <p>2 темы с обложкой. Публикация — карточка компании «Ремонт двигателей 77» на Яндекс Картах и 2ГИС.</p>
+    </div>
+    <div class="tone-banner"><b>Тон текстов:</b> деловой стиль, обращение на «вы». Вступление от лица компании («мы»), дальше факты по теме — у каждого тезиса указан источник. «Москва», «Автомобильный проезд» и главный ключ темы — в первом абзаце, остальные ключи вплетаются органично, без повторов подряд. Цены не указываем. В тексте нет телефона, e-mail и ссылок, нет слов «лучший», «самый», «№1» и упоминаний других сервисов. Каждая новость заканчивается CTA. Объём — до 3 000 знаков с пробелами.</div>
 
-    <div class="stage-h">Этап 2 <span class="badge">актуальный</span></div>
+    <div class="period"><h3>Этап 4</h3><span class="pmeta">2 новости · актуальный</span></div>
 
-    <article class="theme-card">
-      <div class="theme-head">
-        <span class="num">Этап 2 · Новость 1</span>
-        <h3>«Ремонт двигателей 77» на Автомобильном проезде: автосервис по новому адресу в Москве</h3>
-        <span class="tag">Информационный</span>
+    <div class="card">
+      <div class="card-top"><div><span class="num">Новость 1</span><h3>Диагностика и эндоскопия двигателя в Москве: дефектовка и смета до начала ремонта — «Ремонт двигателей 77»</h3></div><span class="purpose">Экспертный</span></div>
+      <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Ремонт двигателя мы начинаем с диагностики. Показываем неисправности при дефектовке и фиксируем смету до начала ремонта.</div>
+      <div class="link-box"><b>Связь с циклом.</b> Этапы 2–3 рассказали о капитальном ремонте и о выборе между ремонтом, новым и б/у двигателем. Эта тема — шаг перед выбором: как в сервисе определяют, что именно нужно мотору.</div>
+      <span class="lbl thesis-lbl">Тезисы</span>
+      <ul class="thesis">
+        <li>Расскажите, что с мотором: стук, расход масла, дым, ошибка.<span class="src">сайт</span></li>
+        <li>Эндоскопия двигателя без разборки.<span class="src">сайт · виды работ на Яндекс Картах</span></li>
+        <li>Дефектовка: разборка, замеры, опрессовка ГБЦ.<span class="src">сайт</span></li>
+        <li>Приёмка и дефектовка: смотрим машину, разбираем и замеряем. Показываем, что сломано, — на подъёмнике и на снятых деталях.<span class="src">сайт</span></li>
+        <li>Смета и согласование: считаем работу и запчасти, согласуем каждую позицию. Делаем только то, что вы утвердили.<span class="src">сайт</span></li>
+        <li>С чем приезжают: стук, расход масла, потеря тяги, дым — диагностика и ремонт.<span class="src">сайт</span></li>
+        <li>Снятие, дефектовка и сборка — в своём цеху, все этапы в одном боксе на Автомобильном проезде, 8с21.<span class="src">сайт</span></li>
+        <li>Ежедневно с 9-21.<span class="src">бриф</span></li>
+      </ul>
+      <div class="seo-box"><span class="lbl">SEO-блок</span>
+        <div class="meta-row"><b>H1 · </b>Диагностика и эндоскопия двигателя в Москве — «Ремонт двигателей 77»</div>
+        <div class="meta-row"><b>Title · </b>Диагностика и эндоскопия двигателя в Москве, дефектовка | Ремонт двигателей 77</div>
+        <div class="meta-row"><b>Description · </b>Диагностика двигателя, эндоскопия без разборки и дефектовка в автосервисе на Автомобильном проезде. Показываем неисправности и согласуем смету до начала ремонта.</div>
+        <div class="chips">
+          <span class="chip-kw">диагностика двигателя москва</span><span class="chip-kw">диагностика двигателя автомобиля</span><span class="chip-kw">диагностика двигателя рядом</span>
+          <span class="chip-kw">эндоскопия двигателя</span><span class="chip-kw">эндоскопия двигателя москва</span><span class="chip-kw">эндоскопия двигателя что показывает</span>
+          <span class="chip-kw">эндоскопия цилиндров</span><span class="chip-kw">дефектовка двигателя</span><span class="chip-kw">диагностика дизельного двигателя</span>
+          <span class="chip-kw">диагностика двигателя ювао</span><span class="chip-kw">автосервис автомобильный проезд</span><span class="chip-kw">ремонт двигателей 77</span>
+        </div>
       </div>
-      <p class="why">Компания переехала, а опубликованные новости этапа 1 называют прежний адрес. Новость закрепляет новый адрес в поиске по району и связывает его с главными направлениями компании.</p>
-      <div class="blk"><div class="blk-h">Вступление (тон и голос)</div><p class="voice">«Наш автосервис работает по новому адресу: Автомобильный проезд, 8, стр. 21. Ремонт двигателей и продажа новых и бу двигателей — ежедневно с 9-21».</p></div>
-      <div class="blk"><div class="blk-h">Тезисы</div>
-        <ul class="thesis">
-          <li>Новый адрес автосервиса: Москва, Автомобильный проезд, 8, стр. 21</li>
-          <li>Автосервис занимается профессиональным ремонтом двигателей и не только</li>
-          <li>Большой склад с наличием новых и бу двигателей</li>
-          <li>Ежедневно с 9-21</li>
-        </ul>
-      </div>
-      <div class="blk"><div class="blk-h">SEO-ключи</div>
-        <div class="chips"><span class="chip">автосервис Автомобильный проезд</span><span class="chip">ремонт двигателей Автомобильный проезд</span><span class="chip">автосервис ЮВАО</span><span class="chip">ремонт двигателя ЮВАО</span><span class="chip">ремонт двигателей Москва</span><span class="chip">автосервис рядом Москва</span><span class="chip">двигатели в наличии Москва</span><span class="chip">автотехцентр Москва</span><span class="chip">Ремонт двигателей 77</span></div>
-      </div>
-      <div class="blk"><div class="blk-h">Meta-описание</div><p class="meta">«Ремонт двигателей 77» работает по новому адресу в Москве: Автомобильный проезд, 8, стр. 21. Ремонт двигателей и продажа новых и б/у двигателей, ежедневно с 9-21.</p></div>
-      <div class="blk"><div class="blk-h">CTA</div><p class="cta">Приезжайте в автосервис по новому адресу.</p></div>
-      <div class="cover-box">
-        <div class="blk-h">ТЗ на обложку</div>
-        <dl>
-          <dt>Тезис</dt><dd>«Новый адрес»</dd>
-          <dt>Фото</dt><dd>Из архива фотографий компании, по теме автосервиса</dd>
-          <dt>Цвета</dt><dd>Плашка под заголовок #15273B, заголовок белым, вторая строка «Автомобильный проезд» цветом #B5B9BA; логотип в углу на подложке #ECEFF2</dd>
-          <dt>Подпись</dt><dd>«Автомобильный проезд, 8, стр. 21»</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="theme-card">
-      <div class="theme-head">
-        <span class="num">Этап 2 · Новость 2</span>
-        <h3>Капитальный ремонт двигателя в Москве</h3>
-        <span class="tag">Продающий</span>
-      </div>
-      <p class="why">Ремонт двигателя — приоритет из анкеты. Этап 1 рассказал о ремонте двигателей в целом, эта тема переходит к капитальному ремонту двигателя: в подсказках Яндекса по Москве стоят запросы «капремонт двигателя цена» и «капремонт двигателя что в него входит».</p>
-      <div class="blk"><div class="blk-h">Вступление (тон и голос)</div><p class="voice">«Мы занимаемся профессиональным ремонтом двигателей. Ремонт делаем быстро, качественно и недорого».</p></div>
-      <div class="blk"><div class="blk-h">Тезисы</div>
-        <ul class="thesis">
-          <li>Автосервис занимается профессиональным ремонтом двигателей</li>
-          <li>Быстрый, качественный и недорогой ремонт двигателей</li>
-          <li>Продажа новых и бу двигателей из наличия с собственного склада</li>
-          <li>Ежедневно с 9-21, Автомобильный проезд, 8, стр. 21</li>
-        </ul>
-      </div>
-      <div class="blk"><div class="blk-h">SEO-ключи</div>
-        <div class="chips"><span class="chip">капитальный ремонт двигателя Москва</span><span class="chip">капремонт двигателя Москва</span><span class="chip">капремонт двигателя</span><span class="chip">ремонт двигателя Москва</span><span class="chip">ремонт двигателя Автомобильный проезд</span><span class="chip">ремонт двигателя ЮВАО</span><span class="chip">недорогой ремонт двигателя</span><span class="chip">быстрый ремонт двигателя</span><span class="chip">автосервис ремонт двигателей</span></div>
-      </div>
-      <div class="blk"><div class="blk-h">Meta-описание</div><p class="meta">Капитальный ремонт двигателя в Москве в автосервисе «Ремонт двигателей 77»: быстро, качественно и недорого. Автомобильный проезд, 8, стр. 21, ежедневно с 9-21.</p></div>
-      <div class="blk"><div class="blk-h">CTA</div><p class="cta">Записывайтесь на ремонт двигателя.</p></div>
-      <div class="cover-box">
-        <div class="blk-h">ТЗ на обложку</div>
-        <dl>
-          <dt>Тезис</dt><dd>«Капремонт двигателя»</dd>
-          <dt>Фото</dt><dd>Из архива фотографий компании, по теме ремонта двигателя</dd>
-          <dt>Цвета</dt><dd>Заголовок белым на плашке #24425C, линия-акцент #B5B9BA, логотип в углу на подложке #ECEFF2</dd>
-          <dt>Подпись</dt><dd>«Быстро · качественно · недорого»</dd>
-        </dl>
-      </div>
-    </article>
-
-    <div class="stage-h">Этап 3 <span class="badge next">следующий</span></div>
-
-    <article class="theme-card">
-      <div class="theme-head">
-        <span class="num">Этап 3 · Новость 1</span>
-        <h3>Кузовной ремонт в Москве на Автомобильном проезде</h3>
-        <span class="tag">Продающий</span>
-      </div>
-      <p class="why">Кузовной ремонт — одна из трёх рубрик карточки, но собственной новости о нём ещё не было, только сторис этапа 1. В подсказках Яндекса по Москве стоят «кузовной ремонт в москве» и «кузовной ремонт рядом со мной».</p>
-      <div class="blk"><div class="blk-h">Вступление (тон и голос)</div><p class="voice">«Наш автосервис занимается ремонтом двигателей и не только. Мы проводим и кузовной ремонт».</p></div>
-      <div class="blk"><div class="blk-h">Тезисы</div>
-        <ul class="thesis">
-          <li>Кузовной ремонт — одно из направлений автосервиса</li>
-          <li>Автосервис занимается профессиональным ремонтом двигателей и не только</li>
-          <li>Ежедневно с 9-21</li>
-          <li>Москва, Автомобильный проезд, 8, стр. 21</li>
-        </ul>
-      </div>
-      <div class="blk"><div class="blk-h">SEO-ключи</div>
-        <div class="chips"><span class="chip">кузовной ремонт Москва</span><span class="chip">кузовной ремонт в Москве</span><span class="chip">кузовной ремонт рядом</span><span class="chip">кузовной ремонт автомобиля</span><span class="chip">кузовной ремонт ЮВАО</span><span class="chip">кузовной ремонт Автомобильный проезд</span><span class="chip">автосервис кузовной ремонт</span><span class="chip">автосервис Москва</span></div>
-      </div>
-      <div class="blk"><div class="blk-h">Meta-описание</div><p class="meta">Кузовной ремонт в Москве в автосервисе «Ремонт двигателей 77» на Автомобильном проезде, 8, стр. 21. Ежедневно с 9-21.</p></div>
-      <div class="blk"><div class="blk-h">CTA</div><p class="cta">Записывайтесь на кузовной ремонт.</p></div>
-      <div class="cover-box">
-        <div class="blk-h">ТЗ на обложку</div>
-        <dl>
-          <dt>Тезис</dt><dd>«Кузовной ремонт»</dd>
-          <dt>Фото</dt><dd>Из архива фотографий компании, по теме кузовного ремонта</dd>
-          <dt>Цвета</dt><dd>Плашка под заголовок #15273B, заголовок белым, разделитель #6B6F73; логотип в углу на подложке #ECEFF2</dd>
-          <dt>Подпись</dt><dd>«Ежедневно с 9-21»</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="theme-card">
-      <div class="theme-head">
-        <span class="num">Этап 3 · Новость 2</span>
-        <h3>Ремонт, новый или б/у двигатель: три решения в одном автосервисе в Москве</h3>
-        <span class="tag">Экспертный</span>
-      </div>
-      <p class="why">Возврат к приоритету «ремонт и продажа двигателей» с нового угла: не наличие на складе, а выбор решения для автомобиля. В подсказках Яндекса — «контрактный двигатель что это», «контрактный двигатель с установкой и гарантией москва», «замена двигателя цена работы москва».</p>
-      <div class="blk"><div class="blk-h">Вступление (тон и голос)</div><p class="voice">«Мы ремонтируем двигатели и продаём новые и бу двигатели из наличия с собственного склада. При установке двигателя в нашем автосервисе действует расширенная гарантия».</p></div>
-      <div class="blk"><div class="blk-h">Тезисы</div>
-        <ul class="thesis">
-          <li>Решение 1 — профессиональный ремонт двигателя: быстрый, качественный и недорогой</li>
-          <li>Решение 2 — новый двигатель из наличия с собственного склада</li>
-          <li>Решение 3 — бу двигатель из наличия с собственного склада</li>
-          <li>При установке двигателя в нашем автосервисе действует расширенная гарантия</li>
-        </ul>
-      </div>
-      <div class="blk"><div class="blk-h">SEO-ключи</div>
-        <div class="chips"><span class="chip">замена двигателя Москва</span><span class="chip">контрактный двигатель с установкой</span><span class="chip">двигатель с установкой и гарантией Москва</span><span class="chip">двигатель б/у с установкой</span><span class="chip">новый двигатель купить Москва</span><span class="chip">ремонт или замена двигателя</span><span class="chip">ремонт двигателя Москва</span><span class="chip">двигатели в наличии ЮВАО</span></div>
-      </div>
-      <div class="blk"><div class="blk-h">Meta-описание</div><p class="meta">Ремонт двигателя, новый или б/у двигатель со склада и установка с расширенной гарантией — в автосервисе «Ремонт двигателей 77» в Москве.</p></div>
-      <div class="blk"><div class="blk-h">CTA</div><p class="cta">Обращайтесь в автосервис: подберём решение для вашего двигателя.</p></div>
-      <div class="cover-box">
-        <div class="blk-h">ТЗ на обложку</div>
-        <dl>
-          <dt>Тезис</dt><dd>«Ремонт или замена»</dd>
-          <dt>Фото</dt><dd>Из архива фотографий компании, по теме двигателей</dd>
-          <dt>Цвета</dt><dd>Три плашки «Ремонт» #15273B, «Новый» #24425C, «Б/у» #6B6F73, текст белым; логотип в углу</dd>
-          <dt>Подпись</dt><dd>«Установка с расширенной гарантией»</dd>
-        </dl>
-      </div>
-    </article>
-  </section>
-
-  <section id="stories">
-    <div class="eyebrow">05 · Сторис</div>
-    <h2 class="title">Сторис этапов 2 и 3</h2>
-    <p class="lede">Публикация — карточка компании на Яндекс Картах и в 2ГИС, в день выхода парной новости. Формат — презентация, один слайд — одна тема, только тезисы и факты.</p>
-
-    <div class="stage-h">Этап 2 <span class="badge">актуальный</span></div>
-    <div class="story-grid">
-      <div class="story-card">
-        <span class="slide-tag">Этап 2 · Сторис 1 · 1 слайд</span>
-        <h4>Мы на Автомобильном проезде</h4>
-        <ul>
-          <li>Автомобильный проезд, 8, стр. 21</li>
-          <li>Ремонт двигателей</li>
-          <li>Новые и бу двигатели в наличии</li>
-          <li>Ежедневно с 9-21</li>
-        </ul>
-        <div class="chips"><span class="chip">автосервис Автомобильный проезд</span><span class="chip">ремонт двигателей ЮВАО</span></div>
-        <div class="design-note"><b>Дизайн слайда:</b> фон #15273B, логотип сверху на круглой подложке #ECEFF2, адрес крупно белым, ниже три тезиса в плашках #24425C с обводкой #B5B9BA, фото из архива компании в нижней трети слайда.</div>
-      </div>
-      <div class="story-card">
-        <span class="slide-tag">Этап 2 · Сторис 2 · 1 слайд</span>
-        <h4>Капитальный ремонт двигателя</h4>
-        <ul>
-          <li>Профессиональный ремонт двигателей</li>
-          <li>Быстро</li>
-          <li>Качественно</li>
-          <li>Недорого</li>
-        </ul>
-        <div class="chips"><span class="chip">капремонт двигателя Москва</span><span class="chip">ремонт двигателя Москва</span></div>
-        <div class="design-note"><b>Дизайн слайда:</b> светлый фон #ECEFF2, заголовок #15273B, три слова «Быстро · Качественно · Недорого» крупно в плашках #24425C с белым текстом, фото двигателя из архива компании сверху слайда.</div>
+      <p class="cta-line"><b>CTA:</b> Запишитесь на диагностику двигателя в «Ремонт двигателей 77» на Автомобильном проезде.</p>
+      <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+        <div class="thesis-cover">«Диагностика двигателя»</div>
+        <p>Композиция: фото из архива компании — двигатель на подъёмнике или в боксе, по теме диагностики. Тезис на плашке в нижней трети, под ним строка «эндоскопия · дефектовка · смета», логотип в верхнем левом углу на круглой подложке. Текст и логотип — не больше 20% площади.</p>
+        <p>Цвета: плашка — тёмно-синий #15273B, тезис — белый #FFFFFF, строка — светлая сталь #B5B9BA, подложка логотипа — светло-серый #ECEFF2.</p>
       </div>
     </div>
 
-    <div class="stage-h">Этап 3 <span class="badge next">следующий</span></div>
+    <div class="card">
+      <div class="card-top"><div><span class="num">Новость 2</span><h3>Замена цепи и ремня ГРМ в Москве на Автомобильном проезде — «Ремонт двигателей 77»</h3></div><span class="purpose">Продающий</span></div>
+      <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Цепь и ремень ГРМ меняем не по стуку, а по пробегу и состоянию. Проверяем натяжение, натяжитель, башмаки, метки и фазы — и говорим, можно ли ещё ездить или пора менять.</div>
+      <div class="link-box"><b>Связь с циклом.</b> Продолжает новость 1: при диагностике и дефектовке видно, растянута ли цепь. Отдельной темы о ГРМ на карточке ещё не было, а по запросам «замена цепи грм» и «замена ремня грм» карточки рядом с сервисом нет.</div>
+      <span class="lbl thesis-lbl">Тезисы</span>
+      <ul class="thesis">
+        <li>Когда цепь растягивается, появляется цоканье на холодную, ошибки по фазам газораспределения и провал тяги на низких оборотах. Дальше цепь может перескочить на зуб — и клапаны встречаются с поршнями. Это уже не замена цепи, а ремонт головки.<span class="src">сайт</span></li>
+        <li>Когда пора приезжать: цоканье или шелест на холодном запуске; стрекот или лязг на прогретом моторе; «чек», ошибки по фазам или датчику распредвала; провал тяги на низких оборотах; подошёл регламентный пробег — обычно от 60 до 120 тыс. км, у каждой марки свой.<span class="src">сайт</span></li>
+        <li>Что входит: замена цепи или ремня ГРМ; натяжителя, успокоителей, башмаков и роликов; звёзд распредвалов и коленвала, если износ; сальников по состоянию; выставление меток и проверка фаз; запуск, проверка давления масла и отсутствия ошибок после сборки.<span class="src">сайт</span></li>
+        <li>На BMW, где цепь стоит сзади, работа занимает больше времени, чем на моторах с ремнём, — это проговариваем до начала.<span class="src">сайт</span></li>
+        <li>Гарантия — на работу: цепь, натяжитель, метки, сборку. Срок и условия фиксируем в заказ-наряде.<span class="src">сайт</span></li>
+        <li>Москва, Автомобильный проезд, 8, стр. 21. Ежедневно с 9-21.<span class="src">Яндекс Карты · бриф</span></li>
+      </ul>
+      <div class="seo-box"><span class="lbl">SEO-блок</span>
+        <div class="meta-row"><b>H1 · </b>Замена цепи и ремня ГРМ в Москве — «Ремонт двигателей 77»</div>
+        <div class="meta-row"><b>Title · </b>Замена цепи ГРМ и ремня ГРМ в Москве, ЮВАО | Ремонт двигателей 77</div>
+        <div class="meta-row"><b>Description · </b>Замена цепи и ремня ГРМ на Автомобильном проезде: натяжитель, башмаки, звёзды, метки и проверка фаз после сборки. Меняем по пробегу и состоянию.</div>
+        <div class="chips">
+          <span class="chip-kw">замена цепи грм</span><span class="chip-kw">замена цепи грм москва</span><span class="chip-kw">замена ремня грм</span>
+          <span class="chip-kw">замена ремня грм москва</span><span class="chip-kw">замена грм</span><span class="chip-kw">цепь грм</span>
+          <span class="chip-kw">растянулась цепь грм</span><span class="chip-kw">замена натяжителя цепи грм</span><span class="chip-kw">замена цепи грм bmw</span>
+          <span class="chip-kw">замена грм ювао</span><span class="chip-kw">ремонт двигателя москва</span><span class="chip-kw">автосервис автомобильный проезд</span>
+        </div>
+      </div>
+      <p class="cta-line"><b>CTA:</b> Запишитесь на проверку и замену цепи ГРМ в «Ремонт двигателей 77» на Автомобильном проезде.</p>
+      <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+        <div class="thesis-cover">«Замена цепи ГРМ»</div>
+        <p>Композиция: фото из архива компании по теме ремонта двигателя — открытый моторный отсек или двигатель на стенде. Тезис на плашке в верхней трети, под ним строка «цепь · ремень · натяжители · метки», логотип в верхнем левом углу. Текст и логотип — не больше 20% площади.</p>
+        <p>Цвета: плашка — синий #24425C, тезис — белый #FFFFFF, строка — светло-серый #ECEFF2, тонкая линия под тезисом — светлая сталь #B5B9BA.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="sec-head">
+      <span class="sec-num">04 · Сторис</span>
+      <h2>Темы для сторис</h2>
+      <p>2 темы, формат презентации. Один слайд — тезис, факты, CTA и заметка по дизайну слайда. Публикация — карточка компании на Яндекс Картах и 2ГИС, вместе с парной новостью.</p>
+    </div>
+    <div class="period"><h3>Этап 4</h3><span class="pmeta">2 сторис · актуальный</span></div>
     <div class="story-grid">
       <div class="story-card">
-        <span class="slide-tag">Этап 3 · Сторис 1 · 1 слайд</span>
-        <h4>Ремонт тормозной системы</h4>
-        <ul>
-          <li>Ремонт тормозной системы</li>
-          <li>Ремонт ходовой части</li>
-          <li>Ежедневно с 9-21</li>
-          <li>Автомобильный проезд, 8, стр. 21</li>
-        </ul>
-        <div class="chips"><span class="chip">ремонт тормозной системы Москва</span><span class="chip">ремонт ходовой части Москва</span></div>
-        <div class="design-note"><b>Дизайн слайда:</b> фон #15273B, заголовок белым, тезисы в плашках #24425C, акцентная линия #B5B9BA, фото из архива компании по теме тормозной системы в верхней половине слайда.</div>
+        <div class="story-top"><div class="story-thesis">Ремонт в 4 этапа</div><span class="slide-no">Сторис 1</span></div>
+        <div class="facts-line"><span class="fact-pill">1 · Звонок или заявка</span><span class="fact-pill">2 · Приёмка и дефектовка</span><span class="fact-pill">3 · Смета и согласование</span><span class="fact-pill">4 · Ремонт и выдача</span><span class="fact-pill">Эндоскопия без разборки</span></div>
+        <div class="story-cta"><b>CTA на слайде:</b> Запишитесь на диагностику</div>
+        <div class="design-note"><b>Дизайн слайда:</b> фон тёмно-синий #15273B, заголовок белым #FFFFFF сверху, четыре этапа столбиком на плашках синего #24425C с номерами в кругах светлой стали #B5B9BA, строка «Ни одной работы без вашего согласия» светло-серым #ECEFF2, CTA на светло-серой плашке #ECEFF2 тёмно-синим текстом. Логотип в верхнем левом углу.</div>
       </div>
       <div class="story-card">
-        <span class="slide-tag">Этап 3 · Сторис 2 · 1 слайд</span>
-        <h4>Ремонт, новый или бу двигатель</h4>
-        <ul>
-          <li>Ремонт двигателя</li>
-          <li>Новый двигатель со склада</li>
-          <li>Бу двигатель со склада</li>
-          <li>Установка — расширенная гарантия</li>
-        </ul>
-        <div class="chips"><span class="chip">замена двигателя Москва</span><span class="chip">двигатель с установкой и гарантией</span></div>
-        <div class="design-note"><b>Дизайн слайда:</b> светлый фон #ECEFF2, заголовок #15273B, три карточки в ряд «Ремонт» #15273B, «Новый» #24425C, «Бу» #6B6F73 с белым текстом, под ними плашка «Расширенная гарантия» #15273B, логотип внизу.</div>
+        <div class="story-top"><div class="story-thesis">Когда менять цепь ГРМ</div><span class="slide-no">Сторис 2</span></div>
+        <div class="facts-line"><span class="fact-pill">Цоканье на холодную</span><span class="fact-pill">Стрекот на прогретом</span><span class="fact-pill">«Чек» и ошибки по фазам</span><span class="fact-pill">Провал тяги на низах</span><span class="fact-pill">Пробег 60–120 тыс. км</span></div>
+        <div class="story-cta"><b>CTA на слайде:</b> Запишитесь на проверку ГРМ</div>
+        <div class="design-note"><b>Дизайн слайда:</b> фон светло-серый #ECEFF2, заголовок тёмно-синим #15273B, пять признаков списком на белых плашках #FFFFFF с графитовой точкой #6B6F73, фото двигателя из архива компании в верхней трети, CTA на синей плашке #24425C белым текстом. Логотип внизу.</div>
       </div>
     </div>
   </section>
 
   <section id="map">
-    <div class="eyebrow">06 · Карта тем</div>
-    <h2 class="title">Карта тем по этапам</h2>
-    <div class="timeline">
-      <details class="stage">
-        <summary>Этап 1 <span class="when">4 новости · 4 сторис</span></summary>
-        <ol class="road">
-          <li><span class="fmt">Новость 1</span><span class="t">Ремонт двигателей в Москве</span><span class="d">Профессиональный ремонт двигателей: быстро, качественно, недорого</span></li>
-          <li class="st"><span class="fmt">История 1</span><span class="t">Ремонт двигателей</span><span class="d">Специализация, преимущества, режим работы, адрес</span></li>
-          <li><span class="fmt">Новость 2</span><span class="t">Новые и б/у двигатели в наличии на собственном складе</span><span class="d">Большой склад, продажа из наличия</span></li>
-          <li class="st"><span class="fmt">История 2</span><span class="t">Двигатели в наличии</span><span class="d">Новые и бу, собственный склад</span></li>
-          <li><span class="fmt">Новость 3</span><span class="t">Техобслуживание, ремонт ходовой и тормозной системы, автоэлектрик</span><span class="d">Автосервис занимается ремонтом двигателей и не только</span></li>
-          <li class="st"><span class="fmt">История 3</span><span class="t">Расширенная гарантия при установке</span><span class="d">Склад → установка → расширенная гарантия</span></li>
-          <li><span class="fmt">Новость 4</span><span class="t">Установка двигателя с расширенной гарантией</span><span class="d">Гарантия при установке двигателя в автосервисе компании</span></li>
-          <li class="st"><span class="fmt">История 4</span><span class="t">Кузовной ремонт</span><span class="d">Кузовной ремонт и ремонт двигателя, режим работы, адрес</span></li>
-        </ol>
-      </details>
-      <details class="stage" open>
-        <summary>Этап 2 <span class="when">2 новости · 2 сторис</span> <span class="badge">актуальный</span></summary>
-        <ol class="road">
-          <li><span class="fmt">Новость 1</span><span class="t">Автосервис по новому адресу на Автомобильном проезде</span><span class="d">Новый адрес, ремонт и продажа двигателей, ежедневно с 9-21</span></li>
-          <li class="st"><span class="fmt">История 1</span><span class="t">Мы на Автомобильном проезде</span><span class="d">Адрес, направления, режим работы</span></li>
-          <li><span class="fmt">Новость 2</span><span class="t">Капитальный ремонт двигателя в Москве</span><span class="d">Быстрый, качественный и недорогой ремонт двигателей</span></li>
-          <li class="st"><span class="fmt">История 2</span><span class="t">Капитальный ремонт двигателя</span><span class="d">Быстро · качественно · недорого</span></li>
-        </ol>
-      </details>
-      <details class="stage" open>
-        <summary>Этап 3 <span class="when">2 новости · 2 сторис</span> <span class="badge next">следующий</span></summary>
-        <ol class="road">
-          <li><span class="fmt">Новость 1</span><span class="t">Кузовной ремонт в Москве на Автомобильном проезде</span><span class="d">Второе направление автосервиса, отдельной новостью</span></li>
-          <li class="st"><span class="fmt">История 1</span><span class="t">Ремонт тормозной системы</span><span class="d">Тормозная система и ходовая часть, режим, адрес</span></li>
-          <li><span class="fmt">Новость 2</span><span class="t">Ремонт, новый или б/у двигатель: три решения</span><span class="d">Ремонт, двигатель со склада, установка с расширенной гарантией</span></li>
-          <li class="st"><span class="fmt">История 2</span><span class="t">Ремонт, новый или бу двигатель</span><span class="d">Три решения и расширенная гарантия при установке</span></li>
-        </ol>
-      </details>
-    </div>
+    <div class="sec-head"><span class="sec-num">05 · Карта тем</span><h2>Дорожная карта этапов</h2></div>
+    <details class="stage">
+      <summary>Этап 1 — двигатели и услуги автосервиса <span class="badge done">готово</span></summary>
+      <div class="stage-body">
+        <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Ремонт двигателей в Москве</b>быстро, качественно и недорого</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Ремонт двигателей</b>специализация, преимущества, режим, адрес</span></div>
+        <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Новые и б/у двигатели в наличии на собственном складе</b>большой склад, продажа из наличия</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Двигатели в наличии</b>новые и бу, собственный склад</span></div>
+        <div class="stage-item"><span class="fmt">Новость 3</span><span class="txt"><b>Техобслуживание, ремонт ходовой и тормозной системы, автоэлектрик</b>ремонт двигателей и не только</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 3</span><span class="txt"><b>Расширенная гарантия при установке</b>склад → установка → гарантия</span></div>
+        <div class="stage-item"><span class="fmt">Новость 4</span><span class="txt"><b>Установка двигателя с расширенной гарантией</b>гарантия при установке в автосервисе компании</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 4</span><span class="txt"><b>Кузовной ремонт</b>кузовной ремонт и ремонт двигателя, режим, адрес</span></div>
+      </div>
+    </details>
+    <details class="stage">
+      <summary>Этап 2 — новый адрес и капитальный ремонт <span class="badge done">готово</span></summary>
+      <div class="stage-body">
+        <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Автосервис по новому адресу на Автомобильном проезде</b>новый адрес, ремонт и продажа двигателей</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Мы на Автомобильном проезде</b>адрес, направления, режим</span></div>
+        <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Капитальный ремонт двигателя в Москве</b>быстро, качественно, недорого</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Капитальный ремонт двигателя</b>быстро · качественно · недорого</span></div>
+      </div>
+    </details>
+    <details class="stage">
+      <summary>Этап 3 — кузовной ремонт и выбор двигателя <span class="badge done">готово</span></summary>
+      <div class="stage-body">
+        <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Кузовной ремонт в Москве на Автомобильном проезде</b>второе направление автосервиса</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Ремонт тормозной системы</b>тормоза и ходовая, режим, адрес</span></div>
+        <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Ремонт, новый или б/у двигатель: три решения</b>ремонт, двигатель со склада, установка с расширенной гарантией</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Ремонт, новый или бу двигатель</b>три решения и расширенная гарантия</span></div>
+      </div>
+    </details>
+    <details class="stage" open>
+      <summary>Этап 4 — диагностика и ГРМ <span class="badge actual">Актуальный</span></summary>
+      <div class="stage-body">
+        <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Диагностика и эндоскопия двигателя: дефектовка и смета до начала ремонта</b>эндоскопия без разборки, показываем неисправности · CTA: запишитесь на диагностику двигателя</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Ремонт в 4 этапа</b>заявка, дефектовка, смета, выдача · CTA: запишитесь на диагностику</span></div>
+        <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Замена цепи и ремня ГРМ</b>признаки, состав работ, проверка после сборки · CTA: запишитесь на проверку и замену цепи ГРМ</span></div>
+        <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Когда менять цепь ГРМ</b>пять признаков · CTA: запишитесь на проверку ГРМ</span></div>
+      </div>
+    </details>
   </section>
-
-</main>
+</div></main>
 
 </body>
 </html>
