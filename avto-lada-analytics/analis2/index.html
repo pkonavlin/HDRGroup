@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Авто-Лада — аналитика сети</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* HDR Group analytics-only page: navy deck, gold hairlines, sticky bar with section chips, single view */
+:root{
+  color-scheme:dark;
+  --bg:#0F1B2D; --panel:#16263E; --panel-2:#1B2E4A; --sunk:#0C1626;
+  --ink:#EEF1F5; --ink-2:#B8C2CF; --ink-3:#8794A6;
+  --line:rgba(152,161,172,.20); --gold-line:rgba(227,192,138,.30);
+  --gold:#E3C08A; --gold-2:#D9B870; --bronze:#B89A5A; --gold-soft:rgba(227,192,138,.10);
+  --crit:#F08A7E; --crit-soft:rgba(240,138,126,.13); --warn:#E8B65F; --warn-soft:rgba(232,182,95,.13); --good:#7FCBA4; --good-soft:rgba(127,203,164,.13);
+  --f-mark:'EB Garamond',Georgia,serif; --f-display:'Montserrat',system-ui,sans-serif; --f-body:'Manrope',system-ui,-apple-system,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--sunk)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,22,38,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold-line)}
+.bar-in,.subnav-in,.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:12px}
+.id{display:flex;align-items:center;gap:14px;min-width:0}
+.mark{font-family:var(--f-mark);font-weight:600;color:var(--gold);font-size:17px;letter-spacing:.32em;white-space:nowrap}
+.mark i{font-style:normal;color:var(--bronze);margin:0 .05em}
+.mark small{font-size:12.5px;letter-spacing:.42em;color:var(--ink-2);margin-left:.4em}
+.id .sep{width:1px;height:22px;background:var(--gold-line)}
+.id b{font-family:var(--f-display);font-weight:600;font-size:14.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag-an{font-family:var(--f-mono);font-size:11.5px;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.subnav{border-top:1px solid var(--line)}
+.subnav-in{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.subnav-in::-webkit-scrollbar{display:none}
+.subnav button{font:500 12.5px var(--f-mono);color:var(--ink-3);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.subnav button:hover,.subnav button.on{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
+@media(max-width:640px){.bar-in{gap:10px}.id .sep,.id b{display:none}}
+main section,header.top{scroll-margin-top:118px}
+main section{padding-block:48px;border-bottom:1px solid var(--line)}
+main section:last-of-type{border-bottom:0}
+header.top{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
+header.top .wrap{display:block}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);display:block;margin-bottom:12px}
+header.top h1{font-size:clamp(26px,4vw,40px);line-height:1.15;max-width:26ch}
+header.top p{max-width:66ch;color:var(--ink-2);margin:14px 0 0}
+.sh{display:grid;gap:8px;margin-bottom:24px;max-width:72ch}
+.sh h2{font-size:clamp(20px,2.6vw,26px);line-height:1.25}
+.sh p{margin:0;color:var(--ink-2)}
+h3{font:700 17px var(--f-display);margin:30px 0 12px}
+.num{font-variant-numeric:tabular-nums}
+.verdicts{display:grid;gap:10px}
+.v{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.v p{margin:0;min-width:0;color:var(--ink-2)}
+.v p b{display:block;margin-bottom:2px;color:var(--ink)}
+@media(max-width:520px){.v{grid-template-columns:1fr;gap:8px}.v .pill{justify-self:start}}
+.pill{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.pill.crit{color:var(--crit);background:var(--crit-soft)} .pill.warn{color:var(--warn);background:var(--warn-soft)} .pill.good{color:var(--good);background:var(--good-soft)} .pill.info{color:var(--ink-2);background:var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--gold-line);border:1px solid var(--gold-line);border-radius:12px;overflow:hidden;margin-top:28px}
+.kpi{background:var(--panel);padding:16px 18px;min-width:0}
+.kpi .k{font-size:12.5px;color:var(--ink-3)}
+.kpi .n{font:700 26px var(--f-display);margin-top:4px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.kpi .s{font-size:13px;color:var(--ink-2)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11.5px var(--f-mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;background:var(--sunk);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+td.me{background:var(--gold-soft);color:var(--gold);font-weight:600}
+td .sub{font-size:13px;color:var(--ink-3)}
+.causes{display:grid;gap:14px}
+.cause{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:8px}
+.cause-h{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cause-h h3{margin:0;font-size:16.5px}
+.cause p{margin:0;color:var(--ink-2);max-width:76ch}
+.cause p b{color:var(--ink)}
+.cause .next{color:var(--ink);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:8px;padding:10px 12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+@media(max-width:400px){.two{grid-template-columns:1fr}}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.note h3{margin:0 0 8px;font-size:15.5px}
+.note ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--ink-2)}
+.note li b{color:var(--ink)}
+.phases{display:grid;gap:16px}
+.phase{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.phase-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--gold-line);background:var(--panel-2)}
+.phase-h h3{margin:0;font-size:16.5px;color:var(--gold)}
+.phase ol{margin:0;padding:14px 18px 16px 36px;display:grid;gap:12px}
+.phase li::marker{color:var(--gold);font-family:var(--f-mono)}
+.phase li b{display:block}
+.phase li span{color:var(--ink-2);font-size:15px}
+.small{font-size:14px;color:var(--ink-2);max-width:78ch}
+.src{display:grid;gap:6px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar-in">
+    <div class="id"><span class="mark">H<i>|</i>D<i>|</i>R<small>GROUP</small></span><span class="sep"></span><b>Авто-Лада · Екатеринбург</b></div>
+    <span class="tag-an">Аналитика сети</span>
+  </div>
+  <div class="subnav"><div class="subnav-in" id="subnav"></div></div>
+</div>
+<main>
+<div class="wrap">
+<header class="top" id="summary">
+  <span class="eyebrow">Екатеринбург, Берёзовский и Свердловская область · сеть автошкол · 8 карточек · замер 08.12.2026</span>
+  <h1>Где сеть «Авто-Лада» не видна на Яндекс Картах и что с этим делать</h1>
+  <p>8 карточек сети «Авто-Лада» на Яндекс Картах: Красных Героев 20к1 (Берёзовский), Торговая 2, Сулимова 27, Титова 11, Космонавтов 50А, Билимбаевская 26, Белореченская 10, Куйбышева 139. Позиции по запросу «автошкола», рейтинги и отзывы по каждой площадке, рынок обучения вождению в России.</p>
+</header>
+
+<section id="s-verdicts">
+  <div class="sh"><h2>Коротко по сети</h2></div>
+  <div class="verdicts">
+    <div class="v"><span class="pill good">видно</span><p><b>Берёзовский, Титова 11 и Билимбаевская 26 — в первой тройке по «автошкола»</b>На Красных Героях, 20к1 площадка на 1-м месте, на Титова, 11 — на 2-м, на Билимбаевской, 26 — на 2-м (карточка выдаётся как «Avtoshkola avto-lada»).</p></div>
+    <div class="v"><span class="pill warn">слабо</span><p><b>Торговая, 2 — на 3-м месте, Сулимова, 27 и Белореченская, 10 — на 4-м</b>Впереди по запросу «автошкола» стоят «Точка вождения», «Свердловская автошкола» и «Урал Драйв» с рейтингом 4,5–5,0 против 4,1–4,3 у этих трёх площадок.</p></div>
+    <div class="v"><span class="pill crit">нет в выдаче</span><p><b>Космонавтов, 50А и Куйбышева, 139 не входят в первую пятёрку по «автошкола»</b>Это 2 площадки из 8 — четверть сети не видна по основному запросу. У Космонавтова разрыв объясняется данными (меньше оценок, чем у всех пяти конкурентов в выдаче); у Куйбышева, 139 причина не очевидна — рейтинг там выше, чем у любой другой площадки сети (4,8).</p></div>
+    <div class="v"><span class="pill info">рынок</span><p><b>Легальное обучение дорожает, серый рынок прав — 10 млрд ₽ в год</b>Средний чек автошколы в России вырос с 26,9 тыс ₽ в 2020 году до 49,6 тыс ₽ в 2026-м; с 1 марта 2027 года теоретический экзамен начнут фиксировать на видео и аудио.</p></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="k">Площадок в сети</div><div class="n">8</div><div class="s">Екатеринбург и Берёзовский</div></div>
+    <div class="kpi"><div class="k">Средний рейтинг сети</div><div class="n">4,3</div><div class="s">по 8 карточкам на Яндекс Картах</div></div>
+    <div class="kpi"><div class="k">Оценок на картах, суммарно</div><div class="n">329</div><div class="s">143+15+30+25+31+24+18+43</div></div>
+    <div class="kpi"><div class="k">Сдали на категорию B в 2025</div><div class="n">1,075 млн</div><div class="s">человек, по России</div></div>
+  </div>
+</section>
+
+<section id="s-positions">
+  <div class="sh"><h2>Позиции на Яндекс Картах</h2><p>Поиск по запросу «автошкола», карта у каждой площадки сети, без геолокации, замер 08.12.2026. Показана первая пятёрка выдачи.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Площадка</th><th class="r">Рейтинг / оценок</th><th class="r">Позиция</th><th>Первая пятёрка в выдаче</th></tr></thead>
+    <tbody>
+      <tr><td><b>Красных Героев, 20к1</b><div class="sub">Берёзовский</div></td><td class="r num">4,3 / 143</td><td class="r num me">1</td><td>Авто-Лада, ДОСААФ Берёзовского, Авента, Авто-Лада (Спортивная, 6А), Техномотор</td></tr>
+      <tr><td><b>Торговая, 2</b></td><td class="r num">4,3 / 15</td><td class="r num me">3</td><td>Свердловская автошкола, Точка вождения, Авто-Лада, Т.У.Р.-авто, карточка «Авто-Лада» (Черняховского, 69Д — отдельный ID, не из списка брифа)</td></tr>
+      <tr><td><b>Сулимова, 27</b></td><td class="r num">4,1 / 30</td><td class="r num me">4</td><td>Точка вождения, Свердловская автошкола, Точка вождения, Авто-Лада, Автошкола Профессионал</td></tr>
+      <tr><td><b>Титова, 11</b></td><td class="r num">4,2 / 25</td><td class="r num me">2</td><td>Точка вождения, Авто-Лада, Свердловская областная автошкола, Точка вождения</td></tr>
+      <tr><td><b>Космонавтов, 50А</b></td><td class="r num">4,4 / 31</td><td class="r num me">нет</td><td>Точка вождения, Точка вождения, Точка вождения, Экспресс М, Свердловская автошкола</td></tr>
+      <tr><td><b>Билимбаевская, 26</b></td><td class="r num">4,2 / 24</td><td class="r num me">2</td><td>Экстрим, Авто-Лада, Центавр, Лада-Люкс, Мастер+</td></tr>
+      <tr><td><b>Белореченская, 10</b></td><td class="r num">4,1 / 18</td><td class="r num me">4</td><td>Урал Драйв, Урал Драйв, СТК-1, Авто-Лада, Вектор</td></tr>
+      <tr><td><b>Куйбышева, 139</b></td><td class="r num">4,8 / 43</td><td class="r num me">нет</td><td>Professional, Точка вождения, Автошкола Профессионал, Урал Драйв, Автошкола Профессионал</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Соседи — сильнейшие конкуренты сети в радиусе 2 км</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Карточка</th><th class="r">Рейтинг</th><th class="r">Оценок</th><th>Адрес</th></tr></thead>
+    <tbody>
+      <tr><td>Свердловская областная автошкола</td><td class="r num">4,9</td><td class="r num">865</td><td>Походная ул., 84</td></tr>
+      <tr><td>Вектор</td><td class="r num">5,0</td><td class="r num">629</td><td>Ясная ул., 31</td></tr>
+      <tr><td>Экстрим</td><td class="r num">4,7</td><td class="r num">212</td><td>Техническая ул., 67</td></tr>
+      <tr><td>ДОСААФ Берёзовского</td><td class="r num">5,0</td><td class="r num">203</td><td>Берёзовский, ул. Ленина, 79Б</td></tr>
+      <tr><td>Свердловская автошкола</td><td class="r num">5,0</td><td class="r num">186</td><td>Кузнецова ул., 2Б</td></tr>
+      <tr><td>СТК-1</td><td class="r num">4,5</td><td class="r num">147</td><td>8 Марта ул., 77</td></tr>
+      <tr><td>Экспресс М</td><td class="r num">5,0</td><td class="r num">118</td><td>Машиностроителей ул., 29</td></tr>
+      <tr><td>Мастер+</td><td class="r num">4,4</td><td class="r num">116</td><td>Расточная ул., 35</td></tr>
+      <tr><td>Свердловская автошкола</td><td class="r num">5,0</td><td class="r num">101</td><td>Грибоедова ул., 32к20</td></tr>
+      <tr><td>Точка вождения</td><td class="r num">5,0</td><td class="r num">84</td><td>Баумана ул., 6</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s-why">
+  <div class="sh"><h2>Почему карточки не видно</h2><p>Каждая причина подтверждена данными карточек и выдачи. Порядок — по силе влияния.</p></div>
+  <div class="causes">
+    <div class="cause">
+      <div class="cause-h"><span class="pill crit">главное</span><h3>На Космонавтова, 50А разрыв по отзывам — самый большой во всей сети</h3></div>
+      <p>В выдаче рядом с этой точкой стоят три карточки «Точка вождения» (38–50 оценок), «Экспресс М» (118 оценок) и «Свердловская автошкола» (186 оценок). У площадки «Авто-Лада» здесь — 31 оценка, 22 отзыва: меньше, чем у любого из пяти конкурентов в этой выдаче.</p>
+      <p class="next">Нарастить число отзывов и публикаций на этой карточке в первую очередь.</p>
+    </div>
+    <div class="cause">
+      <div class="cause-h"><span class="pill crit">требует проверки</span><h3>Куйбышева, 139 не видна, хотя рейтинг там выше всех остальных площадок сети</h3></div>
+      <p>Рейтинг 4,8, 43 оценки — это больше, чем у шести из семи остальных площадок сети, и конкуренты в этой выдаче (26–70 оценок) не превосходят её настолько, насколько в случае с Космонавтова. Разрыв по цифрам здесь не объясняет отсутствие в выдаче.</p>
+      <p class="next">Проверить карточку вручную: категорию рубрики, частоту публикаций и фото, не задвоена ли карточка с другой на Яндекс Картах — по одним цифрам причина не подтверждается.</p>
+    </div>
+    <div class="cause">
+      <div class="cause-h"><span class="pill warn">сильное</span><h3>Сулимова, 27 и Белореченская, 10 стоят на 4-м месте</h3></div>
+      <p>Рейтинг обеих площадок — 4,1, ниже всех конкурентов, занимающих более высокие места в тех же выдачах: «Точка вождения» и «Свердловская автошкола» — 5,0; «Урал Драйв» — 4,9–5,0; «СТК-1» — 4,5.</p>
+      <p class="next">Темы и работа с отзывами на этих двух площадках — приоритет после Космонавтова и Куйбышева.</p>
+    </div>
+    <div class="cause">
+      <div class="cause-h"><span class="pill info">слабое</span><h3>Разброс отзывов внутри сети — от 15 до 143</h3></div>
+      <p>У Торговой, 2 — 15 оценок, у Красных Героев, 20к1 — 143. Площадки с меньшим числом отзывов идут ниже в выдаче даже при сопоставимом рейтинге.</p>
+    </div>
+  </div>
+</section>
+
+<section id="s-demand">
+  <div class="sh"><h2>Спрос и рынок</h2><p>Прямые данные Яндекс Вордстат по региону требуют авторизованного аккаунта и не были получены в рамках этого замера — демонстрируется через число сдающих экзамен и динамику стоимости обучения по России, см. «Методика».</p></div>
+  <div class="two">
+    <div class="note"><h3>Что известно о спросе</h3><ul>
+      <li><b>1,075 млн человек</b> сдавали экзамен на категорию B в России в 2025 году.</li>
+      <li><b>До 10%</b> из них, по оценке экспертов, могли пройти обучение через серые схемы — рынок таких схем оценён в <b>10 млрд ₽ в год</b>, средний чек — 100 тыс ₽.</li>
+      <li>Средняя стоимость легального обучения в автошколе выросла с <b>26,9 тыс ₽ (2020)</b> до <b>49,6 тыс ₽ (2026)</b> — почти вдвое за шесть лет. В Москве отдельные программы достигают 75 тыс ₽.</li>
+      <li>С <b>1 марта 2027 года</b> теоретический экзамен будет фиксироваться на видео и аудио с фотографированием кандидата — ожидается рост цены серых схем примерно в полтора раза и возможный переток части спроса в легальные автошколы.</li>
+    </ul></div>
+    <div class="note"><h3>Что это значит для сети</h3><ul>
+      <li>Ближайший год — окно для легальных автошкол: ужесточение контроля экзамена снижает привлекательность серых схем.</li>
+      <li>Темы про официальность, прозрачность обучения и реальную стоимость работают на оба эффекта — рост цены легального обучения и уход от серых схем.</li>
+      <li>На площадках с низким числом отзывов (Космонавтов, 50А; Торговая, 2) рост числа отзывов важнее новых тем — без него темы не поднимут карточку в выдаче.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="s-market">
+  <div class="sh"><h2>Рынок</h2></div>
+  <div class="kpis" style="margin-top:0">
+    <div class="kpi"><div class="k">Серый рынок водительских прав, РФ</div><div class="n">10 млрд ₽</div><div class="s">в год, оценка Mash Money</div></div>
+    <div class="kpi"><div class="k">Средний чек автошколы, РФ</div><div class="n">49,6 тыс ₽</div><div class="s">2026 год, против 26,9 тыс ₽ в 2020-м</div></div>
+    <div class="kpi"><div class="k">Карточка на Яндекс Картах</div><div class="n">база — бесплатно</div><div class="s">расширенные публикации и реклама — платные тарифы (бета)</div></div>
+  </div>
+  <p class="small" style="margin-top:14px">Яндекс Бизнес тестирует новые тарифы: базовая карточка (адрес, контакты, фото, услуги, ответы на отзывы, запись онлайн) остаётся бесплатной; закрепление фото и отзывов, публикация новостей и сторис до окончания модерации — в платном тарифе «Расширенный»; реклама и приоритетная выдача — в тарифе «Продвинутый», привязанном к рекламной кампании. Даты вступления в силу агентство пока не публиковало.</p>
+</section>
+
+<section id="s-strategy">
+  <div class="sh"><h2>Стратегия</h2><p>От быстрого к долгому.</p></div>
+  <div class="phases">
+    <div class="phase"><div class="phase-h"><h3>1. Разобраться с двумя невидимыми площадками</h3></div><ol>
+      <li><b>Космонавтов, 50А — нарастить отзывы.</b><span>Разрыв с конкурентами в выдаче подтверждён цифрами.</span></li>
+      <li><b>Куйбышева, 139 — ручная проверка карточки.</b><span>Цифры не объясняют отсутствие в выдаче — нужна проверка рубрики, фото, активности и возможного дублирования карточки.</span></li>
+    </ol></div>
+    <div class="phase"><div class="phase-h"><h3>2. Темы под площадки на 4-м месте</h3></div><ol>
+      <li><b>Сулимова, 27 и Белореченская, 10.</b><span>Новости и сторис с акцентом на цену, категории обучения и реальные отличия от конкурентов, стоящих выше в той же выдаче.</span></li>
+    </ol></div>
+    <div class="phase"><div class="phase-h"><h3>3. Подготовка к видеофиксации экзамена</h3></div><ol>
+      <li><b>Темы про официальность и прозрачность обучения.</b><span>С 1 марта 2027 года ужесточается контроль теоретического экзамена — часть спроса с серых схем может перейти в легальные автошколы; к этому сроку держать тематику готовой.</span></li>
+    </ol></div>
+  </div>
+</section>
+
+<section id="s-method">
+  <div class="sh"><h2>Как мерили</h2></div>
+  <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:6px">
+    <li>Яндекс Карты: поиск по запросу «автошкола» 08.12.2026, карта у каждой из 8 площадок сети, без геолокации; рейтинги, число оценок и состав первой пятёрки — из выдачи. Для Куйбышева, 139 координаты площадки восстановлены из служебной ссылки на странице карточки (в явном виде на странице не публикуются).
+    <li>Карточка «Авто-Лада», Черняховского 69Д (524 оценки, 4,4, отдельный ID на Яндекс Картах) всплыла в выдаче у Торговой, 2; телефон совпадает с несколькими площадками сети, но адрес не входит в список из брифа — вероятно, ещё один филиал сети, в документ как подтверждённый факт не включён.</li>
+    <li>Короткая ссылка из брифа (clck.ru/3Wkd7R) не открылась — её robots.txt запрещает автоматический доступ; при необходимости откройте её вручную.</li>
+    <li>Спрос: прямые данные Яндекс Вордстат по Свердловской области требуют авторизованного аккаунта и не были получены в рамках этого замера; вместо них использованы число сдававших экзамен категории B по России за 2025 год и динамика среднего чека автошколы 2020–2026.</li>
+    <li>Рынок и регуляторика — Mail.ru Finance со ссылкой на Mash Money (07.10.2026), агентский блог Sostav.ru о бета-тарифах Яндекс Бизнеса (21.08.2026).</li>
+  </ul>
+  <h3>Источники</h3>
+  <div class="src">
+    <a href="https://yandex.ru/maps/org/avto_lada/218046426141/" target="_blank" rel="noopener">«Авто-Лада», Красных Героев, 20к1, Берёзовский — Яндекс Карты</a>
+    <a href="https://yandex.ru/maps/org/avto_lada/180533402262/" target="_blank" rel="noopener">«Авто-Лада», Торговая, 2 — Яндекс Карты</a>
+    <a href="https://yandex.ru/maps/org/avto_lada/1030461532/" target="_blank" rel="noopener">«Авто-Лада», Сулимова, 27 — Яндекс Карты</a>
+    <a href="https://yandex.ru/maps/org/avto_lada/1276695427/" target="_blank" rel="noopener">«Авто-Лада», Титова, 11 — Яндекс Карты</a>
+    <a href="https://yandex.ru/maps/org/avto_lada/1002637206/" target="_blank" rel="noopener">«Авто-Лада», Космонавтов, 50А — Яндекс Карты</a>
+    <a href="https://yandex.ru/maps/org/avto_lada/1081229469/" target="_blank" rel="noopener">«Авто-Лада», Билимбаевская, 26 — Яндекс Карты</a>
+    <a href="https://yandex.ru/maps/org/avto_lada/1254108937/" target="_blank" rel="noopener">«Авто-Лада», Белореченская, 10 — Яндекс Карты</a>
+    <a href="https://yandex.ru/maps/org/avto_lada/193996026523/" target="_blank" rel="noopener">«Авто-Лада», Куйбышева, 139 — Яндекс Карты</a>
+    <a href="https://avto-lada.com/" target="_blank" rel="noopener">avto-lada.com</a>
+    <a href="https://finance.mail.ru/article/seryj-rynok-voditelskih-prav-v-rf-ocenili-v-10-mlrd-rub-v-god-69231327/" target="_blank" rel="noopener">Mail.ru Finance — серый рынок водительских прав, 07.10.2026</a>
+    <a href="https://www.sostav.ru/blogs/287854/102815" target="_blank" rel="noopener">Sostav.ru — тарифы Яндекс Бизнеса в Картах (бета), 21.08.2026</a>
+  </div>
+</section>
+</div>
+</main>
+<script>
+const NAV=[['summary','Итог'],['s-positions','Позиции'],['s-why','Причины'],['s-demand','Спрос'],['s-market','Рынок'],['s-strategy','Стратегия'],['s-method','Методика']];
+const sub=document.getElementById('subnav');
+sub.innerHTML=NAV.map(([id,t])=>`<button type="button" data-to="${id}">${t}</button>`).join('');
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-to]');if(t){const el=document.getElementById(t.dataset.to);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    sub.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))}
+});
+</script>
+</body>
+</html>
