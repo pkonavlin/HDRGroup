@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>150 Bar Иркутск: анализ филиалов, выдача, спрос и точки роста</title>
+<meta name="claude:search" content="Аналитический отчёт по шести карточкам сети автомоек самообслуживания на Яндекс Картах: наполненность, ошибки заполнения, конкуренты, позиции в выдаче, SEO-ключи, отзывы, спрос по Вордстату и сезонность. Тёплая светлая страница с таблицами, тепловой картой позиций и графиками. Похоже на аудит локального SEO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#F5F3EE;--panel:#FFFFFF;--sunk:#ECE8DF;--ink:#14213A;--ink-2:#46536A;--ink-3:#77839A;
+  --line:rgba(20,33,58,.12);--gold-line:rgba(160,120,50,.35);--gold:#9A7330;
+  --s-strong:#2E8B62;--s-mid:#B7801F;--s-risk:#C8473B;--s-off:#9AA3B2;
+  --c1:#2F5DA8;--c2:#B7801F;--c3:#2E8B62;--neg:#C8473B;--pos:#2E8B62;--grid:rgba(20,33,58,.08);
+  --f-mark:'EB Garamond',Georgia,serif;--f-d:'Montserrat',system-ui,sans-serif;--f-b:'Manrope',system-ui,sans-serif;--f-m:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0F1B2D;--panel:#16263E;--sunk:#0C1626;--ink:#EEF1F5;--ink-2:#B8C2CF;--ink-3:#8794A6;
+  --line:rgba(152,161,172,.18);--gold-line:rgba(227,192,138,.30);--gold:#E3C08A;
+  --s-strong:#6FC79B;--s-mid:#E2B45E;--s-risk:#EE8577;--s-off:#5F6B7D;
+  --c1:#7FA8E8;--c2:#E2B45E;--c3:#6FC79B;--neg:#EE8577;--pos:#6FC79B;--grid:rgba(238,241,245,.07);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{margin:0;text-wrap:balance}
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold-line)}
+.bar-in,.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.bar-in{display:flex;align-items:center;gap:14px;padding-block:10px;overflow-x:auto;scrollbar-width:none}
+.bar-in::-webkit-scrollbar{display:none}
+.mark{font-family:var(--f-mark);font-weight:600;color:var(--gold);font-size:16px;letter-spacing:.3em;white-space:nowrap}
+.bar-in b{font:600 14px var(--f-d);white-space:nowrap}
+.bar-in nav{display:flex;gap:6px;margin-left:auto}
+.bar-in nav a{font:500 12px var(--f-m);color:var(--ink-3);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.bar-in nav a:hover{color:var(--gold);border-color:var(--gold-line)}
+header.hero{padding:56px 0 36px;border-bottom:1px solid var(--gold-line)}
+.kicker{font:500 12px var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font:800 clamp(28px,4.6vw,48px)/1.08 var(--f-d);margin-top:12px;max-width:22ch;letter-spacing:-.01em}
+.hero p{color:var(--ink-2);margin:14px 0 0;max-width:66ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:30px}
+.kpi{background:var(--panel);padding:18px}
+.kpi .k{font-size:13px;color:var(--ink-3)}
+.kpi .n{font:700 30px/1.15 var(--f-d);font-variant-numeric:tabular-nums;margin-top:4px}
+.kpi .s{font-size:13px;color:var(--ink-2);margin-top:2px}
+section{padding:48px 0;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.sh{display:flex;gap:12px;align-items:baseline;margin-bottom:22px;flex-wrap:wrap}
+.sh .n{font:600 12px var(--f-m);color:var(--gold)}
+.sh h2{font:700 clamp(21px,2.8vw,27px)/1.2 var(--f-d)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:6px;align-content:start}
+.fact .big{font:800 36px/1 var(--f-d);font-variant-numeric:tabular-nums}
+.fact .big.r{color:var(--s-risk)}.fact .big.g{color:var(--s-strong)}.fact .big.y{color:var(--gold)}
+.fact b{font-weight:600}
+.fact span{font-size:14px;color:var(--ink-2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.panel h3{font:700 16px/1.3 var(--f-d)}
+.cap{font:500 12px var(--f-m);color:var(--ink-3);margin:4px 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink-2);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--f-b);fill:var(--ink-2);font-size:12px}
+.chart .ax{fill:var(--ink-3);font-size:11px;font-family:var(--f-m)}
+.chart .hit{fill:transparent;cursor:default}
+.tip{position:fixed;z-index:100;pointer-events:none;background:var(--ink);color:var(--bg);font:500 13px/1.4 var(--f-b);padding:8px 11px;border-radius:8px;max-width:300px;opacity:0;transition:opacity .1s;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font:600 11.5px var(--f-m);color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em;position:sticky;top:0;background:var(--panel)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1}
+td{font-family:var(--f-m);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--f-b);font-weight:600}
+td.t{font-family:var(--f-b);text-align:left;white-space:normal;min-width:180px}
+td.w{color:var(--s-risk);font-weight:600}
+td.ok{color:var(--s-strong);font-weight:600}
+tr:last-child td{border-bottom:0}
+tr.us td{background:color-mix(in srgb,var(--gold) 9%,var(--panel))}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.sc .k{font:600 11px var(--f-m);text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+.sc .t{font:700 19px var(--f-d);margin-top:6px}
+.sc p{margin:4px 0 0;font-size:14px;color:var(--ink-2)}
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step .when{font:600 11px var(--f-m);text-transform:uppercase;color:var(--gold);letter-spacing:.06em}
+.step h3{font:700 17px/1.3 var(--f-d);margin:8px 0 8px}
+.step ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2);display:grid;gap:4px}
+.alert{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.duo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.duo .k{font:600 11px var(--f-m);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.duo .v{font:800 34px/1.1 var(--f-d);margin-top:6px}
+.duo .v.r{color:var(--s-risk)}.duo .v.g{color:var(--s-strong)}.duo .v.y{color:var(--gold)}
+.duo p{margin:6px 0 0;font-size:14px;color:var(--ink-2)}
+.heat td.p{font-weight:700;text-align:center;min-width:48px}
+.heat td.p1{color:var(--s-strong);background:color-mix(in srgb,var(--s-strong) 13%,transparent)}
+.heat td.p2{color:var(--s-mid);background:color-mix(in srgb,var(--s-mid) 14%,transparent)}
+.heat td.p4{color:var(--s-risk);background:color-mix(in srgb,var(--s-risk) 13%,transparent)}
+.heat th{text-align:center;min-width:44px}
+.issues{display:grid;gap:10px}
+.iss{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--s-risk);border-radius:12px;padding:14px 18px}
+.iss.m{border-left-color:var(--s-mid)}
+.iss .tag{font:600 10.5px var(--f-m);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);grid-row:span 2;padding-top:3px;min-width:92px}
+.iss b{font-weight:700}
+.iss span{font-size:14px;color:var(--ink-2)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kw span{font:500 12.5px var(--f-m);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink-2)}
+.kw span em{font-style:normal;color:var(--gold);margin-left:6px}
+footer{padding:40px 0 60px;font-size:13px;color:var(--ink-3)}
+footer ul{padding-left:18px;display:grid;gap:4px}
+@media(max-width:640px){.chart text{font-size:10.5px}.chart .ax{font-size:10px}header.hero{padding:36px 0 26px}.kpi .n{font-size:24px}.fact .big{font-size:30px}section{padding:36px 0}.panel{padding:16px}.iss{grid-template-columns:1fr}.iss .tag{grid-row:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <span class="mark">HDR</span><b>150 Bar · Иркутск</b>
+  <nav><a href="#table">Филиалы</a><a href="#health">Карточки</a><a href="#errors">Ошибки</a><a href="#comp">Конкуренты</a><a href="#serp">Выдача</a><a href="#seo">SEO</a><a href="#voice">Отзывы</a><a href="#brand">Бренд</a><a href="#market">Спрос</a><a href="#season">Сезонность</a><a href="#route">Маршрут роста</a></nav>
+</div></div>
+<main class="wrap">
+<header class="hero">
+  <span class="kicker">HDR Group · Яндекс Карты · данные на 08.12.2026</span>
+  <h1>150 Bar Иркутск: анализ филиалов, выдача и точки роста</h1>
+  <p>Все шесть карточек тёплых автомоек самообслуживания 150 Bar в Иркутске и пригороде на Яндекс Картах: наполнение и правильность заполнения, конкуренты рядом, позиции в выдаче Карт по запросам сферы из 8 точек вокруг каждого филиала, SEO-ключи, ссылки, сайт, поисковый спрос и сезонность.</p>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<section id="main"><div class="sh"><span class="n">00</span><h2>Главное за 30 секунд</h2></div><div class="facts" id="facts"></div></section>
+
+<section id="table"><div class="sh"><span class="n">01</span><h2>Сравнение филиалов</h2></div>
+  <div class="tbl"><table id="tb"><thead></thead><tbody></tbody></table></div>
+</section>
+
+<section id="health"><div class="sh"><span class="n">02</span><h2>Наполненность карточек</h2></div>
+  <div class="tbl"><table id="fill"><thead></thead><tbody></tbody></table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="panel"><h3>Фото и видео в карточках</h3><div class="cap">Яндекс Карты, 08.12.2026</div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>фото</span><span><i style="background:var(--c2)"></i>видео</span></div>
+      <div class="chart" id="c-media"></div></div>
+    <div class="panel"><h3>Новости, сторис и прайс</h3><div class="cap">публикаций в карточке, 08.12.2026</div><div class="chart" id="c-content"></div></div>
+  </div>
+</section>
+
+<section id="errors"><div class="sh"><span class="n">03</span><h2>Слабые места и ошибки заполнения</h2></div>
+  <div class="issues" id="issues"></div>
+</section>
+
+<section id="comp"><div class="sh"><span class="n">04</span><h2>Конкуренты</h2></div>
+  <div class="grid2">
+    <div class="panel"><h3>Отзывы: 150 Bar против конкурентов</h3><div class="cap">число отзывов, мойки, которые чаще всего стоят выше филиалов в выдаче</div><div class="chart" id="c-rv"></div></div>
+    <div class="panel"><h3>Фото в карточке</h3><div class="cap">число фото, те же карточки</div><div class="chart" id="c-ph"></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>Карточки конкурентов</h3><div class="cap">Яндекс Карты, 08.12.2026</div>
+    <div class="tbl" style="border:0"><table id="ct"><thead></thead><tbody></tbody></table></div></div>
+</section>
+
+<section id="serp"><div class="sh"><span class="n">05</span><h2>Позиции в выдаче Яндекс Карт</h2></div>
+  <div class="alert" style="margin-top:0;margin-bottom:16px">
+    <div class="duo"><div class="k">«автомойка» · главный запрос</div><div class="v r" id="sp-a"></div><p id="sp-ap"></p></div>
+    <div class="duo"><div class="k">«мойка самообслуживания»</div><div class="v g" id="sp-s"></div><p id="sp-sp"></p></div>
+    <div class="duo"><div class="k">Терешковой, 4</div><div class="v r" id="sp-t"></div><p id="sp-tp"></p></div>
+  </div>
+  <div class="panel"><h3>Место филиала в выдаче по запросам сферы</h3><div class="cap">Яндекс Карты, поиск из 8 точек в 2 км от филиала, 07–08.12.2026</div>
+    <div class="tbl heat" style="border:0"><table id="serp-t"><thead></thead><tbody></tbody></table></div></div>
+  <div class="grid2" style="margin-top:16px" id="above"></div>
+</section>
+
+<section id="seo"><div class="sh"><span class="n">06</span><h2>SEO: тексты, ключи и ссылки</h2></div>
+  <div class="grid2">
+    <div class="panel"><h3>Ключи, которых нет в карточках</h3><div class="cap">Вордстат, Иркутск, запросов в месяц в среднем, декабрь 2025 — ноябрь 2026</div>
+      <div class="kw" id="kw"></div>
+      <p style="font-size:14px;color:var(--ink-2);margin:14px 0 0">Ни в одной карточке нет новостей — значит, текстов с ключами на Картах нет совсем: карточки ранжируются только по названию, рубрике и особенностям. Рубрика «автомойка самообслуживания» стоит у одного филиала из шести, районы — Ново-Ленино, Маркова, Юбилейный, Мамоны — в карточках не работают на поиск.</p></div>
+    <div class="panel"><h3>Сайт irkutsk.150bar.ru</h3><div class="cap">главная страница, 08.12.2026</div>
+      <div class="tbl" style="border:0"><table id="site"><tbody></tbody></table></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>Целевые ссылки и контакты</h3><div class="cap">карточки Яндекс Карт и сайт, 08.12.2026</div>
+    <div class="tbl" style="border:0"><table id="links"><thead></thead><tbody></tbody></table></div></div>
+</section>
+
+<section id="voice"><div class="sh"><span class="n">07</span><h2>Отзывы</h2></div>
+  <div class="grid2">
+    <div class="panel"><h3>Новые отзывы: 2025 и 2026</h3><div class="cap">Яндекс Карты, последние до 50 отзывов каждой карточки</div>
+      <div class="legend"><span><i style="background:var(--s-off)"></i>2025</span><span><i style="background:var(--gold)"></i>2026, по 08.12</span></div>
+      <div class="chart" id="c-yr"></div></div>
+    <div class="panel"><h3>Ответы владельца</h3><div class="cap">доля отзывов с ответом</div><div class="chart" id="c-ans"></div>
+      <div class="alert" style="margin-top:14px;grid-template-columns:1fr 1fr">
+        <div class="duo"><div class="k">Негатив без ответа</div><div class="v r">8</div><p>отзывов на 1–3★, из них два 1★ на Красном Пути за 2026 год</p></div>
+        <div class="duo"><div class="k">Терешковой, 4</div><div class="v y">0</div><p>оценок и отзывов — карточка выглядит как новая</p></div>
+      </div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>О чём пишут в отзывах</h3><div class="cap">упоминаний темы во всех загруженных отзывах сети, 89 отзывов</div>
+    <div class="legend"><span><i style="background:var(--pos)"></i>в отзывах на 4–5★</span><span><i style="background:var(--neg)"></i>в отзывах на 1–3★</span></div>
+    <div class="chart" id="c-th"></div></div>
+</section>
+
+<section id="brand"><div class="sh"><span class="n">08</span><h2>Брендовый спрос</h2></div>
+  <div class="panel"><h3>150 Bar и автомойки Иркутска</h3><div class="cap">Вордстат, Иркутск, декабрь 2025 — ноябрь 2026, запросов за 12 месяцев и изменение к тем же месяцам год назад</div><div class="chart" id="c-brand"></div></div>
+  <div class="panel" style="margin-top:16px"><h3>Запросы бренда по месяцам</h3><div class="cap">Вордстат, Иркутск, «150 бар» + «150bar»</div>
+    <div class="legend"><span><i style="background:var(--s-off)"></i>декабрь 2024 — ноябрь 2025</span><span><i style="background:var(--gold)"></i>декабрь 2025 — ноябрь 2026</span></div>
+    <div class="chart" id="c-bvl"></div></div>
+</section>
+
+<section id="market"><div class="sh"><span class="n">09</span><h2>Спрос на рынке</h2></div>
+  <div class="grid2">
+    <div class="panel"><h3>«автомойка» по месяцам</h3><div class="cap">Вордстат, декабрь 2024 — ноябрь 2026</div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>Иркутск</span><span><i style="background:var(--c2)"></i>Иркутская область</span></div>
+      <div class="chart" id="c-am"></div></div>
+    <div class="panel"><h3>Самообслуживание по месяцам</h3><div class="cap">Вордстат, Иркутск, декабрь 2024 — ноябрь 2026</div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>мойка самообслуживания</span><span><i style="background:var(--c2)"></i>автомойка самообслуживания</span><span><i style="background:var(--c3)"></i>помыть машину</span></div>
+      <div class="chart" id="c-self"></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>Что растёт и что падает</h3><div class="cap">Вордстат, Иркутск, декабрь 2025 — ноябрь 2026 к тем же месяцам год назад</div><div class="chart" id="c-div"></div></div>
+</section>
+
+<section id="season"><div class="sh"><span class="n">10</span><h2>Сезонность</h2></div>
+  <div class="panel"><h3>Запросы по месяцам</h3><div class="cap">Вордстат, Иркутск, декабрь 2025 — ноябрь 2026</div><div class="chart" id="c-heat"></div></div>
+  <div class="cards3" id="seasc"></div>
+</section>
+
+<section id="route"><div class="sh"><span class="n">11</span><h2>Маршрут роста</h2></div>
+  <div class="route">
+    <div class="step"><div class="when">Шаг 1 · декабрь</div><h3>Привести шесть карточек к одному виду</h3><ul><li>Одно название «150 Bar» во всех карточках, связать их в сеть</li><li>Рубрика «Автомойка самообслуживания» у всех шести</li><li>Убрать лишнее из особенностей: робот, полировка, комплексная мойка, мойка двигателя</li><li>Сайт irkutsk.150bar.ru во всех карточках, телефоны Мамонов — как на сайте</li><li>Прайс «Товары и услуги» — во все шесть, вместо «протирки за 0,01 ₽»</li></ul></div>
+    <div class="step"><div class="when">Шаг 2 · каждый месяц</div><h3>Новости и сторис в каждой карточке</h3><ul><li>Ни у одного из 20 конкурентов рядом нет новостей и сторис — пустое поле</li><li>В текстах: «автомойка», «мойка самообслуживания», «тёплая мойка», «круглосуточно», «помыть машину», цены от 100 ₽</li><li>Районы в каждой карточке: Ново-Ленино, Мамоны, Маркова, Юбилейный, центр</li></ul></div>
+    <div class="step"><div class="when">Шаг 3 · с января</div><h3>Отзывы и ответы</h3><ul><li>QR-код на отзыв в каждом боксе и бонус в приложении за отзыв</li><li>Терешковой — первые 20 оценок, Гоголя — поднять рейтинг 3,9</li><li>Ответить на 8 негативных отзывов без ответа, отвечать на все новые</li><li>Отвечать по сути: цена минуты, пена, время на паузы</li></ul></div>
+    <div class="step"><div class="when">Шаг 4 · март — апрель и ноябрь</div><h3>Пики сезона</h3><ul><li>«Автомойка» в марте — апреле в 2 раза выше лета, второй пик — ноябрь</li><li>К пикам — новости про тёплые боксы, бесплатные паузы, «Счастливые часы» и кешбэк</li><li>Цель — первая десятка по «автомойке» у Гоголя, Терешковой и Маркова</li></ul></div>
+  </div>
+</section>
+</main>
+<div class="wrap"><footer>
+  <b>Источники и ограничения</b>
+  <ul>
+    <li>Публичные карточки Яндекс Карт шести филиалов 150 Bar в Иркутске и Иркутском округе (адреса — по сайту irkutsk.150bar.ru): рейтинг, оценки, отзывы, фото, видео, сторис, новости, товары и услуги, особенности, рубрики, ссылки, телефоны; ответы и отзывы по годам — по последним до 50 отзывам каждой карточки; на 08.12.2026.</li>
+    <li>Конкуренты — автомойки, которые в проверках выдачи чаще всего стоят выше филиалов 150 Bar (по 4 на каждый филиал, 20 карточек), плюс «Изумруд» в том же здании, что и филиал на Гоголя.</li>
+    <li>Позиции в выдаче: запросы «автомойка», «автомойка самообслуживания», «мойка самообслуживания» в интерфейсе Яндекс Карт, для каждого филиала — 8 точек в 2 км от него (С, СВ, В, ЮВ, Ю, ЮЗ, З, СЗ), масштаб 100 м, место по порядку карточек в левом списке, учтены первые 10; 144 проверки, 07–08.12.2026. Отметка о рекламе — по данным карточек в выдаче.</li>
+    <li>Доступа к кабинету Яндекс Бизнеса по этим филиалам нет, поэтому переходы, звонки и маршруты на странице не показаны.</li>
+    <li>Яндекс Вордстат, регионы «Иркутск» и «Иркутская область», декабрь 2024 — ноябрь 2026. Бренд — сумма запросов «150 бар» и «150bar».</li>
+    <li>Сайт irkutsk.150bar.ru — главная страница; сайты-визитки 150bar-poljarnaja.clients.site и 150-bar-melnichnyj-proezd.clients.site; 08.12.2026.</li>
+  </ul>
+</footer></div>
+<div class="tip" id="tip"></div>
+<script>
+const B=[
+ {k:'Мамоны',id:'103343592905',name:'Мамоны',addr:'с. Мамоны, Центральная ул., 87',title:'150Bar',ll:[104.187676,52.323607],r:4.5,n:131,rv:52,ph:19,vid:3,news:0,st:0,goods:0,cat:'Автомойка, автомойка самообслуживания, грузовая автомойка',selfcat:true,price:'200–300 ₽',bays:3,promo:'Счастливые часы',adv:true,ans:45,ansL:50,y25:7,y26:5,last:'13.08.2026',phone:'3 номера, ни один не совпадает с сайтом',site:'irkutsk.150bar.ru',siteOk:true,soc:'нет',feats:'автоматическая, робот, грузовиков, мотоциклов'},
+ {k:'Гоголя',id:'77671148838',name:'Гоголя',addr:'ул. Гоголя, 80/1',title:'150 Bar',ll:[104.256852,52.272245],r:3.9,n:9,rv:4,ph:30,vid:1,news:0,st:0,goods:0,cat:'Автомойка',selfcat:false,price:'нет',bays:6,promo:'нет',adv:false,ans:4,ansL:4,y25:2,y26:2,last:'01.09.2026',phone:'+7 960 936-09-57',site:'irkutsk.150bar.ru',siteOk:true,soc:'VK франшизы',feats:'автоматическая'},
+ {k:'Терешковой',id:'152440294904',name:'Терешковой',addr:'ул. Терешковой, 4',title:'150 Bar',ll:[104.258463,52.281776],r:0,n:0,rv:0,ph:5,vid:0,news:0,st:0,goods:0,cat:'Автомойка',selfcat:false,price:'от 150 ₽',bays:4,promo:'нет',adv:false,ans:0,ansL:0,y25:0,y26:0,last:'—',phone:'+7 924 546-96-09',site:'irkutsk.150bar.ru',siteOk:true,soc:'нет',feats:'автоматическая'},
+ {k:'Мельничный',id:'235467131394',name:'Маркова',addr:'Маркова, Мельничный пр., 7А',title:'150 бар',ll:[104.270734,52.218492],r:4.2,n:5,rv:5,ph:11,vid:1,news:0,st:0,goods:7,cat:'Автомойка',selfcat:false,price:'от 100 ₽',bays:5,promo:'300 ₽ по промокоду NEW300',adv:true,ans:2,ansL:5,y25:0,y26:5,last:'30.08.2026',phone:'+7 924 546-01-38',site:'сайт-визитка clients.site',siteOk:false,soc:'нет',feats:'—'},
+ {k:'Полярная',id:'231230136392',name:'Полярная',addr:'Полярная ул., 95Б',title:'150 Bar',ll:[104.267225,52.333769],r:4.3,n:17,rv:12,ph:63,vid:6,news:0,st:0,goods:5,cat:'Автомойка',selfcat:false,price:'от 100 ₽',bays:3,promo:'кешбэк 10%',adv:true,ans:12,ansL:12,y25:9,y26:3,last:'25.10.2026',phone:'+7 901 666-38-50',site:'сайт-визитка clients.site',siteOk:false,soc:'нет',feats:'автоматическая'},
+ {k:'Красный Путь',id:'236611336443',name:'Красный Путь',addr:'ул. Красный Путь, 72, стр. 2',title:'150 Bar',ll:[104.212522,52.34455],r:4.4,n:24,rv:18,ph:13,vid:2,news:0,st:0,goods:0,cat:'Автомойка',selfcat:false,price:'от 100 ₽',bays:3,promo:'нет',adv:true,ans:12,ansL:18,y25:9,y26:4,last:'31.08.2026',phone:'+7 950 111-36-11',site:'irkutsk.150bar.ru',siteOk:true,soc:'нет',feats:'автоматическая, комплексная, двигателя, полировка'}
+];
+const COMP=[
+ ['Волна','ул. Аргунова, 2/10',4.2,389,129,23,0,'Гоголя',[104.22186,52.26394]],
+ ['Кузя','Старо-Кузьмихинская ул., 66',4.4,2588,928,69,1,'Мельничный',[104.28771,52.23867]],
+ ['Дружба народов (грузовая)','ул. Воровского, 35',3.6,288,95,17,1,'Полярная',[104.24927,52.33769]],
+ ['Мойка самообсл., Мамоны мкр Западный','с. Мамоны, мкр Западный',4.8,92,32,7,0,'Мамоны',[104.13272,52.35507]],
+ ['Мойка самообсл., Ново-Ленино','мкр Ново-Ленино',4.4,61,31,5,0,'Мамоны',[104.18148,52.33086]],
+ ['Автомойка, Р. Люксембург 119/2','ул. Розы Люксембург, 119/2',3.9,166,63,14,1,'Красный Путь',[104.19248,52.34135]],
+ ['Техцентр Северный','5-й Советский пер., 32',4.1,95,26,22,0,'Мамоны',[104.17944,52.33177]],
+ ['АкваService','ул. Сергеева, 3/1В',4.1,102,39,13,0,'Гоголя',[104.22212,52.26762]],
+ ['Автомойка, Коммунистическая','Коммунистическая ул., 24/5',4.4,187,72,12,0,'Гоголя',[104.29766,52.26812]],
+ ['Мойка самообсл., Улан-Баторская','Улан-Баторская ул., 2',4.5,64,23,7,0,'Мельничный',[104.26334,52.24897]],
+ ['Бочка','Трактовая ул., 1Е/2',4.2,161,63,24,1,'Терешковой',[104.2445,52.29903]],
+ ['Хорошая','2-я Ольховая ул., 1/2',4.1,133,44,13,1,'Терешковой',[104.23272,52.26398]],
+ ['М10','ул. Левый берег Каи, 94А',4.7,115,47,14,0,'Терешковой',[104.23514,52.26644]],
+ ['Автомойка, Николов Посад','Маркова, Центральная ул., 1/1',4.0,100,32,1,0,'Мельничный',[104.25278,52.22742]],
+ ['RobotCarWash','Академическая ул., 15/3',4.6,348,138,23,0,'Мельничный',[104.29521,52.23563]],
+ ['Milennium','1-я Московская ул., 31А',4.4,194,74,12,0,'Полярная',[104.26309,52.32352]],
+ ['Мойка самообсл., Кожзаводская','Кожзаводская ул., 11',4.7,796,279,11,0,'Полярная',[104.29653,52.31097]],
+ ['Мойка самообсл., пр. Марата','предместье Марата',4.7,71,30,14,0,'Полярная',[104.30333,52.32032]],
+ ['Автомойка, Крымская','Крымская ул., 7',4.0,59,18,7,0,'Красный Путь',[104.23478,52.3494]],
+ ['Изумруд','ул. Гоголя, 80/1',4.4,312,106,22,0,'Гоголя',[104.25677,52.27233]]
+].map(c=>({name:c[0],addr:c[1],r:c[2],n:c[3],rv:c[4],ph:c[5],goods:c[6],z:c[7],ll:c[8]}));
+const POS={"Мамоны|автомойка":[5,2,1,1,1,1,1,4],"Мамоны|автомойка самообслуживания":[3,1,1,1,1,1,2,3],"Мамоны|мойка самообслуживания":[3,1,1,1,1,1,2,3],"Гоголя|автомойка":[0,0,0,0,0,0,0,0],"Гоголя|автомойка самообслуживания":[2,5,3,3,5,6,5,4],"Гоголя|мойка самообслуживания":[2,5,2,3,6,6,5,3],"Терешковой|автомойка":[0,0,0,0,0,0,0,0],"Терешковой|автомойка самообслуживания":[0,0,0,7,0,0,9,3],"Терешковой|мойка самообслуживания":[6,0,0,5,8,9,8,3],"Мельничный|автомойка":[0,0,0,0,0,0,0,0],"Мельничный|автомойка самообслуживания":[4,3,2,1,1,2,2,4],"Мельничный|мойка самообслуживания":[3,2,1,1,1,1,2,4],"Полярная|автомойка":[4,3,7,9,0,6,8,6],"Полярная|автомойка самообслуживания":[2,2,4,5,7,4,4,3],"Полярная|мойка самообслуживания":[1,1,4,4,6,3,4,2],"Красный Путь|автомойка":[6,5,5,6,8,8,10,5],"Красный Путь|автомойка самообслуживания":[1,1,1,2,3,4,5,1],"Красный Путь|мойка самообслуживания":[1,1,1,2,3,4,5,1]};
+const ABOVE={"Гоголя":[["Волна",9,0],["АкваService",9,0],["Автомойка, Коммунистическая",8,0],["Мойка самообсл., Улан-Баторская",7,0],["М10",7,0],["Изумруд",6,0],["Сандуны",5,0],["Мойка самообсл., Кожзаводская",5,0]],"Терешковой":[["Бочка",9,0],["Волна",8,0],["Хорошая",8,0],["М10",7,0],["Маяк",6,0],["Светофор",6,0],["Автомойка, Маяковского",6,0],["АкваService",6,0]],"Мельничный":[["Автомойка, Николов Посад",13,0],["RobotCarWash",8,0],["Мойка самообсл., Улан-Баторская",8,0],["Кузя",5,0],["Прополис",5,0],["Форса",5,0],["АвтоЛогово",4,4],["Местная",4,0]],"Полярная":[["Milennium",16,0],["Мойка самообсл., Кожзаводская",9,0],["Мойка самообсл., пр. Марата",8,0],["Дружба народов (грузовая)",5,0],["ShinyLab",5,0],["Экспресс",4,4],["Автомойка, Рабочего Штаба",3,0],["Маяк",3,0]]};
+const SERP={"Мамоны|автомойка|0":[["Автомойка",0],["У Ники",0],["Техцентр Северный",1],["Robot Car Wash",0],["150 Bar · Мамоны",1]],"Мамоны|автомойка|1":[["Автомойка",0],["150 Bar · Мамоны",1],["Автомойка",0],["150 Bar · Красный Путь",1],["Техцентр Северный",1]],"Мамоны|автомойка|2":[["150 Bar · Мамоны",1],["Дружба народов",0],["Экспресс",1],["Автомойка",0],["Автомойка",0]],"Мамоны|автомойка|3":[["150 Bar · Мамоны",1],["Техцентр Северный",1],["Экспресс",1],["Автомойка на Трактовой",0],["Автомойка",0]],"Мамоны|автомойка|4":[["150 Bar · Мамоны",1]],"Мамоны|автомойка|5":[["150 Bar · Мамоны",1],["Техцентр Северный",1],["Robot Car Wash",0],["Автомойка",0],["Автомойка",0]],"Мамоны|автомойка|6":[["150 Bar · Мамоны",1],["Техцентр Северный",1],["Robot Car Wash",0],["Мойка самообсл.",0],["Автомойка",0]],"Мамоны|автомойка|7":[["Robot Car Wash",0],["Автомойка",0],["Техцентр Северный",1],["150 Bar · Мамоны",1],["У Ники",0]],"Мамоны|автомойка самообслуживания|0":[["Мойка самообсл.",0],["Мойка самообсл.",0],["150 Bar · Мамоны",1],["150 Bar · Красный Путь",1],["Auto Spa",0]],"Мамоны|автомойка самообслуживания|1":[["150 Bar · Мамоны",1],["Мойка самообсл.",0],["150 Bar · Красный Путь",1],["ShinyLab",0],["Auto Spa",0]],"Мамоны|автомойка самообслуживания|2":[["150 Bar · Мамоны",1],["Мойка самообсл.",0],["ShinyLab",0],["150 Bar · Красный Путь",1],["Auto Spa",0]],"Мамоны|автомойка самообслуживания|3":[["150 Bar · Мамоны",1],["Мойка самообсл.",0],["ShinyLab",0],["150 Bar · Красный Путь",1],["Auto Spa",0]],"Мамоны|автомойка самообслуживания|4":[["150 Bar · Мамоны",1]],"Мамоны|автомойка самообслуживания|5":[["150 Bar · Мамоны",1],["Мойка самообсл.",0],["Мойка самообсл.",0],["150 Bar · Красный Путь",1],["Auto Spa",0]],"Мамоны|автомойка самообслуживания|6":[["Мойка самообсл.",0],["150 Bar · Мамоны",1],["Мойка самообсл.",0],["150 Bar · Красный Путь",1],["Auto Spa",0]],"Мамоны|автомойка самообслуживания|7":[["Мойка самообсл.",0],["Мойка самообсл.",0],["150 Bar · Мамоны",1],["Auto Spa",0],["Robot Car Wash",0]],"Мамоны|мойка самообслуживания|0":[["Мойка самообсл.",0],["Мойка самообсл.",0],["150 Bar · Мамоны",1],["150 Bar · Красный Путь",1],["Auto Spa",0]],"Мамоны|мойка самообслуживания|1":[["150 Bar · Мамоны",1],["Мойка самообсл.",0],["150 Bar · Красный Путь",1],["Auto Spa",0],["ShinyLab",0]],"Мамоны|мойка самообслуживания|2":[["150 Bar · Мамоны",1],["Мойка самообсл.",0],["150 Bar · Красный Путь",1],["ShinyLab",0],["Auto Spa",0]],"Мамоны|мойка самообслуживания|3":[["150 Bar · Мамоны",1],["Мойка самообсл.",0],["150 Bar · Красный Путь",1],["Auto Spa",0],["Бочка",0]],"Мамоны|мойка самообслуживания|4":[["150 Bar · Мамоны",1]],"Мамоны|мойка самообслуживания|5":[["150 Bar · Мамоны",1],["Мойка самообсл.",0],["Мойка самообсл.",0],["150 Bar · Красный Путь",1],["Auto Spa",0]],"Мамоны|мойка самообслуживания|6":[["Мойка самообсл.",0],["150 Bar · Мамоны",1],["Мойка самообсл.",0],["150 Bar · Красный Путь",1],["Auto Spa",0]],"Мамоны|мойка самообслуживания|7":[["Мойка самообсл.",0],["Мойка самообсл.",0],["150 Bar · Мамоны",1],["Auto Spa",0],["150 Bar · Красный Путь",1]],"Гоголя|автомойка|0":[["Garage",0],["Светофор",0],["Автомойка",0],["Изумруд",0],["Блиц",0]],"Гоголя|автомойка|1":[["Cooper",0],["Блиц",0],["Светофор",0],["Garage",0],["Блеск",0]],"Гоголя|автомойка|2":[["Cooper",0],["Квартал Autospa",0],["Блеск",0],["Элис",1],["Правый Берег",0]],"Гоголя|автомойка|3":[["Cooper",0],["Auto Bot",0],["Лисиха",0],["Блеск",0],["Изумруд",0]],"Гоголя|автомойка|4":[["Auto Bot",0],["Сандуны",0],["200 Bar",0],["Автомойка",0],["Мойка самообсл.",0]],"Гоголя|автомойка|5":[["Престиж",0],["Autosilvia",0],["Сандуны",0],["200 Bar",0],["Автомойка",0]],"Гоголя|автомойка|6":[["Autosilvia",0],["Престиж",0],["Волна",0],["Ника",0],["Автомойка",0]],"Гоголя|автомойка|7":[["Автомойка",0],["Garage",0],["Autosilvia",0],["Светофор",0],["Престиж",0]],"Гоголя|автомойка самообслуживания|0":[["Мойка самообсл.",0],["150 Bar · Гоголя",0],["Бочка",0],["Автомойка",0],["150 Bar · Терешковой",0]],"Гоголя|автомойка самообслуживания|1":[["Мойка самообсл.",0],["АкваService",0],["Мойка самообсл.",0],["Автомойка",0],["150 Bar · Гоголя",0]],"Гоголя|автомойка самообслуживания|2":[["Автомойка",0],["Элис",0],["150 Bar · Гоголя",0],["Элис",1],["Робот мойка",0]],"Гоголя|автомойка самообслуживания|3":[["Мойка самообсл.",0],["Автомойка",0],["150 Bar · Гоголя",0],["Элис",0],["RobotCarWash",0]],"Гоголя|автомойка самообслуживания|4":[["Мойка самообсл.",0],["АкваService",0],["М10",0],["Н2о",1],["150 Bar · Гоголя",0]],"Гоголя|автомойка самообслуживания|5":[["Мойка самообсл.",0],["АкваService",0],["М10",0],["Волна",0],["Н2о",1]],"Гоголя|автомойка самообслуживания|6":[["АкваService",0],["М10",0],["Волна",0],["ЧистоТайм",1],["150 Bar · Гоголя",0]],"Гоголя|автомойка самообслуживания|7":[["АкваService",0],["Автомойка",0],["М10",0],["150 Bar · Гоголя",0],["Волна",0]],"Гоголя|мойка самообслуживания|0":[["Мойка самообсл.",0],["150 Bar · Гоголя",0],["Бочка",0],["150 Bar · Терешковой",0],["Маяк",0]],"Гоголя|мойка самообслуживания|1":[["Мойка самообсл.",0],["АкваService",0],["Мойка самообсл.",0],["Автомойка",0],["150 Bar · Гоголя",0]],"Гоголя|мойка самообслуживания|2":[["Автомойка",0],["150 Bar · Гоголя",0],["Элис",0],["150 Bar · Терешковой",0]],"Гоголя|мойка самообслуживания|3":[["Мойка самообсл.",0],["Автомойка",0],["150 Bar · Гоголя",0],["Элис",0],["150 Bar · Терешковой",0]],"Гоголя|мойка самообслуживания|4":[["Мойка самообсл.",0],["АкваService",0],["Волна",0],["Н2о",1],["М10",0]],"Гоголя|мойка самообслуживания|5":[["Мойка самообсл.",0],["АкваService",0],["Волна",0],["М10",0],["Н2о",1]],"Гоголя|мойка самообслуживания|6":[["АкваService",0],["Волна",0],["М10",0],["ЧистоТайм",1],["150 Bar · Гоголя",0]],"Гоголя|мойка самообслуживания|7":[["АкваService",0],["Волна",0],["150 Bar · Гоголя",0],["М10",0],["Бочка",0]],"Терешковой|автомойка|0":[["Garage",0],["Светофор",0],["Блеск",0],["Автомойка",0],["Макс-Авто",1]],"Терешковой|автомойка|1":[["Cooper",0],["Светофор",0],["Мойка самообсл.",0],["АкваService",0],["Блиц",0]],"Терешковой|автомойка|2":[["Cooper",0],["Блиц",0],["Светофор",0],["Блеск",0],["Элис",1]],"Терешковой|автомойка|3":[["Cooper",0],["Блеск",0],["Светофор",0],["Изумруд",0],["Квартал Autospa",0]],"Терешковой|автомойка|4":[["Автомойка",0],["Сандуны",0],["Изумруд",0],["Auto Bot",0],["Cooper",0]],"Терешковой|автомойка|5":[["Autosilvia",0],["Престиж",0],["Хорошая",0],["Сандуны",0],["Изумруд",0]],"Терешковой|автомойка|6":[["Автомойка",0],["Garage",0],["Autosilvia",0],["Престиж",0],["Ника",0]],"Терешковой|автомойка|7":[["Garage",0],["Автомойка",0],["Светофор",0],["Блеск",0],["Бочка",0]],"Терешковой|автомойка самообслуживания|0":[["Milennium",0],["ShinyLab",0],["Бочка",0],["24 Часа",1],["АвтоСпа",0]],"Терешковой|автомойка самообслуживания|1":[["Мойка самообсл.",0],["АкваService",0],["Мойка самообсл.",0],["Milennium",0],["Автомойка",0]],"Терешковой|автомойка самообслуживания|2":[["Мойка самообсл.",0],["АкваService",0],["Мойка самообсл.",0],["Автомойка",0],["Автомойка",0]],"Терешковой|автомойка самообслуживания|3":[["Мойка самообсл.",0],["Автомойка",0],["150 Bar · Гоголя",0],["Элис",0],["Элис",1]],"Терешковой|автомойка самообслуживания|4":[["Мойка самообсл.",0],["М10",0],["АкваService",0],["150 Bar · Гоголя",0],["Волна",0]],"Терешковой|автомойка самообслуживания|5":[["М10",0],["Мойка самообсл.",0],["АкваService",0],["Волна",0],["150 Bar · Гоголя",0]],"Терешковой|автомойка самообслуживания|6":[["АкваService",0],["М10",0],["ЧистоТайм",1],["Волна",0],["150 Bar · Гоголя",0]],"Терешковой|автомойка самообслуживания|7":[["Бочка",0],["150 Bar · Гоголя",0],["150 Bar · Терешковой",0]],"Терешковой|мойка самообслуживания|0":[["Milennium",0],["Бочка",0],["ShinyLab",0],["24 Часа",1],["Маяк",0]],"Терешковой|мойка самообслуживания|1":[["Мойка самообсл.",0],["АкваService",0],["Мойка самообсл.",0],["Milennium",0],["Автомойка",0]],"Терешковой|мойка самообслуживания|2":[["Мойка самообсл.",0],["АкваService",0],["Мойка самообсл.",0],["Автомойка",0],["Автомойка",0]],"Терешковой|мойка самообслуживания|3":[["Мойка самообсл.",0],["Автомойка",0],["150 Bar · Гоголя",0],["Элис",0],["150 Bar · Терешковой",0]],"Терешковой|мойка самообслуживания|4":[["Мойка самообсл.",0],["АкваService",0],["150 Bar · Гоголя",0],["М10",0],["Волна",0]],"Терешковой|мойка самообслуживания|5":[["АкваService",0],["Мойка самообсл.",0],["М10",0],["Волна",0],["150 Bar · Гоголя",0]],"Терешковой|мойка самообслуживания|6":[["АкваService",0],["Волна",0],["ЧистоТайм",1],["М10",0],["150 Bar · Гоголя",0]],"Терешковой|мойка самообслуживания|7":[["150 Bar · Гоголя",0],["Бочка",0],["150 Bar · Терешковой",0]],"Мельничный|автомойка|0":[["RobotCarWash",0],["Автомойка",0],["Кузя",0],["Прополис",0],["Auto Bot",0]],"Мельничный|автомойка|1":[["RobotCarWash",0],["Прополис",0],["Местная",0],["Кузя",0],["F1",0]],"Мельничный|автомойка|2":[["Прополис",0],["Сакура",0],["Местная",0],["RobotCarWash",0],["АвтоБаня",0]],"Мельничный|автомойка|3":[["Форса",0],["Прополис",0],["Местная",0],["Сакура",0],["АвтоЛогово",1]],"Мельничный|автомойка|4":[["Форса",0],["Прополис",0],["Автомойка",0],["Местная",0],["RobotCarWash",0]],"Мельничный|автомойка|5":[["Форса",0],["Автомойка",0],["Auto Bot",0]],"Мельничный|автомойка|6":[["Автомойка",0],["Форса",0],["Auto Bot",0]],"Мельничный|автомойка|7":[["Автомойка",0],["Автомойка",0],["200 Bar",0],["Auto Bot",0],["Мойка самообсл.",0]],"Мельничный|автомойка самообслуживания|0":[["Мойка самообсл.",0],["Автомойка",0],["RobotCarWash",0],["150 Bar · Маркова",1],["Мой сам",0]],"Мельничный|автомойка самообслуживания|1":[["Мойка самообсл.",0],["RobotCarWash",0],["150 Bar · Маркова",1],["А27",1],["Мой сам",0]],"Мельничный|автомойка самообслуживания|2":[["RobotCarWash",0],["150 Bar · Маркова",1],["А27",1],["Мой сам",0],["5 Минут",0]],"Мельничный|автомойка самообслуживания|3":[["150 Bar · Маркова",1]],"Мельничный|автомойка самообслуживания|4":[["150 Bar · Маркова",1]],"Мельничный|автомойка самообслуживания|5":[["Автомойка",0],["150 Bar · Маркова",1]],"Мельничный|автомойка самообслуживания|6":[["Автомойка",0],["150 Bar · Маркова",1]],"Мельничный|автомойка самообслуживания|7":[["Мойка самообсл.",0],["Автомойка",0],["Н2о",1],["150 Bar · Маркова",1]],"Мельничный|мойка самообслуживания|0":[["Мойка самообсл.",0],["Автомойка",0],["150 Bar · Маркова",0],["А27",0],["5 Минут",0]],"Мельничный|мойка самообслуживания|1":[["Мойка самообсл.",0],["150 Bar · Маркова",1],["А27",1],["Baikal-auto38",0],["5 Минут",0]],"Мельничный|мойка самообслуживания|2":[["150 Bar · Маркова",1],["А27",1],["5 Минут",0],["Baikal-auto38",0]],"Мельничный|мойка самообслуживания|3":[["150 Bar · Маркова",1]],"Мельничный|мойка самообслуживания|4":[["150 Bar · Маркова",1]],"Мельничный|мойка самообслуживания|5":[["150 Bar · Маркова",1],["Автомойка",0]],"Мельничный|мойка самообслуживания|6":[["Автомойка",0],["150 Bar · Маркова",1]],"Мельничный|мойка самообслуживания|7":[["Мойка самообсл.",0],["Автомойка",0],["Н2о",1],["150 Bar · Маркова",1]],"Полярная|автомойка|0":[["Дружба народов",0],["Автомойка",0],["Экспресс",1],["150 Bar · Полярная",1],["Роботизированная автомойка",0]],"Полярная|автомойка|1":[["Milennium",0],["Автомойка",0],["150 Bar · Полярная",1]],"Полярная|автомойка|2":[["Мойка самообсл.",0],["Автомойка",0],["Milennium",0],["Мойка самообсл.",0],["Маяк",0]],"Полярная|автомойка|3":[["Мойка самообсл.",0],["Milennium",0],["Автомойка",0],["Мойка самообсл.",0],["Маяк",0]],"Полярная|автомойка|4":[["Milennium",0],["Мойка самообсл.",0],["Cooper",0],["Дружба народов",0],["Светофор",0]],"Полярная|автомойка|5":[["Milennium",0],["Дружба народов",0],["Экспресс",1],["Блеск",0],["Автомойка на Трактовой",0]],"Полярная|автомойка|6":[["Экспресс",1],["Дружба народов",0],["Автомойка",0],["Milennium",0],["150 Bar · Красный Путь",1]],"Полярная|автомойка|7":[["Автомойка",0],["Дружба народов",0],["Экспресс",1],["150 Bar · Красный Путь",1],["Гринвич",0]],"Полярная|автомойка самообслуживания|0":[["Selfservice",0],["150 Bar · Полярная",1],["Экспресс",1]],"Полярная|автомойка самообслуживания|1":[["Selfservice",0],["150 Bar · Полярная",1]],"Полярная|автомойка самообслуживания|2":[["Мойка самообсл.",0],["Мойка самообсл.",0],["Milennium",0],["150 Bar · Полярная",1],["АвтоСпа",0]],"Полярная|автомойка самообслуживания|3":[["Мойка самообсл.",0],["Мойка самообсл.",0],["Milennium",0],["АвтоСпа",0],["150 Bar · Полярная",1]],"Полярная|автомойка самообслуживания|4":[["Мойка самообсл.",0],["Мойка самообсл.",0],["Milennium",0],["АкваService",0],["24 Часа",1]],"Полярная|автомойка самообслуживания|5":[["ShinyLab",0],["Milennium",0],["24 Часа",1],["150 Bar · Полярная",1],["Экспресс",1]],"Полярная|автомойка самообслуживания|6":[["ShinyLab",0],["Milennium",0],["150 Bar · Красный Путь",1],["150 Bar · Полярная",1],["Экспресс",1]],"Полярная|автомойка самообслуживания|7":[["150 Bar · Красный Путь",1],["Selfservice",0],["150 Bar · Полярная",1],["Экспресс",1]],"Полярная|мойка самообслуживания|0":[["150 Bar · Полярная",1],["Экспресс",1]],"Полярная|мойка самообслуживания|1":[["150 Bar · Полярная",1]],"Полярная|мойка самообслуживания|2":[["Мойка самообсл.",0],["Мойка самообсл.",0],["Milennium",0],["150 Bar · Полярная",1],["24 Часа",1]],"Полярная|мойка самообслуживания|3":[["Мойка самообсл.",0],["Мойка самообсл.",0],["Milennium",0],["150 Bar · Полярная",1],["24 Часа",1]],"Полярная|мойка самообслуживания|4":[["Мойка самообсл.",0],["Milennium",0],["Мойка самообсл.",0],["АкваService",0],["24 Часа",1]],"Полярная|мойка самообслуживания|5":[["Milennium",0],["ShinyLab",0],["150 Bar · Полярная",1],["24 Часа",1],["Экспресс",1]],"Полярная|мойка самообслуживания|6":[["Milennium",0],["150 Bar · Красный Путь",1],["ShinyLab",0],["150 Bar · Полярная",1],["Экспресс",1]],"Полярная|мойка самообслуживания|7":[["150 Bar · Красный Путь",1],["150 Bar · Полярная",1],["Экспресс",1]],"Красный Путь|автомойка|0":[["Гринвич",0],["Автомойка",0],["Автопорт",0],["У Ники",0],["Автомойка",0]],"Красный Путь|автомойка|1":[["Автомойка",0],["Дружба народов",0],["Экспресс",1],["Гринвич",0],["150 Bar · Красный Путь",1]],"Красный Путь|автомойка|2":[["Автомойка",0],["Дружба народов",0],["Экспресс",1],["Milennium",0],["150 Bar · Красный Путь",1]],"Красный Путь|автомойка|3":[["Экспресс",1],["Дружба народов",0],["Автомойка",0],["Milennium",0],["Роботизированная автомойка",0]],"Красный Путь|автомойка|4":[["150 Bar · Мамоны",1],["Автомойка",0],["Экспресс",1],["Техцентр Северный",1],["Автомойка",0]],"Красный Путь|автомойка|5":[["150 Bar · Мамоны",1],["Техцентр Северный",1],["Автомойка",0],["Robot Car Wash",0],["У Ники",0]],"Красный Путь|автомойка|6":[["У Ники",0],["Автомойка",0],["Robot Car Wash",0],["Auto Spa",0],["Техцентр Северный",1]],"Красный Путь|автомойка|7":[["У Ники",0],["Auto Spa",0],["Robot Car Wash",0],["Автомойка",0],["150 Bar · Красный Путь",1]],"Красный Путь|автомойка самообслуживания|0":[["150 Bar · Красный Путь",1]],"Красный Путь|автомойка самообслуживания|1":[["150 Bar · Красный Путь",1],["Selfservice",0],["Экспресс",1]],"Красный Путь|автомойка самообслуживания|2":[["150 Bar · Красный Путь",1],["Milennium",0],["Selfservice",0],["150 Bar · Полярная",1],["Экспресс",1]],"Красный Путь|автомойка самообслуживания|3":[["ShinyLab",0],["150 Bar · Красный Путь",1],["Milennium",0],["150 Bar · Полярная",1],["Экспресс",1]],"Красный Путь|автомойка самообслуживания|4":[["150 Bar · Мамоны",1],["Мойка самообсл.",0],["150 Bar · Красный Путь",1],["ShinyLab",0],["Auto Spa",0]],"Красный Путь|автомойка самообслуживания|5":[["Мойка самообсл.",0],["150 Bar · Мамоны",1],["Мойка самообсл.",0],["150 Bar · Красный Путь",1],["Auto Spa",0]],"Красный Путь|автомойка самообслуживания|6":[["Мойка самообсл.",0],["Мойка самообсл.",0],["150 Bar · Мамоны",1],["Auto Spa",0],["150 Bar · Красный Путь",1]],"Красный Путь|автомойка самообслуживания|7":[["150 Bar · Красный Путь",1],["Auto Spa",0],["Robot Car Wash",0]],"Красный Путь|мойка самообслуживания|0":[["150 Bar · Красный Путь",1]],"Красный Путь|мойка самообслуживания|1":[["150 Bar · Красный Путь",1],["Экспресс",1]],"Красный Путь|мойка самообслуживания|2":[["150 Bar · Красный Путь",1],["Milennium",0],["150 Bar · Полярная",1],["Экспресс",1],["24 Часа",1]],"Красный Путь|мойка самообслуживания|3":[["Milennium",0],["150 Bar · Красный Путь",1],["ShinyLab",0],["150 Bar · Полярная",1],["Экспресс",1]],"Красный Путь|мойка самообслуживания|4":[["150 Bar · Мамоны",1],["Мойка самообсл.",0],["150 Bar · Красный Путь",1],["ShinyLab",0],["Auto Spa",0]],"Красный Путь|мойка самообслуживания|5":[["150 Bar · Мамоны",1],["Мойка самообсл.",0],["Мойка самообсл.",0],["150 Bar · Красный Путь",1],["Auto Spa",0]],"Красный Путь|мойка самообслуживания|6":[["Мойка самообсл.",0],["Мойка самообсл.",0],["150 Bar · Мамоны",1],["Auto Spa",0],["150 Bar · Красный Путь",1]],"Красный Путь|мойка самообслуживания|7":[["150 Bar · Красный Путь",1],["Auto Spa",0]]};
+const WSL=['дек 24','янв 25','фев 25','мар 25','апр 25','май 25','июн 25','июл 25','авг 25','сен 25','окт 25','ноя 25','дек 25','янв 26','фев 26','мар 26','апр 26','май 26','июн 26','июл 26','авг 26','сен 26','окт 26','ноя 26'];
+const WS={"автомойка":[5456,4017,4416,6676,5873,3419,3503,3707,3046,3174,4006,4691,3702,2622,3212,5352,5561,3109,2984,2772,2881,2571,3026,4459],"автомойка|обл":[11812,8998,9205,14673,14501,9030,8664,8879,7643,7225,10264,12169,8584,6335,7555,12051,14391,9329,8027,7872,7759,6906,8896,10448],"автомойка иркутск":[2596,1811,1808,2724,2475,1240,1181,1466,1232,1280,1737,2101,1688,1092,1493,2194,2233,1001,999,947,949,790,1188,2038],"автомойка самообслуживания":[181,87,252,365,315,131,113,176,114,147,208,279,100,66,133,277,328,135,114,104,98,82,127,179],"мойка самообслуживания":[358,291,254,749,642,381,360,380,398,311,394,710,315,198,298,759,653,306,294,328,263,249,407,529],"теплая мойка":[15,11,19,14,5,2,2,2,6,10,14,16,16,20,16,13,9,1,6,8,17,18,0,19],"автомойка рядом":[163,72,120,132,154,63,74,75,68,62,172,170,119,61,83,133,155,64,53,31,69,40,106,198],"автомойка круглосуточно":[52,38,56,53,33,9,11,22,28,9,13,33,22,8,26,24,45,9,9,11,7,1,16,23],"помыть машину":[189,158,124,205,211,152,161,202,144,179,160,210,153,138,130,232,189,184,191,190,182,151,182,260],"автомойка цена":[111,76,84,147,116,67,38,38,65,70,68,86,53,47,49,103,79,61,37,40,35,46,46,77],"автомойка робот":[138,89,112,178,209,59,39,50,33,46,86,147,79,36,53,136,106,53,45,63,35,19,52,133],"грузовая автомойка":[217,98,109,91,64,50,46,44,23,48,59,114,66,133,32,96,46,43,42,12,48,51,45,89],"150 бар":[42,46,26,58,92,39,66,48,47,63,56,80,54,56,50,107,126,83,100,52,67,80,76,118],"150bar":[10,24,9,16,9,1,2,15,2,1,4,12,3,8,8,16,14,11,12,10,13,2,13,26],"автомойка изумруд":[66,67,56,114,74,35,32,50,36,34,64,58,73,34,46,65,50,26,22,21,29,26,30,54],"кузя автомойка":[52,33,27,36,50,22,7,24,6,16,23,27,37,27,21,32,34,13,15,25,12,28,13,48],"автомойка волна":[120,60,58,94,59,28,25,27,24,21,35,59,40,34,29,46,32,30,7,22,13,22,14,43],"элис автомойка":[95,67,69,110,109,38,69,59,48,47,76,74,68,40,71,92,98,51,73,55,51,44,72,94],"автомойка новоленино":[68,28,35,53,51,17,20,32,32,20,43,56,32,16,19,52,38,30,24,15,14,27,53,95],"автомойка юбилейный":[26,10,15,26,23,6,9,10,4,12,12,24,20,9,15,40,32,18,13,3,11,14,19,34],"мойка самообслуживания иркутск":[107,64,84,198,135,66,78,106,82,71,111,162,81,69,109,246,173,75,55,100,65,54,101,139]};
+const fmt=n=>n==null?'—':(typeof n==='number'?n.toLocaleString('ru-RU',{maximumFractionDigits:1}):n);
+const dec=v=>v==null?'—':(v?v.toFixed(1).replace('.',','):'—');
+const tip=document.getElementById('tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.style.opacity=0}
+const NS='http://www.w3.org/2000/svg';
+const CW=id=>Math.max(300,Math.min(1100,document.getElementById(id).clientWidth||640));
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function svg(id,w,h){const c=document.getElementById(id);c.innerHTML='';return el('svg',{viewBox:`0 0 ${w} ${h}`,role:'img'},c)}
+function hover(node,html){node.addEventListener('mousemove',e=>showTip(e,html));node.addEventListener('mouseleave',hideTip);node.addEventListener('touchstart',e=>showTip(e.touches[0],html),{passive:true})}
+function hbar(id,items,o={}){
+  const w=CW(id),lw=Math.min(o.lw||170,Math.round(w*0.47)),pad=o.pad||60,rh=o.rh||26,h=items.length*rh+6,max=o.max||Math.max(...items.map(i=>i.value)),W=w-lw-pad;
+  const s=svg(id,w,h);
+  items.forEach((it,i)=>{const y=i*rh+3,bw=Math.max(2,it.value/max*W);
+    const t=el('text',{x:lw-8,y:y+rh/2+4,'text-anchor':'end'},s);t.textContent=it.label;
+    el('rect',{x:lw,y:y+4,width:bw,height:rh-10,rx:4,fill:it.color||'var(--c1)'},s);
+    const v=el('text',{x:lw+bw+6,y:y+rh/2+4,class:'ax'},s);v.textContent=it.vlabel||fmt(it.value);
+    const hit=el('rect',{x:0,y,width:w,height:rh,class:'hit'},s);hover(hit,it.tip||`<b>${it.label}</b><br>${fmt(it.value)}`)});
+}
+function pair(id,items,o={}){
+  const w=CW(id),rh=34,lw=Math.min(o.lw||160,Math.round(w*0.45)),W=w-lw-(o.pad||70),h=items.length*rh+6,max=o.max||Math.max(...items.flatMap(i=>[i.a,i.b])),s=svg(id,w,h);
+  items.forEach((it,i)=>{const y=i*rh+3;const t=el('text',{x:lw-8,y:y+rh/2+4,'text-anchor':'end'},s);t.textContent=it.label;
+    const sc=v=>Math.max(2,v/max*W);
+    [[it.a,it.ca||'var(--c1)',4,it.la],[it.b,it.cb||'var(--c2)',18,it.lb]].forEach(([v,c,dy,lab])=>{const bw=sc(v);el('rect',{x:lw,y:y+dy,width:bw,height:11,rx:4,fill:c},s);const tx=el('text',{x:lw+bw+6,y:y+dy+10,class:'ax'},s);tx.textContent=lab!=null?lab:fmt(v)});
+    const hit=el('rect',{x:0,y,width:w,height:rh,class:'hit'},s);hover(hit,it.tip)});
+}
+function line(id,labels,series,o={}){
+  const w=CW(id),h=o.h||240,l=52,r=12,t=12,b=28,W=w-l-r,H=h-t-b;
+  const all=series.flatMap(s=>s.data.filter(v=>v!=null));const raw=Math.max(...all)*1.05,mag=Math.pow(10,Math.floor(Math.log10(raw/4))),max=Math.ceil(raw/4/mag)*mag*4,min=0;
+  const s=svg(id,w,h);const X=i=>l+i*(W/(labels.length-1)),Y=v=>t+H-(v-min)/(max-min)*H;
+  for(let k=0;k<=4;k++){const v=min+(max-min)*k/4,y=Y(v);el('line',{x1:l,x2:w-r,y1:y,y2:y,stroke:'var(--grid)'},s);const tx=el('text',{x:l-6,y:y+4,'text-anchor':'end',class:'ax'},s);tx.textContent=v>=10000?Math.round(v/1000)+'k':fmt(Math.round(v))}
+  const step=Math.ceil(labels.length/Math.max(3,Math.min(8,Math.floor(W/62))));labels.forEach((lb,i)=>{const last=labels.length-1;if(i!==last&&i%step)return;if(i===last&&last%step&&last%step<step*0.7)return;const tx=el('text',{x:X(i),y:h-8,'text-anchor':'middle',class:'ax'},s);tx.textContent=lb});
+  series.forEach(se=>{let d='';se.data.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+X(i)+','+Y(v)});el('path',{d,fill:'none',stroke:se.color,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},s)});
+  const cross=el('line',{y1:t,y2:t+H,stroke:'var(--ink-3)','stroke-dasharray':'3 3',opacity:0},s);
+  const dots=series.map(se=>el('circle',{r:4,fill:se.color,stroke:'var(--panel)','stroke-width':2,opacity:0},s));
+  const hit=el('rect',{x:l,y:t,width:W,height:H,class:'hit'},s);
+  const mv=e=>{const p=s.createSVGPoint();const pt=e.touches?e.touches[0]:e;p.x=pt.clientX;p.y=pt.clientY;const q=p.matrixTransform(s.getScreenCTM().inverse());const i=Math.max(0,Math.min(labels.length-1,Math.round((q.x-l)/(W/(labels.length-1)))));cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',1);
+    series.forEach((se,k)=>{const v=se.data[i];if(v==null){dots[k].setAttribute('opacity',0);return}dots[k].setAttribute('cx',X(i));dots[k].setAttribute('cy',Y(v));dots[k].setAttribute('opacity',1)});
+    showTip(pt,`<b>${(o.tl||labels)[i]}</b>`+series.map(se=>`<br>${se.name}: ${fmt(se.data[i])}`).join(''))};
+  hit.addEventListener('mousemove',mv);hit.addEventListener('touchmove',mv,{passive:true});hit.addEventListener('mouseleave',()=>{hideTip();cross.setAttribute('opacity',0);dots.forEach(d=>d.setAttribute('opacity',0))});
+}
+const km=(a,b)=>{const R=6371,r=x=>x*Math.PI/180;const dLa=r(b[1]-a[1]),dLo=r(b[0]-a[0]);const h=Math.sin(dLa/2)**2+Math.cos(r(a[1]))*Math.cos(r(b[1]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const BK=Object.fromEntries(B.map(b=>[b.k,b]));
+COMP.forEach(c=>{c.d=km(BK[c.z].ll,c.ll);c.zn=BK[c.z].name});
+const DIRS=['С','СВ','В','ЮВ','Ю','ЮЗ','З','СЗ'],QS=['автомойка','автомойка самообслуживания','мойка самообслуживания'];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const yoy=a=>(sum(a.slice(12,24))/sum(a.slice(0,12))-1)*100;
+const top10=(k,q)=>POS[k+'|'+q].filter(x=>x>0).length;
+const brand=WS['150 бар'].map((v,i)=>v+WS['150bar'][i]);
+const brandY=yoy(brand),amY=yoy(WS['автомойка']);
+// KPIs
+document.getElementById('kpis').innerHTML=[
+ ['Филиалов',B.length,'Иркутск, Мамоны, Маркова'],
+ ['Оценок на Яндексе',fmt(sum(B.map(b=>b.n))),'131 из них — у одного филиала'],
+ ['Новостей и сторис',0,'ни в одной из 6 карточек'],
+ ['Прайс в карточке','2 из 6','у остальных цены нет'],
+ ['«автомойка» в Иркутске',fmt(Math.round(sum(WS['автомойка'].slice(12))/12)),'запросов в месяц, Вордстат']
+].map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="n">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+const amTop=B.map(b=>top10(b.k,'автомойка'));
+document.getElementById('facts').innerHTML=[
+ ['r','3 из 6','филиалов ни разу не попали в первую десятку по запросу «автомойка»','Гоголя, Терешковой и Маркова — ни из одной из 8 точек вокруг. Это главный запрос сферы: '+fmt(WS['автомойка'][23])+' запросов в ноябре'],
+ ['r','0','новостей и сторис во всех шести карточках','У 20 ближайших конкурентов их тоже нет — первый, кто начнёт публиковать, получит преимущество в выдаче'],
+ ['r','0','оценок у филиала на Терешковой, 4','5 фото, нет отзывов; в первой десятке — 9 проверок из 24, по «автомойке» — ни одной'],
+ ['y','1 из 6','карточек с рубрикой «автомойка самообслуживания»','Остальные пять — просто «Автомойка»; три разных названия: «150Bar», «150 Bar», «150 бар»'],
+ ['g',`+${fmt(Math.round(brandY))}%`,'брендовый спрос «150 бар» за год',`При этом рынок «автомойки» в Иркутске ${fmt(Math.round(amY))}% — бренд растёт против рынка`],
+ ['r','19','новых отзывов за 2026 год на шесть филиалов','8 негативных отзывов висят без ответа; у «Кожзаводской» рядом с Полярной — 279 отзывов, у «Кузи» — 928']
+].map(f=>`<div class="fact"><div class="big ${f[0]}">${f[1]}</div><b>${f[2]}</b><span>${f[3]}</span></div>`).join('');
+// table 01
+(function(){const rows=[['Адрес',b=>b.addr,'t'],['Название в карточке',b=>b.title,b=>b.title==='150 Bar'?'':'w'],['Рейтинг',b=>dec(b.r),b=>b.r<4.2?'w':''],['Оценки',b=>fmt(b.n),b=>b.n<20?'w':''],['Отзывы',b=>fmt(b.rv),b=>b.rv<20?'w':''],['Новых отзывов в 2026',b=>b.y26,b=>b.y26<10?'w':''],['Ответы на отзывы',b=>b.ansL?`${b.ans} из ${b.ansL}`:'—',b=>b.ansL&&b.ans<b.ansL?'w':(b.ansL?'ok':'')],['Фото',b=>b.ph,b=>b.ph<20?'w':''],['Видео',b=>b.vid,b=>b.vid<2?'w':''],['Новости',b=>0,'w'],['Сторис',b=>'нет','w'],['Позиций в прайсе',b=>b.goods,b=>b.goods?'':'w'],['Стоимость мойки кузова',b=>b.price,b=>b.price==='нет'?'w':''],['Моечных постов',b=>b.bays],['Рубрики',b=>b.cat,b=>b.selfcat?'t ok':'t w'],['Акция в карточке',b=>b.promo,b=>b.promo==='нет'?'w t':'t'],['Приоритетное размещение',b=>b.adv?'есть':'нет'],['Сайт в карточке',b=>b.site,b=>b.siteOk?'t':'t w']];
+ document.querySelector('#tb thead').innerHTML='<tr><th>Показатель</th>'+B.map(b=>`<th>${b.name}</th>`).join('')+'</tr>';
+ document.querySelector('#tb tbody').innerHTML=rows.map(([l,f,c])=>'<tr><td>'+l+'</td>'+B.map(b=>{const cl=typeof c==='function'?c(b):(c||'');return `<td class="${cl}">${f(b)}</td>`}).join('')+'</tr>').join('');})();
+// fill
+(function(){const it=[
+ ['Единое название сети',['✗ 150Bar','✓','✓','✗ 150 бар','✓','✓']],
+ ['Карточки связаны в сеть',['✗','✗','✗','✗','✗','✗']],
+ ['Рубрика «автомойка самообслуживания»',['✓','✗','✗','✗','✗','✗']],
+ ['Часы работы',['✓ 24/7','✓ 24/7','✓ 24/7','✓ 24/7','✓ 24/7','✓ 24/7']],
+ ['Телефон как на сайте',['✗ другие','✓','✓','✓','✓','✓']],
+ ['Сайт сети',['✓','✓','✓','✗ визитка','✗ визитка','✓']],
+ ['Соцсети филиала',['✗','✗ VK франшизы','✗','✗','✗','✗']],
+ ['Фото (от 30)',['✗ 19','✓ 30','✗ 5','✗ 11','✓ 63','✗ 13']],
+ ['Видео',['✓ 3','✓ 1','✗ 0','✓ 1','✓ 6','✓ 2']],
+ ['Новости (ежемесячно)',['✗ 0','✗ 0','✗ 0','✗ 0','✗ 0','✗ 0']],
+ ['Сторис',['✗','✗','✗','✗','✗','✗']],
+ ['Прайс «Товары и услуги»',['✗','✗','✗','✓ 7','✓ 5','✗']],
+ ['Цена в особенностях',['✓ 200–300 ₽','✗','✓ от 150 ₽','✓ от 100 ₽','✓ от 100 ₽','✓ от 100 ₽']],
+ ['Акция в карточке',['✓','✗','✗','✓','✓','✗']],
+ ['Особенности без лишнего',['✗ робот, грузовики','✗ автоматическая','✗ автоматическая','✓','✗ автоматическая','✗ полировка, двигатель']],
+ ['Отзывы в 2026 (от 10)',['✗ 5','✗ 2','✗ 0','✗ 5','✗ 3','✗ 4']],
+ ['Ответы на все отзывы',['✗ 45 из 50','✓','—','✗ 2 из 5','✓','✗ 12 из 18']]];
+ document.querySelector('#fill thead').innerHTML='<tr><th>Элемент карточки</th>'+B.map(b=>`<th>${b.name}</th>`).join('')+'</tr>';
+ document.querySelector('#fill tbody').innerHTML=it.map(r=>'<tr><td>'+r[0]+'</td>'+r[1].map(v=>`<td class="${v.startsWith('✗')?'w':(v.startsWith('✓')?'ok':'')}">${v}</td>`).join('')+'</tr>').join('');})();
+pair('c-media',B.map(b=>({label:b.name,a:b.ph,b:b.vid,tip:`<b>${b.name}</b><br>Фото: ${b.ph}<br>Видео: ${b.vid}`})),{lw:110,pad:40});
+hbar('c-content',[['Новости',0],['Сторис',0],['Позиции прайса',12],['Карточек с прайсом',2],['Карточек с акцией',3]].map(([l,v])=>({label:l,value:Math.max(v,0.3),vlabel:String(v),color:v===0?'var(--s-risk)':'var(--c1)',tip:`<b>${l}</b><br>${v} — по всем шести карточкам`})),{lw:150,pad:40,max:14});
+// issues
+const ISS=[
+ ['Контент','r','Ни одной новости и ни одной сторис в шести карточках','Карточкам нечем ранжироваться по ключам: текстов на Картах нет совсем. У 20 конкурентов, которые чаще всего стоят выше в выдаче, новостей и сторис тоже нет — это свободное поле.'],
+ ['Выдача','r','По «автомойке» три филиала вне первой десятки','Гоголя, Терешковой и Маркова не попали в топ-10 ни из одной из 8 точек вокруг. По «мойке самообслуживания» филиалы держатся хорошо — Карты понимают, что это самообслуживание, но по общему запросу сферы проигрывают.'],
+ ['Сеть','r','Карточки не связаны в сеть и называются по-разному','«150Bar» в Мамонах, «150 бар» в Маркова, «150 Bar» в остальных. Вкладка «Филиалы» у Терешковой показывает только саму себя — Яндекс не видит шесть точек как одну сеть.'],
+ ['Рубрики','r','Рубрика «автомойка самообслуживания» — только у Мамонов','Пять карточек стоят в одной рубрике «Автомойка» и соревнуются с ручными мойками и детейлингом.'],
+ ['Терешковой','r','Карточка на Терешковой, 4 пустая','0 оценок, 0 отзывов, 5 фото, нет цены прайсом. В 1 км — филиал на Гоголя, и в выдаче они делят одних и тех же клиентов.'],
+ ['Гоголя','m','Рейтинг 3,9 и 4 отзыва при шести постах','В том же здании — «Изумруд» с 312 оценками. В карточке стоит ссылка на VK франшизы 150bar вместо страницы для клиентов.'],
+ ['Сайт','m','Две карточки ведут на сайты-визитки, а не на сайт сети','Полярная и Маркова — 150bar-poljarnaja.clients.site и 150-bar-melnichnyj-proezd.clients.site; у Маркова в ссылке utm-метка «cpc». Остальные четыре — на irkutsk.150bar.ru.'],
+ ['Контакты','m','Телефоны Мамонов в карточке не совпадают с сайтом','На сайте у Мамонов +7 952 621-14-22, в карточке — три других номера. Клиент видит разные контакты в двух местах.'],
+ ['Прайс','m','Прайс есть только в двух карточках и устарел','Маркова — 7 позиций, Полярная — 5, обе с пометкой «давно не обновлялось». На Полярной «протирка автомобиля» стоит 0,01 ₽. Цена мойки кузова в особенностях разная: 200–300 ₽, от 150 ₽, от 100 ₽.'],
+ ['Особенности','m','В особенностях указано то, чего у самообслуживания нет','«Робот», «автоматическая», «грузовиков», «мотоциклов» в Мамонах; «полировка», «комплексная», «двигателя» на Красном Пути. Клиент, приехавший за роботом или полировкой, пишет плохой отзыв.'],
+ ['Отзывы','r','Поток отзывов почти стоит, негатив без ответа','19 новых отзывов за 2026 год на всю сеть. Без ответа: 8 отзывов на 1–3★, в том числе два 1★ на Красном Пути (15.02 и 27.04.2026) и 2★ в Мамонах (30.05.2026).'],
+ ['Отзывы','m','Главные претензии — цена минуты и пена','Чаще всего в негативе: деньги быстро списываются (10 упоминаний), жидкая пена (7), мало времени на мойку и паузы (6). Про тепло и давление чаще пишут хорошее.'],
+ ['Сайт','m','На сайте нет «круглосуточно», цен и разметки','359 слов на главной, у 24 из 25 картинок нет alt, title, description и H1 одинаковые, нет микроразметки организации и ссылок на карточки Яндекс Карт.']
+];
+document.getElementById('issues').innerHTML=ISS.map(i=>`<div class="iss ${i[1]==='m'?'m':''}"><div class="tag">${i[0]}</div><b>${i[2]}</b><span>${i[3]}</span></div>`).join('');
+// competitors
+function vsChart(id,key,lab){const it=[...B.filter(b=>b.n>0||key==='ph').map(b=>({label:'150 Bar · '+b.name,value:b[key],color:'var(--gold)',tip:`<b>150 Bar · ${b.name}</b><br>${lab}: ${fmt(b[key])}`})),...COMP.map(c=>({label:c.name,value:c[key],color:'var(--s-off)',tip:`<b>${c.name}</b><br>${c.addr}<br>${lab}: ${fmt(c[key])}<br>${dec(c.d)} км от 150 Bar · ${c.zn}`}))].sort((a,b)=>b.value-a.value);
+ if(key==='rv'){it.find(x=>x.label==='Кузя').vlabel='928';it.forEach(x=>{if(x.value>300){x.vlabel=fmt(x.value);x.value=300}})}
+ hbar(id,it,{lw:220,rh:22,pad:50});}
+vsChart('c-rv','rv','Отзывов');vsChart('c-ph','ph','Фото');
+(function(){const rows=[...B.map(b=>({...b,us:1,name:'150 Bar · '+b.name,zn:b.name,d:0,addr:b.addr})),...COMP];
+ document.querySelector('#ct thead').innerHTML='<tr><th>Карточка</th><th>Адрес</th><th>Рядом с</th><th>Км</th><th>Рейтинг</th><th>Оценки</th><th>Отзывы</th><th>Фото</th><th>Новости</th><th>Сторис</th><th>Прайс</th></tr>';
+ const ord=B.map(b=>b.name);
+ document.querySelector('#ct tbody').innerHTML=rows.sort((a,b)=>ord.indexOf(a.zn)-ord.indexOf(b.zn)||(b.us||0)-(a.us||0)||b.n-a.n).map(r=>`<tr class="${r.us?'us':''}"><td>${r.name}</td><td class="t" style="min-width:0">${r.addr}</td><td class="t" style="min-width:0">${r.zn}</td><td>${r.us?'—':dec(r.d)}</td><td>${dec(r.r)}</td><td>${fmt(r.n)}</td><td>${fmt(r.rv)}</td><td>${r.ph}</td><td>0</td><td>нет</td><td>${r.goods?'есть':'нет'}</td></tr>`).join('');})();
+// serp
+(function(){
+ const a=B.map(b=>top10(b.k,'автомойка')),s=B.map(b=>top10(b.k,'мойка самообслуживания'));
+ document.getElementById('sp-a').textContent=`${sum(a)} из 48`;document.getElementById('sp-ap').textContent='проверок, где филиал в первой десятке; у Гоголя, Терешковой и Маркова — ни одной';
+ document.getElementById('sp-s').textContent=`${sum(s)} из 48`;document.getElementById('sp-sp').textContent=`проверок в первой десятке; первое место — ${B.reduce((x,b)=>x+POS[b.k+'|мойка самообслуживания'].filter(v=>v===1).length,0)} раз`;
+ const t=QS.reduce((x,q)=>x+top10('Терешковой',q),0);document.getElementById('sp-t').textContent=`${t} из 24`;document.getElementById('sp-tp').textContent='проверок в первой десятке — меньше всех в сети; лучшее место — 3-е';
+ document.querySelector('#serp-t thead').innerHTML='<tr><th>Филиал · запрос</th>'+DIRS.map(d=>`<th>${d}</th>`).join('')+'<th>В топ-10</th></tr>';
+ const rows=[];B.forEach(b=>QS.forEach(q=>rows.push([b,q])));
+ document.querySelector('#serp-t tbody').innerHTML=rows.map(([b,q])=>{const v=POS[b.k+'|'+q],k=v.filter(x=>x).length;return `<tr><td>${b.name} · ${q}</td>`+v.map((x,i)=>`<td class="p ${x===1?'p1':(x>=2&&x<=5?'p2':'p4')}" data-k="${b.k}|${q}|${i}">${x||'10+'}</td>`).join('')+`<td class="${k<5?'w':''}">${k} из 8</td></tr>`}).join('');
+ document.querySelectorAll('#serp-t td.p').forEach(td=>{const L=SERP[td.dataset.k]||[],[bk,q,i]=td.dataset.k.split('|');const top=L.slice(0,5).map((x,j)=>`${j+1}. ${x[0]}${x[1]?' (реклама)':''}`).join('<br>');hover(td,`<b>${BK[bk].name} · «${q}»</b><br>Точка: 2 км на ${DIRS[+i]}<br>${top}`)});
+ document.getElementById('above').innerHTML=Object.keys(ABOVE).map(k=>`<div class="panel"><h3>Кто стоит выше 150 Bar · ${BK[k].name}</h3><div class="cap">сколько раз из 24 проверок по трём запросам</div><div class="chart" id="ab-${BK[k].id}"></div></div>`).join('');
+ Object.entries(ABOVE).forEach(([k,L])=>hbar('ab-'+BK[k].id,L.map(([n,c,ad])=>({label:n,value:c,vlabel:c+' раз',color:ad?'var(--s-risk)':'var(--s-off)',tip:`<b>${n}</b><br>Выше 150 Bar · ${BK[k].name} в ${c} проверках из 24${ad?`<br>С рекламой — в ${ad}`:''}`})),{max:24,lw:210,pad:70}));
+})();
+// seo
+const avg=k=>Math.round(sum(WS[k].slice(12))/12);
+document.getElementById('kw').innerHTML=[['автомойка','автомойка'],['автомойка иркутск','автомойка иркутск'],['мойка самообслуживания','мойка самообслуживания'],['помыть машину','помыть машину'],['автомойка самообслуживания','автомойка самообслуживания'],['мойка самообслуживания иркутск','мойка самообслуживания иркутск'],['автомойка рядом','автомойка рядом'],['автомойка робот','автомойка робот'],['грузовая автомойка','грузовая автомойка'],['автомойка цена','автомойка цена'],['автомойка новоленино','автомойка новоленино'],['автомойка юбилейный','автомойка юбилейный'],['автомойка круглосуточно','автомойка круглосуточно'],['тёплая мойка','теплая мойка']].map(([l,k])=>`<span>${l}<em>${fmt(avg(k))}</em></span>`).join('');
+document.querySelector('#site tbody').innerHTML=[['Title, description, H1','одна и та же фраза: «Тёплая автомойка самообслуживания 150bar в Иркутске»','w'],['Текст главной','359 слов','w'],['«круглосуточно»','0 раз','w'],['«мойка самообслуживания»','0 раз, «автомойка самообслуживания» — 1','w'],['Цены','нет, только «средний чек около 150 ₽»','w'],['Картинки без alt','24 из 25','w'],['Разметка организации','нет','w'],['Ссылки на карточки Яндекс Карт','нет','w'],['Адреса и телефоны шести филиалов','есть','ok'],['Промокод и бонусы приложения','есть','ok']].map(r=>`<tr><td>${r[0]}</td><td class="${r[2]}" style="white-space:normal;text-align:left">${r[1]}</td></tr>`).join('');
+document.querySelector('#links thead').innerHTML='<tr><th>Филиал</th><th>Сайт в карточке</th><th>Соцсети</th><th>Телефон в карточке</th><th>Телефон на сайте</th></tr>';
+document.querySelector('#links tbody').innerHTML=[
+ ['Мамоны',['irkutsk.150bar.ru','ok'],['нет','w'],['+7 902 578-77-03 и ещё два','w'],['+7 952 621-14-22','w']],
+ ['Гоголя',['irkutsk.150bar.ru','ok'],['vk.com/franshiza150bar — франшиза','w'],['+7 960 936-09-57','ok'],['+7 960 936-09-57','ok']],
+ ['Терешковой',['irkutsk.150bar.ru','ok'],['нет','w'],['+7 924 546-96-09','ok'],['+7 924 546-96-09','ok']],
+ ['Маркова',['150-bar-melnichnyj-proezd.clients.site, utm cpc','w'],['нет','w'],['+7 924 546-01-38','ok'],['+7 924 546-01-38','ok']],
+ ['Полярная',['150bar-poljarnaja.clients.site','w'],['нет','w'],['+7 901 666-38-50','ok'],['+7 901 666-38-50','ok']],
+ ['Красный Путь',['irkutsk.150bar.ru','ok'],['нет','w'],['+7 950 111-36-11','ok'],['+7 950 111-36-11','ok']]
+].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(([v,c])=>`<td class="${c}" style="white-space:normal;text-align:left">${v}</td>`).join('')}</tr>`).join('');
+// voice
+pair('c-yr',B.map(b=>({label:b.name,a:b.y25,b:b.y26,ca:'var(--s-off)',cb:'var(--gold)',tip:`<b>${b.name}</b><br>2025: ${b.y25}<br>2026: ${b.y26}<br>Последний отзыв: ${b.last}`})),{lw:110,pad:40});
+hbar('c-ans',B.filter(b=>b.ansL).map(b=>{const p=Math.round(b.ans/b.ansL*100);return {label:b.name,value:p,vlabel:`${p}% · ${b.ans} из ${b.ansL}`,color:p<100?'var(--s-mid)':'var(--s-strong)'}}),{max:100,lw:110,pad:110});
+pair('c-th',[['Чисто, хорошо помыл',39,4],['Цена, деньги быстро списываются',5,10],['Пена',7,7],['Мало времени на мойку',1,6],['Давление воды',5,4],['Пылесос',3,3],['Оплата, приложение',4,2],['Тепло в боксе',5,1]].map(([l,a,b])=>({label:l,a,b,ca:'var(--pos)',cb:'var(--neg)',tip:`<b>${l}</b><br>В отзывах на 4–5★: ${a}<br>В отзывах на 1–3★: ${b}`})),{lw:230,pad:40});
+// brand
+(function(){const br=[['150 бар + 150bar',brand],['Элис',WS['элис автомойка']],['Изумруд',WS['автомойка изумруд']],['Волна',WS['автомойка волна']],['Кузя',WS['кузя автомойка']]].map(([n,a])=>[n,sum(a.slice(12)),yoy(a)]).sort((a,b)=>b[1]-a[1]);
+ hbar('c-brand',br.map(b=>({label:b[0],value:b[1],color:b[0].startsWith('150')?'var(--gold)':'var(--s-off)',vlabel:fmt(b[1])+'  '+(b[2]>0?'+':'')+fmt(Math.round(b[2]))+'%',tip:`<b>${b[0]}</b><br>${fmt(b[1])} запросов за 12 месяцев<br>Год к году: ${b[2]>0?'+':''}${fmt(Math.round(b[2]*10)/10)}%`})),{lw:150,pad:120});
+ const ML=['дек','янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя'];line('c-bvl',ML,[{name:'2024–2025',color:'var(--s-off)',data:brand.slice(0,12)},{name:'2025–2026',color:'var(--gold)',data:brand.slice(12)}]);})();
+// market
+line('c-am',WSL,[{name:'Иркутск',color:'var(--c1)',data:WS['автомойка']},{name:'Иркутская область',color:'var(--c2)',data:WS['автомойка|обл']}]);
+line('c-self',WSL,[{name:'мойка самообслуживания',color:'var(--c1)',data:WS['мойка самообслуживания']},{name:'автомойка самообслуживания',color:'var(--c2)',data:WS['автомойка самообслуживания']},{name:'помыть машину',color:'var(--c3)',data:WS['помыть машину']}]);
+(function(){const keys=[['150 бар + 150bar',brand],['помыть машину',WS['помыть машину']],['автомойка новоленино',WS['автомойка новоленино']],['автомойка юбилейный',WS['автомойка юбилейный']],['мойка самообслуживания иркутск',WS['мойка самообслуживания иркутск']],['мойка самообслуживания',WS['мойка самообслуживания']],['автомойка рядом',WS['автомойка рядом']],['автомойка самообслуживания',WS['автомойка самообслуживания']],['автомойка (Иркутская обл.)',WS['автомойка|обл']],['автомойка',WS['автомойка']],['автомойка робот',WS['автомойка робот']],['автомойка иркутск',WS['автомойка иркутск']],['грузовая автомойка',WS['грузовая автомойка']],['автомойка круглосуточно',WS['автомойка круглосуточно']],['автомойка цена',WS['автомойка цена']]];
+ const it=keys.map(([l,a])=>[l,yoy(a),sum(a.slice(12))]).sort((a,b)=>b[1]-a[1]);
+ const w=CW('c-div'),rh=24,lw=Math.min(240,Math.round(w*0.42)),h=it.length*rh+6,mid=lw+(w-lw-50)*0.5,sc=(w-lw-60)*0.45/50,s=svg('c-div',w,h);
+ el('line',{x1:mid,x2:mid,y1:0,y2:h,stroke:'var(--ink-3)','stroke-width':1},s);
+ it.forEach((d,i)=>{const y=i*rh+3,v=Math.max(-50,Math.min(50,d[1])),bw=Math.max(2,Math.abs(v)*sc);const t=el('text',{x:lw-8,y:y+rh/2+4,'text-anchor':'end'},s);t.textContent=d[0];
+  el('rect',{x:v>=0?mid:mid-bw,y:y+4,width:bw,height:rh-9,rx:4,fill:v>=0?'var(--pos)':'var(--neg)'},s);
+  const tx=el('text',{x:v>=0?mid+bw+5:mid-bw-5,y:y+rh/2+4,'text-anchor':v>=0?'start':'end',class:'ax'},s);tx.textContent=(d[1]>0?'+':'')+fmt(Math.round(d[1]*10)/10)+'%';
+  const hit=el('rect',{x:0,y,width:w,height:rh,class:'hit'},s);hover(hit,`<b>${d[0]}</b><br>${d[1]>0?'+':''}${fmt(Math.round(d[1]*10)/10)}% год к году<br>${fmt(d[2])} запросов за 12 месяцев`)});})();
+// season
+(function(){const L=WSL.slice(12),S=[['Автомойка','автомойка'],['Автомойка иркутск','автомойка иркутск'],['Мойка самообслуживания','мойка самообслуживания'],['Автомойка самообсл.','автомойка самообслуживания'],['Автомойка рядом','автомойка рядом'],['Помыть машину','помыть машину'],['Автомойка робот','автомойка робот']].map(([n,k])=>[n,WS[k].slice(12)]);S.push(['150 бар',brand.slice(12)]);
+ const w=CW('c-heat'),lw=Math.min(170,Math.round(w*0.3)),cw=(w-lw)/12,rh=30,h=S.length*rh+26,s=svg('c-heat',w,h);
+ L.forEach((lb,j)=>{if(cw<34&&j%2)return;const tx=el('text',{x:lw+j*cw+cw/2,y:h-6,'text-anchor':'middle',class:'ax'},s);tx.textContent=lb.split(' ')[0]});
+ S.forEach(([n,v],i)=>{const mx=Math.max(...v),mn=Math.min(...v);const t=el('text',{x:lw-8,y:i*rh+rh/2+4,'text-anchor':'end'},s);t.textContent=n;
+  v.forEach((x,j)=>{const a=0.08+0.92*(x-mn)/(mx-mn||1);const r=el('rect',{x:lw+j*cw+1,y:i*rh+1,width:cw-2,height:rh-2,rx:4,fill:'var(--c1)','fill-opacity':a.toFixed(2)},s);hover(r,`<b>${n}</b> · ${L[j]}<br>${fmt(x)} запросов`)})});})();
+document.getElementById('seasc').innerHTML=[
+ ['Главный пик','Март — апрель','«Автомойка» в Иркутске — 5 561 запрос в апреле 2026 против 2 622 в январе; «мойка самообслуживания» — 759 в марте'],
+ ['Второй пик','Ноябрь','Снег, грязь и реагенты: «автомойка» в ноябре 2026 — 4 459, «мойка самообслуживания» — 529, «автомойка рядом» — максимум года'],
+ ['Тихий период','Январь и лето','Минимум по «автомойке» — январь и июнь — сентябрь; время для акций приложения, «Счастливых часов» и кешбэка']].map(c=>`<div class="sc"><div class="k">${c[0]}</div><div class="t">${c[1]}</div><p>${c[2]}</p></div>`).join('');
+</script>
+</body>
+</html>
